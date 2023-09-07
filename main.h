@@ -5,12 +5,10 @@
 #include <sstream>
 #include <string>
 #include <stdio.h>
-#include <windows.h>
 #include <time.h>
 #include "ThostFtdcTraderApi.h"
 #include "ThostFtdcMdApi.h"
 #include "DataCollect.h"
-#include <conio.h>
 #include "getconfig.h"
 #include "traderApi.h"
 #include "traderSpi.h"
@@ -24,7 +22,7 @@ FILE *logfile;
 
 // 报单录入操作是否完成的标志
 // Create a manual reset event with no signal
-HANDLE g_hEvent = CreateEvent(NULL, false, false, NULL);
+// HANDLE g_hEvent = CreateEvent(NULL, false, false, NULL);
 /// 会员代码
 TThostFtdcBrokerIDType g_chBrokerID;
 /// 交易用户代码
@@ -90,7 +88,7 @@ TThostFtdcAuthCodeType	g_chAuthCode;
 ///App代码
 TThostFtdcAppIDType	g_chAppID;
 
-HANDLE xinhao = CreateEvent(NULL, false, false, NULL);
+// HANDLE xinhao = CreateEvent(NULL, false, false, NULL);
 
 CTraderApi *pUserApi = new CTraderApi;
 
@@ -109,23 +107,23 @@ public:
 
 	virtual void OnFrontConnected()
 	{
-		strcpy_s(g_chBrokerID, getConfig("config", "BrokerID").c_str());
-		strcpy_s(g_chUserID, getConfig("config", "UserID").c_str());
-		strcpy_s(g_chPassword, getConfig("config", "Password").c_str());
-		//SetEvent(xinhao);
+		strcpy(g_chBrokerID, getConfig("config", "BrokerID").c_str());
+		strcpy(g_chUserID, getConfig("config", "UserID").c_str());
+		strcpy(g_chPassword, getConfig("config", "Password").c_str());
+		////SetEvent(xinhao);
 		LOG("<OnFrontConnected>\n");
 		LOG("</OnFrontConnected>\n");
-		SetEvent(xinhao);
+		//SetEvent(xinhao);
 		//ReqUserLogin();
 	}
 
 	void RegisterFensUserInfo()
 	{
-		strcpy_s(g_chBrokerID, getConfig("config", "BrokerID").c_str());
-		strcpy_s(g_chUserID, getConfig("config", "UserID").c_str());
+		strcpy(g_chBrokerID, getConfig("config", "BrokerID").c_str());
+		strcpy(g_chUserID, getConfig("config", "UserID").c_str());
 		CThostFtdcFensUserInfoField pFens = { 0 };
-		strcpy_s(pFens.BrokerID, g_chBrokerID);
-		strcpy_s(pFens.UserID, g_chUserID);
+		strcpy(pFens.BrokerID, g_chBrokerID);
+		strcpy(pFens.UserID, g_chUserID);
 		pFens.LoginMode = THOST_FTDC_LM_Trade;
 		m_pUserMdApi->RegisterFensUserInfo(&pFens);
 	}
@@ -133,9 +131,9 @@ public:
 	void ReqUserLogin()
 	{
 		CThostFtdcReqUserLoginField reqUserLogin = { 0 };
-		strcpy_s(reqUserLogin.BrokerID, g_chBrokerID);
-		//strcpy_s(reqUserLogin.UserID, g_chUserID);
-		//strcpy_s(reqUserLogin.UserID, g_chPassword);
+		strcpy(reqUserLogin.BrokerID, g_chBrokerID);
+		//strcpy(reqUserLogin.UserID, g_chUserID);
+		//strcpy(reqUserLogin.UserID, g_chPassword);
 		int num = m_pUserMdApi->ReqUserLogin(&reqUserLogin, 2);
 		LOG("\tlogin num = %d\n", num);
 	}
@@ -143,8 +141,8 @@ public:
 	void ReqUserLogout()
 	{
 		CThostFtdcUserLogoutField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
 		int num = m_pUserMdApi->ReqUserLogout(&a, 1);
 		LOG("\tlogout num = %d\n", num);
 	}
@@ -202,7 +200,7 @@ public:
 			cin.ignore();
 			exit(-1);
 		}
-		SetEvent(xinhao);
+		//SetEvent(xinhao);
 	}
 
 	///登出请求响应
@@ -222,7 +220,7 @@ public:
 		LOG("\tnRequestID [%d]\n", nRequestID);
 		LOG("\tbIsLast [%d]\n", bIsLast);
 		LOG("</OnRspUserLogout>\n");
-		SetEvent(xinhao);
+		//SetEvent(xinhao);
 		//pUserApi->Release();
 	}
 
@@ -274,7 +272,7 @@ public:
 		LOG("</OnRspUnSubMarketData>\n");
 		if (bIsLast)
 		{
-			SetEvent(xinhao);
+			//SetEvent(xinhao);
 		}
 	};
 
@@ -326,7 +324,7 @@ public:
 		LOG("</OnRspSubMarketData>\n");
 		if (bIsLast)
 		{
-			SetEvent(xinhao);
+			//SetEvent(xinhao);
 		}
 	};
 
@@ -334,13 +332,15 @@ public:
 	virtual void OnRtnDepthMarketData(CThostFtdcDepthMarketDataField *pDepthMarketData)
 	{
 		//获取系统时间
-		SYSTEMTIME sys;
-		GetLocalTime(&sys);
+		auto now = std::chrono::system_clock::now();
+		auto now_c = std::chrono::system_clock::to_time_t(now);
+		auto now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()) % 1000;
+		auto systm = std::localtime(&now_c);
 		LOG("%02d:%02d:%02d.%03d\t",
-			sys.wHour,
-			sys.wMinute,
-			sys.wSecond,
-			sys.wMilliseconds);
+			systm->tm_hour,
+			systm->tm_min,
+			systm->tm_sec,
+			static_cast<int>(now_ms.count()));
 		LOG("<OnRtnDepthMarketData>");
 		if (pDepthMarketData)
 		{
@@ -441,7 +441,7 @@ public:
 		LOG("</OnRspSubForQuoteRsp>\n");
 		if (bIsLast)
 		{
-			SetEvent(xinhao);
+			//SetEvent(xinhao);
 		}
 	};
 
@@ -493,7 +493,7 @@ public:
 		LOG("</OnRspUnSubForQuoteRsp>\n");
 		if (bIsLast)
 		{
-			SetEvent(xinhao);
+			//SetEvent(xinhao);
 		}
 	};
 
@@ -521,7 +521,7 @@ public:
 
 		CThostFtdcQryMulticastInstrumentField a = { 0 };
 		a.TopicID = atoi(new_TopicID.c_str());
-		//strcpy_s(a.InstrumentID, "");
+		//strcpy(a.InstrumentID, "");
 		int b = m_pUserMdApi->ReqQryMulticastInstrument(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询组播合约......发送成功\n" : "请求查询组播合约......发送失败，序号=[%d]\n", b);
 	}
@@ -562,34 +562,36 @@ public:
 	~CSimpleHandler() {}
 	virtual void OnFrontConnected()
 	{
-		printf("ThreadID: %d\n", GetCurrentThreadId()); //经测试这个函数速度更快
+		std::ostringstream oss;
+		oss << std::this_thread::get_id() << std::endl;
+		printf("ThreadID: %s\n", oss.str().c_str());
 		LOG("<OnFrontConnected>\n");
 		LOG("</OnFrontConnected>\n");
-		strcpy_s(g_chBrokerID, getConfig("config", "BrokerID").c_str());
-		strcpy_s(g_chUserID, getConfig("config", "UserID").c_str());
-		strcpy_s(g_chPassword, getConfig("config", "Password").c_str());
-		strcpy_s(g_chInvestorID, getConfig("config", "InvestorID").c_str());
-		strcpy_s(g_chAuthCode, getConfig("config", "AuthCode").c_str());
-		strcpy_s(g_chAppID, getConfig("config", "AppID").c_str());
-		strcpy_s(g_chInstrumentID, getConfig("config", "InstrumentID").c_str());
-		strcpy_s(g_chExchangeID, getConfig("config", "ExchangeID").c_str());
+		strcpy(g_chBrokerID, getConfig("config", "BrokerID").c_str());
+		strcpy(g_chUserID, getConfig("config", "UserID").c_str());
+		strcpy(g_chPassword, getConfig("config", "Password").c_str());
+		strcpy(g_chInvestorID, getConfig("config", "InvestorID").c_str());
+		strcpy(g_chAuthCode, getConfig("config", "AuthCode").c_str());
+		strcpy(g_chAppID, getConfig("config", "AppID").c_str());
+		strcpy(g_chInstrumentID, getConfig("config", "InstrumentID").c_str());
+		strcpy(g_chExchangeID, getConfig("config", "ExchangeID").c_str());
 
-		strcpy_s(g_NewExecOrderRef, "");
-		strcpy_s(g_NewExecOrderSysID, "");
+		strcpy(g_NewExecOrderRef, "");
+		strcpy(g_NewExecOrderSysID, "");
 		g_NewFrontID = 0;
 		g_NewSessionID = 0;
-		SetEvent(g_hEvent);
+		//SetEvent(g_hEvent);
 	}
 
 	//请求查询银期签约关系
 	void ReqQryAccountregister()
 	{
 		CThostFtdcQryAccountregisterField a = { 0 };
-		//strcpy_s(a.BrokerID, g_chBrokerID);
-		//strcpy_s(a.AccountID, g_chInvestorID);
-		//strcpy_s(a.BankID, "3");
-		//strcpy_s(a.BankBranchID, "0740");
-		//strcpy_s(a.CurrencyID, "CNY");
+		//strcpy(a.BrokerID, g_chBrokerID);
+		//strcpy(a.AccountID, g_chInvestorID);
+		//strcpy(a.BankID, "3");
+		//strcpy(a.BankBranchID, "0740");
+		//strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqQryAccountregister(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询银期签约关系......发送成功\n" : "请求查询银期签约关系......发送失败，序号=[%d]\n", b);
 	}
@@ -598,8 +600,8 @@ public:
 	void ReqQryContractBank()
 	{
 		CThostFtdcQryContractBankField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		//strcpy_s(a.BankID, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		//strcpy(a.BankID, "");
 		int b = m_pUserApi->ReqQryContractBank(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询银期签约关系......发送成功\n" : "请求查询银期签约关系......发送失败，序号=[%d]\n", b);
 	}
@@ -607,8 +609,8 @@ public:
 	void ReqQryDepthMarketData()
 	{
 		CThostFtdcQryDepthMarketDataField a = { 0 };
-		//strcpy_s(a.ExchangeID, "SHFE");
-		//strcpy_s(a.BankID, g_chBrokerID);
+		//strcpy(a.ExchangeID, "SHFE");
+		//strcpy(a.BankID, g_chBrokerID);
 		int b = m_pUserApi->ReqQryDepthMarketData(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询行情......发送成功\n" : "请求查询行情......发送失败，序号=[%d]\n", b);
 	}
@@ -617,9 +619,9 @@ public:
 	void ReqQryBrokerTradingAlgos()
 	{
 		CThostFtdcQryBrokerTradingAlgosField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		//strcpy_s(a.ExchangeID, g_chExchangeID);
-		//strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		//strcpy(a.ExchangeID, g_chExchangeID);
+		//strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryBrokerTradingAlgos(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询经纪公司交易算法......发送成功\n" : "请求查询经纪公司交易算法......发送失败，序号=[%d]\n", b);
 	}
@@ -628,8 +630,8 @@ public:
 	void ReqQryCFMMCTradingAccountKey()
 	{
 		CThostFtdcQryCFMMCTradingAccountKeyField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chUserID);
 		int b = m_pUserApi->ReqQryCFMMCTradingAccountKey(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询保证金监管系统经纪公司资金账户密钥......发送成功\n" : "请求查询保证金监管系统经纪公司资金账户密钥......发送失败，序号=[%d]\n", b);
 	}
@@ -637,15 +639,15 @@ public:
 	//客户端认证
 	void ReqAuthenticate()
 	{
-		strcpy_s(g_chAuthCode, getConfig("config", "AuthCode").c_str());
-		strcpy_s(g_chAppID, getConfig("config", "AppID").c_str());
+		strcpy(g_chAuthCode, getConfig("config", "AuthCode").c_str());
+		strcpy(g_chAppID, getConfig("config", "AppID").c_str());
 
 		CThostFtdcReqAuthenticateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
-		strcpy_s(a.AuthCode, g_chAuthCode);
-		strcpy_s(a.AppID, g_chAppID);
-		//strcpy_s(a.UserProductInfo, g_chAppID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
+		strcpy(a.AuthCode, g_chAuthCode);
+		strcpy(a.AppID, g_chAppID);
+		//strcpy(a.UserProductInfo, g_chAppID);
 		int b = m_pUserApi->ReqAuthenticate(&a, nRequestID++);
 		printf("\t客户端认证 = [%d]\n", b);
 	}
@@ -655,14 +657,14 @@ public:
 		int nRequestID, bool bIsLast)
 	{
 		CTraderSpi::OnRspAuthenticate(pRspAuthenticateField, pRspInfo, nRequestID, bIsLast);
-		SetEvent(g_hEvent);
+		//SetEvent(g_hEvent);
 	}
 
 	void RegisterFensUserInfo()
 	{
 		CThostFtdcFensUserInfoField pFensUserInfo = { 0 };
-		strcpy_s(pFensUserInfo.BrokerID, getConfig("config", "BrokerID").c_str());
-		strcpy_s(pFensUserInfo.UserID, getConfig("config", "UserID").c_str());
+		strcpy(pFensUserInfo.BrokerID, getConfig("config", "BrokerID").c_str());
+		strcpy(pFensUserInfo.UserID, getConfig("config", "UserID").c_str());
 		pFensUserInfo.LoginMode = THOST_FTDC_LM_Trade;
 		m_pUserApi->RegisterFensUserInfo(&pFensUserInfo);
 	}
@@ -677,11 +679,11 @@ public:
 	void ReqUserLogin()
 	{
 		CThostFtdcReqUserLoginField reqUserLogin = { 0 };
-		strcpy_s(reqUserLogin.BrokerID, g_chBrokerID);
-		strcpy_s(reqUserLogin.UserID, g_chUserID);
-		strcpy_s(reqUserLogin.Password, g_chPassword);
-		//strcpy_s(reqUserLogin.ClientIPAddress, "::c0a8:0101");
-		strcpy_s(reqUserLogin.LoginRemark, "test");
+		strcpy(reqUserLogin.BrokerID, g_chBrokerID);
+		strcpy(reqUserLogin.UserID, g_chUserID);
+		strcpy(reqUserLogin.Password, g_chPassword);
+		//strcpy(reqUserLogin.ClientIPAddress, "::c0a8:0101");
+		strcpy(reqUserLogin.LoginRemark, "test");
 		// 发出登陆请求
 		m_pUserApi->ReqUserLogin(&reqUserLogin, nRequestID++);
 	}
@@ -701,14 +703,14 @@ public:
 				pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
 			//exit(-1);
 		}
-		SetEvent(g_hEvent);
+		// SetEvent(g_hEvent);
 	}
 
 	void ReqUserLogout()
 	{
 		CThostFtdcUserLogoutField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
 		m_pUserApi->ReqUserLogout(&a, nRequestID++);
 	}
 
@@ -729,7 +731,7 @@ public:
 		LOG("\tnRequestID [%d]\n", nRequestID);
 		LOG("\tbIsLast [%d]\n", bIsLast);
 		LOG("</OnRspUserLogout>\n");
-		SetEvent(g_hEvent);
+		//SetEvent(g_hEvent);
 	}
 
 	///请求确认结算单
@@ -737,9 +739,9 @@ public:
 	{
 		CThostFtdcSettlementInfoConfirmField Confirm = { 0 };
 		///经纪公司代码
-		strcpy_s(Confirm.BrokerID, g_chBrokerID);
+		strcpy(Confirm.BrokerID, g_chBrokerID);
 		///投资者代码
-		strcpy_s(Confirm.InvestorID, g_chInvestorID);
+		strcpy(Confirm.InvestorID, g_chInvestorID);
 		int b = m_pUserApi->ReqSettlementInfoConfirm(&Confirm, nRequestID++);
 		LOG((b == 0) ? "请求确认结算单......发送成功\n" : "请求确认结算单......发送失败，序号=[%d]\n", b);
 	}
@@ -749,7 +751,7 @@ public:
 		CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 	{
 		CTraderSpi::OnRspSettlementInfoConfirm(pSettlementInfoConfirm, pRspInfo, nRequestID, bIsLast);
-		SetEvent(g_hEvent);
+		//SetEvent(g_hEvent);
 	}
 
 	///用户口令更新请求
@@ -759,10 +761,10 @@ public:
 		LOG("请输入新登录密码：\n");
 		cin >> newpassword;
 		CThostFtdcUserPasswordUpdateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
-		strcpy_s(a.OldPassword, g_chPassword);
-		strcpy_s(a.NewPassword, newpassword.c_str());
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
+		strcpy(a.OldPassword, g_chPassword);
+		strcpy(a.NewPassword, newpassword.c_str());
 		int b = m_pUserApi->ReqUserPasswordUpdate(&a, nRequestID++);
 		LOG((b == 0) ? "用户口令更新请求......发送成功\n" : "用户口令更新请求......发送失败，序号=[%d]\n", b);
 	}
@@ -771,7 +773,7 @@ public:
 	virtual void OnRspUserPasswordUpdate(CThostFtdcUserPasswordUpdateField *pUserPasswordUpdate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 	{
 		CTraderSpi::OnRspUserPasswordUpdate(pUserPasswordUpdate, pRspInfo, nRequestID, bIsLast);
-		SetEvent(g_hEvent);
+		//SetEvent(g_hEvent);
 	}
 
 	///资金账户口令更新请求
@@ -781,11 +783,11 @@ public:
 		LOG("请输入新资金密码：\n");
 		cin >> newpassword;
 		CThostFtdcTradingAccountPasswordUpdateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.AccountID, g_chInvestorID);
-		strcpy_s(a.OldPassword, g_chPassword);
-		strcpy_s(a.NewPassword, newpassword.c_str());
-		strcpy_s(a.CurrencyID, "CNY");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.AccountID, g_chInvestorID);
+		strcpy(a.OldPassword, g_chPassword);
+		strcpy(a.NewPassword, newpassword.c_str());
+		strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqTradingAccountPasswordUpdate(&a, nRequestID++);
 		LOG((b == 0) ? "资金账户口令更新请求......发送成功\n" : "资金账户口令更新请求......发送失败，序号=[%d]\n", b);
 	}
@@ -794,7 +796,7 @@ public:
 	virtual void OnRspTradingAccountPasswordUpdate(CThostFtdcTradingAccountPasswordUpdateField *pTradingAccountPasswordUpdate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 	{
 		CTraderSpi::OnRspTradingAccountPasswordUpdate(pTradingAccountPasswordUpdate, pRspInfo, nRequestID, bIsLast);
-		SetEvent(g_hEvent);
+		//SetEvent(g_hEvent);
 	}
 
 	///预埋单录入//限价单
@@ -804,12 +806,13 @@ public:
 		LOG("请输入限价单价格：(默认0)\n");
 		cin >> limitprice;
 		CThostFtdcParkedOrderField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, a.OrderRef, 10);
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(a.OrderRef, order_ref.c_str());
 		a.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
 		a.Direction = THOST_FTDC_D_Buy;
 		a.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
@@ -823,7 +826,7 @@ public:
 		a.StopPrice = 0;
 		a.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		a.IsAutoSuspend = 0;
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		int b = m_pUserApi->ReqParkedOrderInsert(&a, nRequestID++);
 		LOG((b == 0) ? "请求录入预埋单......发送成功\n" : "请求录入预埋单......发送失败，序号=[%d]\n", b);
 	}
@@ -832,15 +835,15 @@ public:
 	void ReqParkedOrderAction()
 	{
 		CThostFtdcParkedOrderActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		//strcpy_s(a.OrderRef, "          15");
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		//strcpy(a.OrderRef, "          15");
+		strcpy(a.ExchangeID, g_chExchangeID);
 		/*a.FrontID = 1;
 		a.SessionID = -287506422;*/
-		strcpy_s(a.OrderSysID, g_chOrderSysID);
-		strcpy_s(a.UserID, g_chUserID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.OrderSysID, g_chOrderSysID);
+		strcpy(a.UserID, g_chUserID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		a.ActionFlag = THOST_FTDC_AF_Delete;
 		int b = m_pUserApi->ReqParkedOrderAction(&a, nRequestID++);
 		LOG((b == 0) ? "请求录入预埋撤单......发送成功\n" : "请求录入预埋撤单......发送失败，序号=[%d]\n", b);
@@ -850,9 +853,9 @@ public:
 	void ReqRemoveParkedOrder()
 	{
 		CThostFtdcRemoveParkedOrderField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.ParkedOrderID, g_chParkedOrderID1);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.ParkedOrderID, g_chParkedOrderID1);
 		int b = m_pUserApi->ReqRemoveParkedOrder(&a, nRequestID++);
 		LOG((b == 0) ? "请求删除预埋单......发送成功\n" : "请求删除预埋单......发送失败，序号=[%d]\n", b);
 	}
@@ -861,9 +864,9 @@ public:
 	void ReqRemoveParkedOrderAction()
 	{
 		CThostFtdcRemoveParkedOrderActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.ParkedOrderActionID, g_chParkedOrderActionID1);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.ParkedOrderActionID, g_chParkedOrderActionID1);
 		int b = m_pUserApi->ReqRemoveParkedOrderAction(&a, nRequestID++);
 		LOG((b == 0) ? "请求删除预埋撤单......发送成功\n" : "请求删除预埋撤单......发送失败，序号=[%d]\n", b);
 	}
@@ -877,14 +880,15 @@ public:
 		cin >> new_limitprice;
 
 		CThostFtdcInputOrderField ord = { 0 };
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef, 10);
-		//strcpy_s(ord.OrderRef,"");
-		//strcpy_s(ord.OrderRef, itoa(OrderRef_num));
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());
+		//strcpy(ord.OrderRef,"");
+		//strcpy(ord.OrderRef, itoa(OrderRef_num));
 		ord.OrderPriceType = THOST_FTDC_OPT_AnyPrice;
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
 
@@ -899,7 +903,7 @@ public:
 		}
 		else {
 			LOG("输入错误请重新输入\n");
-			_getch();
+			cin.get();
 			goto Direction;
 		}
 		int num2;
@@ -928,7 +932,7 @@ public:
 		}
 		else {
 			LOG("输入错误请重新输入\n");
-			_getch();
+			cin.get();
 			goto CombOffsetFlag;
 		}
 		ord.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;
@@ -942,7 +946,7 @@ public:
 		ord.StopPrice = atoi(new_limitprice.c_str());
 		ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		ord.IsAutoSuspend = 1;
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -958,14 +962,13 @@ public:
 
 		CThostFtdcInputOrderField ord = { 0 };
 		ord.RequestID = 1234;
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef,10);
-		//strcpy_s(ord.OrderRef,"");
-		//strcpy_s(ord.OrderRef, itoa(OrderRef_num));
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());		
 		ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
 		
@@ -980,7 +983,7 @@ public:
 		}
 		else {
 			LOG("输入错误请重新输入\n");
-			_getch();
+			cin.get();
 			goto Direction;
 		}
 		int num2;
@@ -1009,7 +1012,7 @@ public:
 		}
 		else {
 			LOG("输入错误请重新输入\n");
-			_getch();
+			cin.get();
 			goto CombOffsetFlag;
 		}
 		ord.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;
@@ -1023,7 +1026,7 @@ public:
 		ord.StopPrice = 0;
 		ord.ForceCloseReason = THOST_FTDC_FCC_LackDeposit;
 		ord.IsAutoSuspend = 0;
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -1040,13 +1043,14 @@ public:
 		cin >> new_StopPrice;
 
 		CThostFtdcInputOrderField ord = { 0 };
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
-		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef, 10);
-		//strcpy_s(ord.OrderRef, "");
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
+		OrderRef_num++;		
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());
+		//strcpy(ord.OrderRef, "");
 		ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
 		ord.Direction = THOST_FTDC_D_Buy;//买
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
@@ -1061,7 +1065,7 @@ public:
 		ord.StopPrice = new_StopPrice;
 		ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		ord.IsAutoSuspend = 0;
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -1078,13 +1082,14 @@ public:
 		cin >> new_StopPrice;
 
 		CThostFtdcInputOrderField ord = { 0 };
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef, 10);
-		//strcpy_s(ord.OrderRef, "");
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());		
+		//strcpy(ord.OrderRef, "");
 		ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
 		ord.Direction = THOST_FTDC_D_Buy;//买
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
@@ -1099,7 +1104,7 @@ public:
 		ord.StopPrice = new_StopPrice;
 		ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		ord.IsAutoSuspend = 0;
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -1116,13 +1121,14 @@ public:
 		cin >> insert_num;
 
 		CThostFtdcInputOrderField ord = { 0 };
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef, 10);
-		//strcpy_s(ord.OrderRef, "");
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());			
+		//strcpy(ord.OrderRef, "");
 		ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
 		ord.Direction = THOST_FTDC_D_Buy;//买
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
@@ -1137,7 +1143,7 @@ public:
 		ord.StopPrice = 0;
 		ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		ord.IsAutoSuspend = 0;
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -1154,13 +1160,14 @@ public:
 		cin >> insert_num;
 
 		CThostFtdcInputOrderField ord = { 0 };
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef, 10);
-		//strcpy_s(ord.OrderRef, "");
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());		
+		//strcpy(ord.OrderRef, "");
 		ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
 		ord.Direction = THOST_FTDC_D_Buy;//买
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
@@ -1175,7 +1182,7 @@ public:
 		ord.StopPrice = 0;
 		ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		ord.IsAutoSuspend = 0;
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -1184,13 +1191,14 @@ public:
 	void ReqOrderInsert_AnyPrice()
 	{
 		CThostFtdcInputOrderField ord = { 0 };
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef, 10);
-		//strcpy_s(ord.OrderRef, "");
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());		
+		//strcpy(ord.OrderRef, "");
 		ord.OrderPriceType = THOST_FTDC_OPT_AnyPrice;
 		ord.Direction = THOST_FTDC_D_Buy;//买
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
@@ -1206,7 +1214,7 @@ public:
 		//ord.StopPrice = 0;
 		ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;//非强平
 		ord.IsAutoSuspend = 0;
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -1215,13 +1223,14 @@ public:
 	void ReqOrderInsert_BestPrice()
 	{
 		CThostFtdcInputOrderField ord = { 0 };
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef, 10);
-		//strcpy_s(ord.OrderRef, "");
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());		
+		//strcpy(ord.OrderRef, "");
 		ord.OrderPriceType = THOST_FTDC_OPT_BestPrice;
 		ord.Direction = THOST_FTDC_D_Buy;//买
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
@@ -1236,7 +1245,7 @@ public:
 		ord.StopPrice = 0;
 		ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		ord.IsAutoSuspend = 0;
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -1249,13 +1258,14 @@ public:
 		cin >> new_limitprice;
 
 		CThostFtdcInputOrderField ord = { 0 };
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef, 10);
-		//strcpy_s(ord.OrderRef, "");
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());		
+		//strcpy(ord.OrderRef, "");
 		ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
 		ord.Direction = THOST_FTDC_D_Buy;//买
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
@@ -1270,7 +1280,7 @@ public:
 		ord.StopPrice = 0;
 		ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		ord.IsAutoSuspend = 0;
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -1283,13 +1293,14 @@ public:
 		cin >> new_limitprice;
 
 		CThostFtdcInputOrderField ord = { 0 };
-		strcpy_s(ord.BrokerID, g_chBrokerID);
-		strcpy_s(ord.InvestorID, g_chInvestorID);
-		strcpy_s(ord.InstrumentID, g_chInstrumentID);
-		strcpy_s(ord.UserID, g_chUserID);
+		strcpy(ord.BrokerID, g_chBrokerID);
+		strcpy(ord.InvestorID, g_chInvestorID);
+		strcpy(ord.InstrumentID, g_chInstrumentID);
+		strcpy(ord.UserID, g_chUserID);
 		OrderRef_num++;
-		itoa(OrderRef_num, ord.OrderRef, 10);
-		//strcpy_s(ord.OrderRef, "");
+		std::string order_ref = std::to_string(OrderRef_num);
+		strcpy(ord.OrderRef, order_ref.c_str());
+		//strcpy(ord.OrderRef, "");
 		ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
 		ord.Direction = THOST_FTDC_D_Buy;//买
 		ord.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
@@ -1305,7 +1316,7 @@ public:
 		ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		ord.IsAutoSuspend = 0;
 		ord.IsSwapOrder = 1;//互换单标志
-		strcpy_s(ord.ExchangeID, g_chExchangeID);
+		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
 		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]\n", a);
 	}
@@ -1314,15 +1325,15 @@ public:
 	void ReqCombActionInsert()
 	{
 		CThostFtdcInputCombActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		//strcpy_s(a.CombActionRef,"");//组合引用
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		//strcpy(a.CombActionRef,"");//组合引用
 		a.Direction = THOST_FTDC_D_Sell;//买
 		a.Volume = 1;
 		a.CombDirection = THOST_FTDC_CMDR_Comb;
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;//投机
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqCombActionInsert(&a, nRequestID++);
 		LOG((ab == 0) ? "申请组合录入请求......发送成功\n" : "申请组合录入请求......发送失败，序号=[%d]\n", ab);
 	}
@@ -1331,17 +1342,17 @@ public:
 	void ReqOrderAction_Ordinary()
 	{
 		CThostFtdcInputOrderActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		a.OrderActionRef = 1;
-		strcpy_s(a.OrderRef, g_chOrderRef);
+		strcpy(a.OrderRef, g_chOrderRef);
 		//a.FrontID = g_chFrontID;
 		//a.SessionID = g_chSessionID;
-		strcpy_s(a.ExchangeID, g_chExchangeID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.OrderSysID, g_chOrderSysID);
+		strcpy(a.ExchangeID, g_chExchangeID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.OrderSysID, g_chOrderSysID);
 		a.ActionFlag = THOST_FTDC_AF_Delete;
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.UserID, g_chUserID);
 		int ab = m_pUserApi->ReqOrderAction(&a, nRequestID++);
 		LOG((ab == 0) ? "报单操作请求......发送成功\n" : "报单操作请求......发送失败，序号=[%d]\n", ab);
 	}
@@ -1350,12 +1361,12 @@ public:
 	void ReqExecOrderInsert(int a)
 	{
 		CThostFtdcInputExecOrderField OrderInsert = { 0 };
-		strcpy_s(OrderInsert.BrokerID, g_chBrokerID);
-		strcpy_s(OrderInsert.InvestorID, g_chInvestorID);
-		strcpy_s(OrderInsert.InstrumentID, g_chInstrumentID);
-		strcpy_s(OrderInsert.ExchangeID, g_chExchangeID);
-		//strcpy_s(OrderInsert.ExecOrderRef, "00001");
-		strcpy_s(OrderInsert.UserID, g_chUserID);
+		strcpy(OrderInsert.BrokerID, g_chBrokerID);
+		strcpy(OrderInsert.InvestorID, g_chInvestorID);
+		strcpy(OrderInsert.InstrumentID, g_chInstrumentID);
+		strcpy(OrderInsert.ExchangeID, g_chExchangeID);
+		//strcpy(OrderInsert.ExecOrderRef, "00001");
+		strcpy(OrderInsert.UserID, g_chUserID);
 		OrderInsert.Volume = 1;
 		OrderInsert.RequestID = 1;
 		OrderInsert.OffsetFlag = THOST_FTDC_OF_Close;//开平标志
@@ -1371,10 +1382,10 @@ public:
 		//OrderInsert.ReservePositionFlag = THOST_FTDC_EOPF_UnReserve;//不保留头寸
 		OrderInsert.CloseFlag = THOST_FTDC_EOCF_NotToClose;//期权行权后生成的头寸是否自动平仓类型
 		//OrderInsert.CloseFlag = THOST_FTDC_EOCF_AutoClose;//自动平仓
-		//strcpy_s(OrderInsert.InvestUnitID, "");AccountID
-		//strcpy_s(OrderInsert.AccountID, "");
-		//strcpy_s(OrderInsert.CurrencyID, "CNY");
-		//strcpy_s(OrderInsert.ClientID, "");
+		//strcpy(OrderInsert.InvestUnitID, "");AccountID
+		//strcpy(OrderInsert.AccountID, "");
+		//strcpy(OrderInsert.CurrencyID, "CNY");
+		//strcpy(OrderInsert.ClientID, "");
 		int b = m_pUserApi->ReqExecOrderInsert(&OrderInsert, 1);
 		LOG((b == 0) ? "执行宣告录入请求......发送成功\n" : "执行宣告录入请求......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1383,20 +1394,20 @@ public:
 	void ReqExecOrderAction()
 	{
 		CThostFtdcInputExecOrderActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		a.ExecOrderActionRef = 1;
-		strcpy_s(a.ExecOrderRef, g_NewExecOrderRef);
+		strcpy(a.ExecOrderRef, g_NewExecOrderRef);
 		a.FrontID = g_NewFrontID;
 		a.SessionID = g_NewSessionID;
-		strcpy_s(a.ExchangeID, g_chExchangeID);
-		strcpy_s(a.ExecOrderSysID, g_NewExecOrderSysID);
+		strcpy(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ExecOrderSysID, g_NewExecOrderSysID);
 		a.ActionFlag = THOST_FTDC_AF_Delete;//删除
-		strcpy_s(a.UserID, g_chUserID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		//strcpy_s(a.InvestUnitID, "");
-		//strcpy_s(a.IPAddress, "");
-		//strcpy_s(a.MacAddress, "");
+		strcpy(a.UserID, g_chUserID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		//strcpy(a.InvestUnitID, "");
+		//strcpy(a.IPAddress, "");
+		//strcpy(a.MacAddress, "");
 		int b = m_pUserApi->ReqExecOrderAction(&a, 1);
 		LOG((b == 0) ? "执行宣告操作请求......发送成功\n" : "执行宣告操作请求......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1405,13 +1416,13 @@ public:
 	void ReqBatchOrderAction()
 	{
 		CThostFtdcInputBatchOrderActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		//a.OrderActionRef = 1;
 		a.FrontID = g_chFrontID;
 		//a.SessionID = g_chSessionID;
-		strcpy_s(a.ExchangeID,g_chExchangeID);
-		strcpy_s(a.UserID,g_chUserID);
+		strcpy(a.ExchangeID,g_chExchangeID);
+		strcpy(a.UserID,g_chUserID);
 		int ab = m_pUserApi->ReqBatchOrderAction(&a, nRequestID++);
 		LOG((ab == 0) ? "批量报单操作请求......发送成功\n" : "批量报单操作请求......发送失败，序号=[%d]\n", ab);
 	}
@@ -1424,10 +1435,10 @@ public:
 		vector_ExchangeID.clear();
 		vector_InstrumentID.clear();
 		CThostFtdcQryOrderField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		//strcpy_s(a.InstrumentID, g_chInstrumentID);
-		//strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		//strcpy(a.InstrumentID, g_chInstrumentID);
+		//strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqQryOrder(&a, nRequestID++);
 		LOG((ab == 0) ? "请求查询报单......发送成功\n" : "请求查询报单......发送失败，序号=[%d]\n", ab);
 	}
@@ -1444,16 +1455,16 @@ public:
 		cin >> stop_price;
 
 		CThostFtdcInputOrderField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.UserID, g_chUserID);
 		a.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
 		a.Direction = THOST_FTDC_D_Buy;//买
 		//a.CombOffsetFlag[0] = THOST_FTDC_OF_Open;
 		a.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;
-		strcpy_s(a.CombOffsetFlag, "0");
-		strcpy_s(a.CombHedgeFlag, "1");
+		strcpy(a.CombOffsetFlag, "0");
+		strcpy(a.CombHedgeFlag, "1");
 		a.LimitPrice = atoi(limit_price.c_str());
 		a.VolumeTotalOriginal = 1;
 		a.TimeCondition = THOST_FTDC_TC_GFD;
@@ -1512,7 +1523,7 @@ public:
 		//itoa(a.StopPrice, const_cast<char *>(getConfig("config", "StopPrice").c_str()), 10);
 		a.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
 		a.IsAutoSuspend = 0;
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqOrderInsert(&a, nRequestID++);
 		LOG((ab == 0) ? "请求报入条件单......发送成功\n" : "请求报入条件单......发送失败，序号=[%d]\n", ab);
 	}
@@ -1521,21 +1532,21 @@ public:
 	void ReqOrderAction_Condition()
 	{
 		CThostFtdcInputOrderActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.UserID, g_chUserID);
 		if (chioce_action == 0)
 		{
 			a.FrontID = g_chFrontID;
 			a.SessionID = g_chSessionID;
-			strcpy_s(a.OrderRef, g_chOrderRef);
+			strcpy(a.OrderRef, g_chOrderRef);
 		}
 		if (chioce_action == 1)
 		{
-			strcpy_s(a.OrderSysID, g_chOrderSysID);
+			strcpy(a.OrderSysID, g_chOrderSysID);
 		}
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		a.ActionFlag = THOST_FTDC_AF_Delete;
 		int ab = m_pUserApi->ReqOrderAction(&a, nRequestID++);
 		LOG((ab == 0) ? "请求撤销条件单......发送成功\n" : "请求撤销条件单......发送失败，序号=[%d]\n", ab);
@@ -1545,15 +1556,15 @@ public:
 	void ReqOrderAction_forqry(int action_num)
 	{
 		CThostFtdcInputOrderActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		//strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		//strcpy(a.UserID, g_chUserID);
 
-		strcpy_s(a.OrderSysID, vector_OrderSysID.at(action_num - 1).c_str());
-		strcpy_s(a.ExchangeID, vector_ExchangeID.at(action_num - 1).c_str());
-		strcpy_s(a.InstrumentID, vector_InstrumentID.at(action_num - 1).c_str());
+		strcpy(a.OrderSysID, vector_OrderSysID.at(action_num - 1).c_str());
+		strcpy(a.ExchangeID, vector_ExchangeID.at(action_num - 1).c_str());
+		strcpy(a.InstrumentID, vector_InstrumentID.at(action_num - 1).c_str());
 
-		strcpy_s(a.OrderRef, vector_OrderRef.at(action_num - 1).c_str());
+		strcpy(a.OrderRef, vector_OrderRef.at(action_num - 1).c_str());
 		a.FrontID = vector_FrontID.at(action_num - 1);
 		a.SessionID = vector_SessionID.at(action_num - 1);
 
@@ -1566,24 +1577,24 @@ public:
 	void ReqQryTrade()
 	{
 		CThostFtdcQryTradeField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		string instr;
 		instr.clear();
 		LOG("请输入合约代码(不输入则为空)\n");
 		cin.ignore();
 		getline(cin, instr);
-		strcpy_s(a.InstrumentID, instr.c_str());
+		strcpy(a.InstrumentID, instr.c_str());
 
 		string Exch;
 		Exch.clear();
 		LOG("请输入交易所代码(不输入则为空)\n");
 		//cin.ignore();
 		getline(cin, Exch);
-		strcpy_s(a.ExchangeID, Exch.c_str());
-		/*strcpy_s(a.TradeID, "");
-		strcpy_s(a.TradeTimeStart, "");
-		strcpy_s(a.TradeTimeEnd, "");*/
+		strcpy(a.ExchangeID, Exch.c_str());
+		/*strcpy(a.TradeID, "");
+		strcpy(a.TradeTimeStart, "");
+		strcpy(a.TradeTimeEnd, "");*/
 		int b = m_pUserApi->ReqQryTrade(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询成交......发送成功\n" : "请求查询成交......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1592,10 +1603,10 @@ public:
 	void ReqQryParkedOrder()
 	{
 		CThostFtdcQryParkedOrderField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		//strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		//strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqQryParkedOrder(&a, nRequestID++);
 		LOG((ab == 0) ? "请求查询预埋单......发送成功\n" : "请求查询预埋单......发送失败，序号=[%d]\n", ab);
 	}
@@ -1604,10 +1615,10 @@ public:
 	void ReqQryParkedOrderAction()
 	{
 		CThostFtdcQryParkedOrderActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqQryParkedOrderAction(&a, nRequestID++);
 		LOG((ab == 0) ? "请求查询服务器预埋撤单......发送成功\n" : "请求查询服务器预埋撤单......发送失败，序号=[%d]\n", ab);
 	}
@@ -1616,9 +1627,9 @@ public:
 	void ReqQryTradingAccount()
 	{
 		CThostFtdcQryTradingAccountField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.CurrencyID, "CNY");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.CurrencyID, "CNY");
 		int ab = m_pUserApi->ReqQryTradingAccount(&a, nRequestID++);
 		LOG((ab == 0) ? "请求查询资金账户......发送成功\n" : "请求查询资金账户......发送失败，序号=[%d]\n", ab);
 	}
@@ -1633,22 +1644,22 @@ public:
 	void ReqQryInvestorPosition()
 	{
 		CThostFtdcQryInvestorPositionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 	/*	string instr;
 		instr.clear();
 		cin.ignore();
 		LOG("请输入合约代码(不输入则为空)：\n");
 		getline(cin, instr);
-		strcpy_s(a.InstrumentID, instr.c_str());*/
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.InstrumentID, instr.c_str());*/
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		/*string exch;
 		exch.clear();
 		cin.ignore();
 		LOG("请输入交易所代码(不输入则为空)：\n");
 		getline(cin, exch);
-		strcpy_s(a.ExchangeID, exch.c_str());*/
-		//strcpy_s(a.InstrumentID, "SPD");
+		strcpy(a.ExchangeID, exch.c_str());*/
+		//strcpy(a.InstrumentID, "SPD");
 		int b = m_pUserApi->ReqQryInvestorPosition(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询投资者持仓......发送成功\n" : "请求查询投资者持仓......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1657,24 +1668,24 @@ public:
 	void ReqQryInvestorPositionDetail()
 	{
 		CThostFtdcQryInvestorPositionDetailField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		/*string instr;
 		instr.clear();
 		cin.ignore();
 		LOG("请输入合约代码(不输入则为空)\n");
 		getline(cin, instr);
-		strcpy_s(a.InstrumentID, instr.c_str());*/
+		strcpy(a.InstrumentID, instr.c_str());*/
 
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		/*string exch;
 		exch.clear();
 		cin.ignore();
 		LOG("请输入交易所代码(不输入则为空)：\n");
 		getline(cin, exch);
-		strcpy_s(a.ExchangeID, exch.c_str());*/
+		strcpy(a.ExchangeID, exch.c_str());*/
 
-		//strcpy_s(a.InstrumentID, g_chInstrumentID);
+		//strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryInvestorPositionDetail(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询投资者持仓明细......发送成功\n" : "请求查询投资者持仓明细......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1683,8 +1694,8 @@ public:
 	void ReqQryExchangeMarginRate()
 	{
 		CThostFtdcQryExchangeMarginRateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;//投机
 		int b = m_pUserApi->ReqQryExchangeMarginRate(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询交易所保证金率......发送成功\n" : "请求查询交易所保证金率......发送失败，错误序号=[%d]\n", b);
@@ -1694,10 +1705,10 @@ public:
 	void ReqQryInstrumentMarginRate()
 	{
 		CThostFtdcQryInstrumentMarginRateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.ExchangeID,g_chExchangeID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.ExchangeID,g_chExchangeID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;//投机
 		int b = m_pUserApi->ReqQryInstrumentMarginRate(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询合约保证金率......发送成功\n" : "请求查询合约保证金率......发送失败，错误序号=[%d]\n", b);
@@ -1707,10 +1718,10 @@ public:
 	void ReqQryInstrumentCommissionRate()
 	{
 		CThostFtdcQryInstrumentCommissionRateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		int b = m_pUserApi->ReqQryInstrumentCommissionRate(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询合约手续费率......发送成功\n" : "请求查询合约手续费率......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1719,9 +1730,9 @@ public:
 	void ReqQryMMInstrumentCommissionRate()
 	{
 		CThostFtdcQryMMInstrumentCommissionRateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryMMInstrumentCommissionRate(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询做市商合约手续费率......发送成功\n" : "请求查询做市商合约手续费率......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1730,9 +1741,9 @@ public:
 	void ReqQryMMOptionInstrCommRate()
 	{
 		CThostFtdcQryMMOptionInstrCommRateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryMMOptionInstrCommRate(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询做市商期权合约手续费......发送成功\n" : "请求查询做市商期权合约手续费......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1741,9 +1752,9 @@ public:
 	void ReqQryInstrumentOrderCommRate()
 	{
 		CThostFtdcQryInstrumentOrderCommRateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryInstrumentOrderCommRate(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询报单手续费......发送成功\n" : "请求查询报单手续费......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1752,8 +1763,8 @@ public:
 	void ReqQryOptionInstrCommRate()
 	{
 		CThostFtdcQryOptionInstrCommRateField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		string Inst;
 		string Exch;
 		string InvestUnit;
@@ -1763,9 +1774,9 @@ public:
 		cin >> Exch;
 		LOG("请输入投资者单元代码:(不填则为空)");
 		cin >> InvestUnit;
-		strcpy_s(a.InstrumentID, Inst.c_str());
-		strcpy_s(a.ExchangeID, Exch.c_str());
-		strcpy_s(a.InvestUnitID, InvestUnit.c_str());
+		strcpy(a.InstrumentID, Inst.c_str());
+		strcpy(a.ExchangeID, Exch.c_str());
+		strcpy(a.InvestUnitID, InvestUnit.c_str());
 		int b = m_pUserApi->ReqQryOptionInstrCommRate(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询期权合约手续费......发送成功\n" : "请求查询期权合约手续费......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1774,10 +1785,10 @@ public:
 	void ReqQryInstrument()
 	{
 		CThostFtdcQryInstrumentField a = { 0 };
-		strcpy_s(a.ExchangeID, g_chExchangeID);
-		//strcpy_s(a.InstrumentID, g_chInstrumentID);
-		//strcpy_s(a.ExchangeInstID,"");
-		//strcpy_s(a.ProductID, "a");
+		strcpy(a.ExchangeID, g_chExchangeID);
+		//strcpy(a.InstrumentID, g_chInstrumentID);
+		//strcpy(a.ExchangeInstID,"");
+		//strcpy(a.ProductID, "a");
 		int b = m_pUserApi->ReqQryInstrument(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询合约......发送成功\n" : "请求查询合约......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1792,7 +1803,7 @@ public:
 		}
 		if (bIsLast)
 		{
-			SetEvent(xinhao);
+			//SetEvent(xinhao);
 		}
 	}
 
@@ -1800,12 +1811,12 @@ public:
 	void ReqQrySettlementInfo()
 	{
 		CThostFtdcQrySettlementInfoField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		string Traday;
 		LOG("请输入交易日期或者交易月份(例如:20180101,月份则201801):");
 		cin >> Traday;
-		strcpy_s(a.TradingDay, Traday.c_str());
+		strcpy(a.TradingDay, Traday.c_str());
 		int b = m_pUserApi->ReqQrySettlementInfo(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询投资者结算结果......发送成功\n" : "请求查询投资者结算结果......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1814,8 +1825,8 @@ public:
 	void ReqQryTransferSerial()
 	{
 		CThostFtdcQryTransferSerialField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.AccountID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.AccountID, g_chInvestorID);
 	cir1:int bankid;
 		LOG("请输入你需要的查询的银行\n");
 		LOG("1.工商银行\n");
@@ -1836,8 +1847,9 @@ public:
 		cin >> bankid;
 		if (bankid == 1 | 2 | 3 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16)
 		{
-			//strcpy_s(a.BankID, itoa(bankid, a.BankID, 10));///银行代码
-			itoa(bankid, a.BankID, 10);
+			//strcpy(a.BankID, itoa(bankid, a.BankID, 10));///银行代码
+			std::string bankID = std::to_string(OrderRef_num);
+			strcpy(a.BankID, bankID.c_str());			
 		}
 		else
 		{
@@ -1850,14 +1862,14 @@ public:
 		switch (choos)
 		{
 		case 1:
-			strcpy_s(a.CurrencyID, "CNY");
+			strcpy(a.CurrencyID, "CNY");
 			break;
 		case 2:
-			strcpy_s(a.CurrencyID, "USD");
+			strcpy(a.CurrencyID, "USD");
 			break;
 		default:
 			LOG("请输入正确的序号\n");
-			_getch();
+			cin.get();
 			goto curr;
 		}
 		int b = m_pUserApi->ReqQryTransferSerial(&a, nRequestID++);
@@ -1868,9 +1880,9 @@ public:
 	void ReqQryProduct()
 	{
 		CThostFtdcQryProductField a = { 0 };
-		strcpy_s(a.ProductID, "sc");
+		strcpy(a.ProductID, "sc");
 		a.ProductClass = THOST_FTDC_PC_Futures;
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		m_pUserApi->ReqQryProduct(&a, nRequestID++);
 	}
 
@@ -1878,7 +1890,7 @@ public:
 	void ReqQryTransferBank()
 	{
 		CThostFtdcQryTransferBankField a = { 0 };
-		strcpy_s(a.BankID,"3");
+		strcpy(a.BankID,"3");
 		int b = m_pUserApi->ReqQryTransferBank(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询转帐银行......发送成功\n" : "请求查询转帐银行......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1887,8 +1899,8 @@ public:
 	void ReqQryTradingNotice()
 	{
 		CThostFtdcQryTradingNoticeField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		int b = m_pUserApi->ReqQryTradingNotice(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询交易通知......发送成功\n" : "请求查询交易通知......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1897,7 +1909,7 @@ public:
 	void ReqQryNotice()
 	{
 		CThostFtdcQryNoticeField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
+		strcpy(a.BrokerID, g_chBrokerID);
 		int b = m_pUserApi->ReqQryNotice(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询客户通知......发送成功\n" : "请求查询客户通知......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1906,9 +1918,9 @@ public:
 	void ReqQryTradingCode()
 	{
 		CThostFtdcQryTradingCodeField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		a.ClientIDType = THOST_FTDC_CIDT_Speculation;
 		int b = m_pUserApi->ReqQryTradingCode(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询交易编码......发送成功\n" : "请求查询交易编码......发送失败，错误序号=[%d]\n", b);
@@ -1918,10 +1930,10 @@ public:
 	void ReqQrySettlementInfoConfirm()
 	{
 		CThostFtdcQrySettlementInfoConfirmField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		//strcpy_s(a.AccountID, g_chInvestorID);
-		strcpy_s(a.CurrencyID, "CNY");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		//strcpy(a.AccountID, g_chInvestorID);
+		strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqQrySettlementInfoConfirm(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询结算信息确认......发送成功\n" : "请求查询结算信息确认......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1930,8 +1942,8 @@ public:
 	void ReqQryProductGroup()
 	{
 		CThostFtdcQryProductGroupField a = { 0 };
-		strcpy_s(a.ExchangeID, g_chExchangeID);
-		//strcpy_s(a.ProductID, g_chInstrumentID);
+		strcpy(a.ExchangeID, g_chExchangeID);
+		//strcpy(a.ProductID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryProductGroup(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询产品组......发送成功\n" : "请求查询产品组......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1940,9 +1952,9 @@ public:
 	void ReqQryInvestUnit()
 	{
 		CThostFtdcQryInvestUnitField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		//strcpy_s(a.InvestorID, g_chUserID);
-		//strcpy_s(a.InvestUnitID, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		//strcpy(a.InvestorID, g_chUserID);
+		//strcpy(a.InvestUnitID, "");
 		int b = m_pUserApi->ReqQryInvestUnit(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询投资者单元......发送成功\n" : "请求查询投资者单元......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1951,9 +1963,9 @@ public:
 	void ReqQryBrokerTradingParams()
 	{
 		CThostFtdcQryBrokerTradingParamsField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		//strcpy_s(a.InvestorID, g_chInvestorID);
-		//strcpy_s(a.CurrencyID, "CNY");
+		strcpy(a.BrokerID, g_chBrokerID);
+		//strcpy(a.InvestorID, g_chInvestorID);
+		//strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqQryBrokerTradingParams(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询经纪公司交易参数......发送成功\n" : "请求查询经纪公司交易参数......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1962,13 +1974,13 @@ public:
 	void ReqQryForQuote()
 	{
 		CThostFtdcQryForQuoteField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.ExchangeID, g_chExchangeID);
-		strcpy_s(a.InsertTimeStart, "");
-		strcpy_s(a.InsertTimeEnd, "");
-		strcpy_s(a.InvestUnitID, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.ExchangeID, g_chExchangeID);
+		strcpy(a.InsertTimeStart, "");
+		strcpy(a.InsertTimeEnd, "");
+		strcpy(a.InvestUnitID, "");
 		int b = m_pUserApi->ReqQryForQuote(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询询价......发送成功\n" : "请求查询询价......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1977,14 +1989,14 @@ public:
 	void ReqQryQuote()
 	{
 		CThostFtdcQryQuoteField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.ExchangeID, g_chExchangeID);
-		strcpy_s(a.QuoteSysID, "");
-		strcpy_s(a.InsertTimeStart, "");
-		strcpy_s(a.InsertTimeEnd, "");
-		strcpy_s(a.InvestUnitID, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.ExchangeID, g_chExchangeID);
+		strcpy(a.QuoteSysID, "");
+		strcpy(a.InsertTimeStart, "");
+		strcpy(a.InsertTimeEnd, "");
+		strcpy(a.InvestUnitID, "");
 		int b = m_pUserApi->ReqQryQuote(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询询价......发送成功\n" : "请求查询询价......发送失败，错误序号=[%d]\n", b);
 	}
@@ -1993,15 +2005,15 @@ public:
 	void ReqForQuoteInsert()
 	{
 		CThostFtdcInputForQuoteField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		//strcpy_s(a.ForQuoteRef, "");
-		strcpy_s(a.UserID, g_chUserID);
-		strcpy_s(a.ExchangeID, g_chExchangeID);
-		//strcpy_s(a.InvestUnitID, "");
-		//strcpy_s(a.IPAddress, "");
-		//strcpy_s(a.MacAddress, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		//strcpy(a.ForQuoteRef, "");
+		strcpy(a.UserID, g_chUserID);
+		strcpy(a.ExchangeID, g_chExchangeID);
+		//strcpy(a.InvestUnitID, "");
+		//strcpy(a.IPAddress, "");
+		//strcpy(a.MacAddress, "");
 		int b = m_pUserApi->ReqForQuoteInsert(&a, nRequestID++);
 		LOG((b == 0) ? "询价录入请求......发送成功\n" : "询价录入请求......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2016,7 +2028,7 @@ public:
 		if (choose_Flag != 1 && choose_Flag!=2)
 		{
 			LOG("请重新选择开平标志\n");
-			_getch();
+			cin.get();
 			choose_Flag = NULL;
 			goto choose;
 		}
@@ -2038,15 +2050,15 @@ public:
 		cin >> AskOrderRef;
 		LOG("请输入BidOrderRef序号:\n");
 		cin >> BidOrderRef;
-		_getch();
+		cin.get();
 		CThostFtdcInputQuoteField t = { 0 };
-		strcpy_s(t.BrokerID, g_chBrokerID);
-		strcpy_s(t.InvestorID, g_chInvestorID);
-		strcpy_s(t.InstrumentID, g_chInstrumentID);
-		strcpy_s(t.ExchangeID, g_chExchangeID);
+		strcpy(t.BrokerID, g_chBrokerID);
+		strcpy(t.InvestorID, g_chInvestorID);
+		strcpy(t.InstrumentID, g_chInstrumentID);
+		strcpy(t.ExchangeID, g_chExchangeID);
 		
-		strcpy_s(t.QuoteRef, quoteref.c_str());
-		strcpy_s(t.UserID, g_chUserID);
+		strcpy(t.QuoteRef, quoteref.c_str());
+		strcpy(t.UserID, g_chUserID);
 		t.AskPrice = price_ask;
 		t.BidPrice = price_bid;
 		t.AskVolume = 1;
@@ -2064,15 +2076,15 @@ public:
 		t.AskHedgeFlag = THOST_FTDC_HF_Hedge;///卖投机套保标志
 		t.BidHedgeFlag = THOST_FTDC_HF_Hedge;///买投机套保标志
 
-		strcpy_s(t.AskOrderRef, AskOrderRef.c_str());///衍生卖报单引用
-		strcpy_s(t.BidOrderRef, BidOrderRef.c_str());///衍生买报单引用
-		//strcpy_s(t.ForQuoteSysID, "");///应价编号
-		//strcpy_s(t.InvestUnitID, "1");///投资单元代码
+		strcpy(t.AskOrderRef, AskOrderRef.c_str());///衍生卖报单引用
+		strcpy(t.BidOrderRef, BidOrderRef.c_str());///衍生买报单引用
+		//strcpy(t.ForQuoteSysID, "");///应价编号
+		//strcpy(t.InvestUnitID, "1");///投资单元代码
 		timing tt;
 		tt.start();//开始
 		int a = m_pUserApi->ReqQuoteInsert(&t, 1);
 		tt.end();
-		LOG("延时为 = [%.8lf]ms\n", tt.gettime * 1000);
+		LOG("延时为 = [%.8lf]ms\n", tt.gettime() * 1000);
 		LOG((a == 0) ? "做市商报价录入请求......发送成功\n" : "做市商报价录入请求......发送失败，错误序号=[%d]\n", a);
 	}
 
@@ -2086,7 +2098,7 @@ public:
 		else
 		{
 			CTraderSpi::OnRtnQuote(pQuote);
-			//SetEvent(g_hEvent);
+			////SetEvent(g_hEvent);
 		}
 	}
 
@@ -2094,15 +2106,15 @@ public:
 	void ReqQuoteAction()
 	{
 		CThostFtdcInputQuoteActionField t = { 0 };
-		strcpy_s(t.BrokerID, g_chBrokerID);
-		strcpy_s(t.InvestorID, "00404");
-		//strcpy_s(t.UserID, g_chUserID);
-		strcpy_s(t.ExchangeID, "SHFE");
-		strcpy_s(t.QuoteRef, "           8");
+		strcpy(t.BrokerID, g_chBrokerID);
+		strcpy(t.InvestorID, "00404");
+		//strcpy(t.UserID, g_chUserID);
+		strcpy(t.ExchangeID, "SHFE");
+		strcpy(t.QuoteRef, "           8");
 		t.FrontID = 7;
 		t.SessionID = 1879781311;
 		t.ActionFlag = THOST_FTDC_AF_Delete;
-		strcpy_s(t.InstrumentID, "cu1905C55000");
+		strcpy(t.InstrumentID, "cu1905C55000");
 		int a = m_pUserApi->ReqQuoteAction(&t, 1);
 		printf("m_pUserApi->ReqQuoteAction = [%d]", a);
 	}
@@ -2111,14 +2123,14 @@ public:
 	void ReqQryMaxOrderVolume()
 	{
 		CThostFtdcQryMaxOrderVolumeField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		a.Direction = THOST_FTDC_D_Buy;
 		a.OffsetFlag = THOST_FTDC_OF_Open;
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;
 		a.MaxVolume = 1;
-		strcpy_s(a.BrokerID, g_chBrokerID);
+		strcpy(a.BrokerID, g_chBrokerID);
 		int b = m_pUserApi->ReqQryMaxOrderVolume(&a, nRequestID++);
 		LOG((b == 0) ? "查询最大报单数量请求......发送成功\n" : "查询最大报单数量请求......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2127,9 +2139,9 @@ public:
 	void ReqQueryCFMMCTradingAccountToken()
 	{
 		CThostFtdcQueryCFMMCTradingAccountTokenField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		//strcpy_s(a.InvestUnitID, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		//strcpy(a.InvestUnitID, "");
 		int b = m_pUserApi->ReqQueryCFMMCTradingAccountToken(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询监控中心用户令牌......发送成功\n" : "请求查询监控中心用户令牌......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2165,7 +2177,7 @@ public:
 		else
 		{
 			CTraderSpi::OnErrRtnOrderAction(pOrderAction,pRspInfo);
-			SetEvent(g_hEvent);
+			//SetEvent(g_hEvent);
 		}
 	}
 
@@ -2193,7 +2205,7 @@ public:
 		else
 		{
 			CTraderSpi::OnErrRtnOrderInsert(pInputOrder, pRspInfo);
-			SetEvent(g_hEvent);
+			//SetEvent(g_hEvent);
 		}
 	}
 
@@ -2207,15 +2219,15 @@ public:
 		else
 		{
 			CTraderSpi::OnRtnOrder(pOrder);
-			strcpy_s(g_chOrderSysID, pOrder->OrderSysID);
+			strcpy(g_chOrderSysID, pOrder->OrderSysID);
 			g_chFrontID = pOrder->FrontID;
 			g_chSessionID = pOrder->SessionID;
-			strcpy_s(g_chOrderRef, pOrder->OrderRef);
-			strcpy_s(g_chExchangeID, pOrder->ExchangeID);
+			strcpy(g_chOrderRef, pOrder->OrderRef);
+			strcpy(g_chExchangeID, pOrder->ExchangeID);
 			if (pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)///全部成交
 			{
 				LOG("报单全部成交\n\n");
-				//SetEvent(g_hEvent);
+				////SetEvent(g_hEvent);
 			}if (pOrder->OrderStatus == THOST_FTDC_OST_PartTradedQueueing)///部分成交还在队列中
 			{
 				LOG("部分成交还在队列中\n\n");
@@ -2233,7 +2245,7 @@ public:
 			}if (pOrder->OrderStatus == THOST_FTDC_OST_Canceled)///撤单
 			{
 				LOG("撤单\n\n");
-				//SetEvent(g_hEvent);
+				////SetEvent(g_hEvent);
 				//CSimpleHandler::ReqQryTradingAccount();
 			}if (pOrder->OrderStatus == THOST_FTDC_OST_Unknown)///未知
 			{
@@ -2260,9 +2272,9 @@ public:
 		}
 		else
 		{
-			strcpy_s(g_chParkedOrderID1, pRemoveParkedOrder->ParkedOrderID);
+			strcpy(g_chParkedOrderID1, pRemoveParkedOrder->ParkedOrderID);
 			CTraderSpi::OnRspRemoveParkedOrder(pRemoveParkedOrder, pRspInfo, nRequestID, bIsLast);
-			SetEvent(g_hEvent);
+			//SetEvent(g_hEvent);
 		}
 	}
 
@@ -2276,9 +2288,9 @@ public:
 		}
 		else
 		{
-			strcpy_s(g_chParkedOrderActionID1, pRemoveParkedOrderAction->ParkedOrderActionID);
+			strcpy(g_chParkedOrderActionID1, pRemoveParkedOrderAction->ParkedOrderActionID);
 			CTraderSpi::OnRspRemoveParkedOrderAction(pRemoveParkedOrderAction, pRspInfo, nRequestID, bIsLast);
-			SetEvent(g_hEvent);
+			//SetEvent(g_hEvent);
 		}
 	}
 
@@ -2292,9 +2304,9 @@ public:
 		}
 		else
 		{
-			strcpy_s(g_chParkedOrderID1, pParkedOrder->ParkedOrderID);
+			strcpy(g_chParkedOrderID1, pParkedOrder->ParkedOrderID);
 			CTraderSpi::OnRspParkedOrderInsert(pParkedOrder, pRspInfo, nRequestID, bIsLast);
-			SetEvent(g_hEvent);
+			//SetEvent(g_hEvent);
 		}
 	}
 
@@ -2308,9 +2320,9 @@ public:
 		}
 		else
 		{
-			strcpy_s(g_chParkedOrderActionID1, pParkedOrderAction->ParkedOrderActionID);
+			strcpy(g_chParkedOrderActionID1, pParkedOrderAction->ParkedOrderActionID);
 			CTraderSpi::OnRspParkedOrderAction(pParkedOrderAction,pRspInfo,nRequestID,bIsLast);
-			SetEvent(g_hEvent);
+			//SetEvent(g_hEvent);
 		}
 	}
 
@@ -2346,8 +2358,8 @@ public:
 	virtual void OnRtnExecOrder(CThostFtdcExecOrderField *pExecOrder) 
 	{
 		if (pExecOrder) {
-			strcpy_s(g_NewExecOrderRef, pExecOrder->ExecOrderRef);
-			strcpy_s(g_NewExecOrderSysID, pExecOrder->ExecOrderSysID);
+			strcpy(g_NewExecOrderRef, pExecOrder->ExecOrderRef);
+			strcpy(g_NewExecOrderSysID, pExecOrder->ExecOrderSysID);
 			g_NewFrontID = pExecOrder->FrontID;
 			g_NewSessionID = pExecOrder->SessionID;
 		}
@@ -2370,7 +2382,7 @@ public:
 		cin >> output_num;
 
 		CThostFtdcReqTransferField a = { 0 };
-		strcpy_s(a.TradeCode, "202001");///业务功能码
+		strcpy(a.TradeCode, "202001");///业务功能码
 	int bankid = 0;
 		while (bankid != 1 & 2 & 3 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16) {
 			LOG("请输入你需要的转账的银行\n");
@@ -2392,41 +2404,41 @@ public:
 			cin >> bankid;
 			if (bankid == 1 | 2 | 3 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16)
 			{
-				//strcpy_s(a.BankID, itoa(bankid, a.BankID, 10));///银行代码
-				itoa(bankid, a.BankID, 10);
+				std::string bankID = std::to_string(OrderRef_num);
+				strcpy(a.BankID, bankID.c_str());					
 			}
 			else
 			{
 				LOG("请重新输入银行代码。\n");
-				_getch();
+				cin.get();
 			}
 		}
 		
 		
-		strcpy_s(a.BankBranchID, "0000");///期商代码
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		//strcpy_s(a.TradeDate, "20170829");///交易日期
-		//strcpy_s(a.TradeTime, "09:00:00");
-		//strcpy_s(a.BankSerial, "6889");///银行流水号
-		//strcpy_s(a.TradingDay, "20170829");///交易系统日期 
+		strcpy(a.BankBranchID, "0000");///期商代码
+		strcpy(a.BrokerID, g_chBrokerID);
+		//strcpy(a.TradeDate, "20170829");///交易日期
+		//strcpy(a.TradeTime, "09:00:00");
+		//strcpy(a.BankSerial, "6889");///银行流水号
+		//strcpy(a.TradingDay, "20170829");///交易系统日期 
 		//a.PlateSerial = 5;///银期平台消息流水号
 		a.LastFragment = THOST_FTDC_LF_Yes;///最后分片标志 '0'=是最后分片
 		a.SessionID = SessionID;
-		//strcpy_s(a.CustomerName, "");///客户姓名
+		//strcpy(a.CustomerName, "");///客户姓名
 		a.IdCardType = THOST_FTDC_ICT_IDCard;///证件类型
 		a.CustType = THOST_FTDC_CUSTT_Person;///客户类型
-		//strcpy_s(a.IdentifiedCardNo, "310115198704111914");///证件号码
-		/*strcpy_s(a.BankAccount, "123456789");
-		strcpy_s(a.BankPassWord, "123456");///银行密码*/
-		//strcpy_s(a.BankAccount, "621485212110224187");
-		//strcpy_s(a.BankPassWord, "092812");///银行密码--不需要银行卡密码
-		strcpy_s(a.AccountID, g_chInvestorID);///投资者帐号
-		//strcpy_s(a.Password, "092812");///期货密码--资金密码
-		strcpy_s(a.Password, "123456");///期货密码--资金密码
+		//strcpy(a.IdentifiedCardNo, "310115198704111914");///证件号码
+		/*strcpy(a.BankAccount, "123456789");
+		strcpy(a.BankPassWord, "123456");///银行密码*/
+		//strcpy(a.BankAccount, "621485212110224187");
+		//strcpy(a.BankPassWord, "092812");///银行密码--不需要银行卡密码
+		strcpy(a.AccountID, g_chInvestorID);///投资者帐号
+		//strcpy(a.Password, "092812");///期货密码--资金密码
+		strcpy(a.Password, "123456");///期货密码--资金密码
 		//a.InstallID = 1;///安装编号
 		//a.FutureSerial = 0;///期货公司流水号
 		a.VerifyCertNoFlag = THOST_FTDC_YNI_No;///验证客户证件号码标志
-		strcpy_s(a.CurrencyID, "CNY");///币种代码
+		strcpy(a.CurrencyID, "CNY");///币种代码
 		a.TradeAmount = output_num;///转帐金额
 		//a.FutureFetchAmount = 0;///期货可取金额
 		//a.CustFee = 0;///应收客户费用
@@ -2446,7 +2458,7 @@ public:
 		cin >> output_num;
 
 		CThostFtdcReqTransferField a = { 0 };
-		strcpy_s(a.TradeCode, "202002");///业务功能码
+		strcpy(a.TradeCode, "202002");///业务功能码
 		bankid_new:int bankid = 0;
 		LOG("请输入你需要的转账的银行\n");
 		LOG("1.工商银行\n");
@@ -2467,36 +2479,37 @@ public:
 		cin >> bankid;
 		if (bankid == 1 | 2 | 3 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16)
 		{
-			//strcpy_s(a.BankID, itoa(bankid, a.BankID, 10));///银行代码
-			itoa(bankid, a.BankID, 10);
+			//strcpy(a.BankID, itoa(bankid, a.BankID, 10));///银行代码
+			std::string bankID = std::to_string(OrderRef_num);
+			strcpy(a.BankID, bankID.c_str());				
 		}
 		else {
 			LOG("请输入正确的编号\n");
-			_getch();
+			cin.get();
 			goto bankid_new;
 		}
-		strcpy_s(a.BankBranchID, "0000");///期商代码
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		//strcpy_s(a.BankBranchID, "0000");///银行分支机构代码
-		//strcpy_s(a.TradeDate, "20170829");///交易日期
-		//strcpy_s(a.TradeTime, "09:00:00");
-		//strcpy_s(a.BankSerial, "");///银行流水号
-		//strcpy_s(a.TradingDay, "20170829");///交易系统日期 
+		strcpy(a.BankBranchID, "0000");///期商代码
+		strcpy(a.BrokerID, g_chBrokerID);
+		//strcpy(a.BankBranchID, "0000");///银行分支机构代码
+		//strcpy(a.TradeDate, "20170829");///交易日期
+		//strcpy(a.TradeTime, "09:00:00");
+		//strcpy(a.BankSerial, "");///银行流水号
+		//strcpy(a.TradingDay, "20170829");///交易系统日期 
 		//a.PlateSerial= 0;///银期平台消息流水号
 		a.LastFragment = THOST_FTDC_LF_Yes;///最后分片标志 '0'=是最后分片
 		a.SessionID = SessionID;
-		//strcpy_s(a.CustomerName, "");///客户姓名
+		//strcpy(a.CustomerName, "");///客户姓名
 		a.IdCardType = THOST_FTDC_ICT_IDCard;///证件类型
-		strcpy_s(a.IdentifiedCardNo, "310115198704111914");///证件号码
-		strcpy_s(a.BankAccount, "123456789");///银行帐号
-		//strcpy_s(a.BankPassWord, "123456");///银行密码
-		strcpy_s(a.AccountID, g_chInvestorID);///投资者帐号
-		strcpy_s(a.Password, "123456");///期货密码
+		strcpy(a.IdentifiedCardNo, "310115198704111914");///证件号码
+		strcpy(a.BankAccount, "123456789");///银行帐号
+		//strcpy(a.BankPassWord, "123456");///银行密码
+		strcpy(a.AccountID, g_chInvestorID);///投资者帐号
+		strcpy(a.Password, "123456");///期货密码
 		a.InstallID = 1;///安装编号
 		a.CustType = THOST_FTDC_CUSTT_Person;
 		//a.FutureSerial = 0;///期货公司流水号
 		a.VerifyCertNoFlag = THOST_FTDC_YNI_No;///验证客户证件号码标志
-		strcpy_s(a.CurrencyID, "CNY");///币种代码
+		strcpy(a.CurrencyID, "CNY");///币种代码
 		a.TradeAmount = output_num;///转帐金额
 		a.FutureFetchAmount = 0;///期货可取金额
 		a.CustFee = 0;///应收客户费用
@@ -2512,11 +2525,11 @@ public:
 	void ReqOptionSelfCloseInsert()
 	{
 		CThostFtdcInputOptionSelfCloseField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.OptionSelfCloseRef, "1");
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.OptionSelfCloseRef, "1");
+		strcpy(a.UserID, g_chUserID);
 		a.Volume = 1;
 		
 		int choose_1 = 0;
@@ -2529,7 +2542,7 @@ public:
 			else if (choose_1 == 4) { a.HedgeFlag = THOST_FTDC_HF_MarketMaker; }
 			else {
 				LOG("选项错误，请重新选择。\n");
-				_getch();
+				cin.get();
 			}
 		}
 		
@@ -2542,17 +2555,17 @@ public:
 			else if (choose_2 == 3) { a.OptSelfCloseFlag = THOST_FTDC_OSCF_SellCloseSelfFuturePosition; }
 			else {
 				LOG("选项错误，请重新选择。\n");
-				_getch();
+				cin.get();
 				continue;
 			}
 		}
 
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		string accountid_new;
 		LOG("请输入资金账号:\n");
 		cin >> accountid_new;
-		strcpy_s(a.AccountID, accountid_new.c_str());
-		strcpy_s(a.CurrencyID, "CNY");
+		strcpy(a.AccountID, accountid_new.c_str());
+		strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqOptionSelfCloseInsert(&a, 1);
 		LOG((b == 0) ? "期权自对冲录入请求......发送成功\n" : "期权自对冲录入请求......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2563,8 +2576,8 @@ public:
 		if (pOptionSelfClose) {
 			g_chFrontID = pOptionSelfClose->FrontID;
 			g_chSessionID = pOptionSelfClose->SessionID;
-			strcpy_s(g_chOptionSelfCloseSysID, pOptionSelfClose->OptionSelfCloseSysID);//期权自对冲编号
-			strcpy_s(g_chOptionSelfCloseRef, pOptionSelfClose->OptionSelfCloseRef);//期权自对冲引用
+			strcpy(g_chOptionSelfCloseSysID, pOptionSelfClose->OptionSelfCloseSysID);//期权自对冲编号
+			strcpy(g_chOptionSelfCloseRef, pOptionSelfClose->OptionSelfCloseRef);//期权自对冲引用
 		}
 		CTraderSpi::OnRtnOptionSelfClose(pOptionSelfClose);
 	}
@@ -2573,16 +2586,16 @@ public:
 	void ReqOptionSelfCloseAction()
 	{
 		CThostFtdcInputOptionSelfCloseActionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		//strcpy_s(a.OptionSelfCloseSysID, g_chOptionSelfCloseSysID);//期权自对冲编号
-		strcpy_s(a.OptionSelfCloseRef, g_chOptionSelfCloseRef);//期权自对冲引用
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		//strcpy(a.OptionSelfCloseSysID, g_chOptionSelfCloseSysID);//期权自对冲编号
+		strcpy(a.OptionSelfCloseRef, g_chOptionSelfCloseRef);//期权自对冲引用
 		//a.FrontID = g_chFrontID;
 		//a.SessionID = g_chSessionID;
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		a.ActionFlag = THOST_FTDC_AF_Delete;
-		strcpy_s(a.UserID, g_chUserID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.UserID, g_chUserID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqOptionSelfCloseAction(&a, 1);
 		LOG((b == 0) ? "期权自对冲操作请求......发送成功\n" : "期权自对冲操作请求......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2591,10 +2604,10 @@ public:
 	void ReqQryOptionSelfClose()
 	{
 		CThostFtdcQryOptionSelfCloseField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.ExchangeID, g_chExchangeID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.ExchangeID, g_chExchangeID);
 		int b = m_pUserApi->ReqQryOptionSelfClose(&a, 1);
 		LOG((b == 0) ? "请求查询期权自对冲......发送成功\n" : "请求查询期权自对冲......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2605,8 +2618,8 @@ public:
 		if (pOptionSelfClose) {
 			g_chFrontID = pOptionSelfClose->FrontID;
 			g_chSessionID = pOptionSelfClose->SessionID;
-			strcpy_s(g_chOptionSelfCloseSysID, pOptionSelfClose->OptionSelfCloseSysID);//期权自对冲编号
-			strcpy_s(g_chOptionSelfCloseRef, pOptionSelfClose->OptionSelfCloseRef);//期权自对冲引用
+			strcpy(g_chOptionSelfCloseSysID, pOptionSelfClose->OptionSelfCloseSysID);//期权自对冲编号
+			strcpy(g_chOptionSelfCloseRef, pOptionSelfClose->OptionSelfCloseRef);//期权自对冲引用
 		}
 		CTraderSpi::OnRspQryOptionSelfClose(pOptionSelfClose, pRspInfo, nRequestID, bIsLast);
 	}
@@ -2615,13 +2628,13 @@ public:
 	void ReqQryExecOrder()
 	{
 		CThostFtdcQryExecOrderField a = { 0 }; 
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID, g_chInstrumentID);
-		strcpy_s(a.ExchangeID, g_chExchangeID);
-		strcpy_s(a.ExecOrderSysID, "");
-		strcpy_s(a.InsertTimeStart, "");
-		strcpy_s(a.InsertTimeEnd, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID, g_chInstrumentID);
+		strcpy(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ExecOrderSysID, "");
+		strcpy(a.InsertTimeStart, "");
+		strcpy(a.InsertTimeEnd, "");
 		int b = m_pUserApi->ReqQryExecOrder(&a, 1);
 		LOG((b == 0) ? "执行宣告查询......发送成功\n" : "执行宣告查询......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2630,11 +2643,11 @@ public:
 	void ReqQrySecAgentTradingAccount()
 	{
 		CThostFtdcQryTradingAccountField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.CurrencyID, "CNY");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.CurrencyID, "CNY");
 		a.BizType = THOST_FTDC_BZTP_Future;
-		strcpy_s(a.AccountID, g_chInvestorID);
+		strcpy(a.AccountID, g_chInvestorID);
 		int b = m_pUserApi->ReqQrySecAgentTradingAccount(&a, 1);
 		LOG((b == 0) ? "查询二代资金账户......发送成功\n" : "查询二代资金账户......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2643,8 +2656,8 @@ public:
 	void ReqQrySecAgentCheckMode()
 	{
 		CThostFtdcQrySecAgentCheckModeField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		int b = m_pUserApi->ReqQrySecAgentCheckMode(&a, 1);
 		LOG((b == 0) ? "请求查询二级代理商资金校验模式......发送成功\n" : "请求查询二级代理商资金校验模式......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2658,8 +2671,8 @@ public:
 		CTP_GetSystemInfo(pSystemInfo, len);
 
 		CThostFtdcUserSystemInfoField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
 		memcpy(a.ClientSystemInfo, pSystemInfo, len);
 		a.ClientSystemInfoLen = len;
 
@@ -2668,8 +2681,8 @@ public:
 		cin.ignore();
 		LOG("请输入ip地址(不输入则为空)\n");
 		getline(cin, ip);
-		strcpy_s(a.ClientPublicIP, ip.c_str());*/
-		strcpy_s(a.ClientPublicIP, "192.168.0.1");//ip地址
+		strcpy(a.ClientPublicIP, ip.c_str());*/
+		strcpy(a.ClientPublicIP, "192.168.0.1");//ip地址
 
 		//int Port;
 		//Port = 0;
@@ -2684,9 +2697,9 @@ public:
 		cin.ignore();
 		LOG("请输入登录时间(不输入则为空)\n");
 		getline(cin, LoginTime);
-		strcpy_s(a.ClientPublicIP, LoginTime.c_str());*/
-		//strcpy_s(a.ClientLoginTime, "20190121");
-		strcpy_s(a.ClientAppID, g_chAppID);
+		strcpy(a.ClientPublicIP, LoginTime.c_str());*/
+		//strcpy(a.ClientLoginTime, "20190121");
+		strcpy(a.ClientAppID, g_chAppID);
 		int b = m_pUserApi->RegisterUserSystemInfo(&a);
 		LOG((b == 0) ? "注册用户终端信息......发送成功\n" : "注册用户终端信息......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2700,8 +2713,8 @@ public:
 		CTP_GetSystemInfo(pSystemInfo, len);
 
 		CThostFtdcUserSystemInfoField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
 		memcpy(a.ClientSystemInfo, pSystemInfo, len);
 		a.ClientSystemInfoLen = len;
 
@@ -2710,8 +2723,8 @@ public:
 		cin.ignore();
 		LOG("请输入ip地址(不输入则为空)\n");
 		getline(cin, ip);
-		strcpy_s(a.ClientPublicIP, ip.c_str());*/
-		strcpy_s(a.ClientPublicIP, "192.168.0.1");//ip地址
+		strcpy(a.ClientPublicIP, ip.c_str());*/
+		strcpy(a.ClientPublicIP, "192.168.0.1");//ip地址
 
 		//int Port;
 		//Port = 0;
@@ -2726,9 +2739,9 @@ public:
 		cin.ignore();
 		LOG("请输入登录时间(不输入则为空)\n");
 		getline(cin, LoginTime);
-		strcpy_s(a.ClientPublicIP, LoginTime.c_str());*/
-		strcpy_s(a.ClientLoginTime, "20190121");
-		strcpy_s(a.ClientAppID, g_chAppID);
+		strcpy(a.ClientPublicIP, LoginTime.c_str());*/
+		strcpy(a.ClientLoginTime, "20190121");
+		strcpy(a.ClientAppID, g_chAppID);
 		int b = m_pUserApi->SubmitUserSystemInfo(&a);
 		LOG((b == 0) ? "注册用户终端信息......发送成功\n" : "注册用户终端信息......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2746,9 +2759,9 @@ public:
 	void ReqUserAuthMethod()
 	{
 		CThostFtdcReqUserAuthMethodField a = { 0 };
-		strcpy_s(a.TradingDay, "20190308");
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.TradingDay, "20190308");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
 		int b = m_pUserApi->ReqUserAuthMethod(&a, nRequestID++);
 		LOG((b == 0) ? "查询用户当前支持的认证模式......发送成功\n" : "查询用户当前支持的认证模式......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2757,9 +2770,9 @@ public:
 	void ReqQryTraderOffer()
 	{
 		CThostFtdcQryTraderOfferField a = {0};
-		strcpy_s(a.ExchangeID,"SHFE");
-		//strcpy_s(a.ParticipantID, "SHFE");
-		//strcpy_s(a.TraderID, "SHFE");
+		strcpy(a.ExchangeID,"SHFE");
+		//strcpy(a.ParticipantID, "SHFE");
+		//strcpy(a.TraderID, "SHFE");
 		int b = m_pUserApi->ReqQryTraderOffer(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询交易员报盘机......发送成功\n" : "请求查询交易员报盘机......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2768,9 +2781,9 @@ public:
 	void ReqGenUserCaptcha()
 	{
 		CThostFtdcReqGenUserCaptchaField a = { 0 };
-		strcpy_s(a.TradingDay, "");
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.TradingDay, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
 		int b = m_pUserApi->ReqGenUserCaptcha(&a, nRequestID++);
 		LOG((b == 0) ? "用户发出获取图形验证码请求......发送成功\n" : "用户发出获取图形验证码请求......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2779,9 +2792,9 @@ public:
 	void ReqGenUserText()
 	{
 		CThostFtdcReqGenUserTextField a = { 0 };
-		strcpy_s(a.TradingDay, "");
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
+		strcpy(a.TradingDay, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
 		int b = m_pUserApi->ReqGenUserText(&a, nRequestID++);
 		LOG((b == 0) ? "用户发出获取短信验证码请求......发送成功\n" : "用户发出获取短信验证码请求......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2790,17 +2803,17 @@ public:
 	void ReqUserLoginWithCaptcha()
 	{
 		CThostFtdcReqUserLoginWithCaptchaField a = { 0 };
-		strcpy_s(a.TradingDay, "");
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
-		strcpy_s(a.Password, g_chPassword);
-		strcpy_s(a.UserProductInfo, "");
-		strcpy_s(a.InterfaceProductInfo, "");
-		strcpy_s(a.ProtocolInfo, "");//协议信息
-		strcpy_s(a.MacAddress, "");//Mac地址
-		strcpy_s(a.ClientIPAddress, "");//终端IP地址
-		strcpy_s(a.LoginRemark, "");//登录主备
-		strcpy_s(a.Captcha, "");//图形验证码的文字内容
+		strcpy(a.TradingDay, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
+		strcpy(a.Password, g_chPassword);
+		strcpy(a.UserProductInfo, "");
+		strcpy(a.InterfaceProductInfo, "");
+		strcpy(a.ProtocolInfo, "");//协议信息
+		strcpy(a.MacAddress, "");//Mac地址
+		strcpy(a.ClientIPAddress, "");//终端IP地址
+		strcpy(a.LoginRemark, "");//登录主备
+		strcpy(a.Captcha, "");//图形验证码的文字内容
 		a.ClientIPPort = 10203;
 		int b = m_pUserApi->ReqUserLoginWithCaptcha(&a, nRequestID++);
 		LOG((b == 0) ? "用户发出带有图片验证码的登陆请求......发送成功\n" : "用户发出带有图片验证码的登陆请求......发送失败，错误序号=[%d]\n", b);
@@ -2810,16 +2823,16 @@ public:
 	void ReqUserLoginWithText()
 	{
 		CThostFtdcReqUserLoginWithTextField a = { 0 };
-		strcpy_s(a.TradingDay, "");
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
-		strcpy_s(a.Password, g_chPassword);
-		strcpy_s(a.UserProductInfo, "");
-		strcpy_s(a.InterfaceProductInfo, "");
-		strcpy_s(a.MacAddress, "");
-		strcpy_s(a.ClientIPAddress, "");
-		strcpy_s(a.LoginRemark, "");
-		strcpy_s(a.Text, "");
+		strcpy(a.TradingDay, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
+		strcpy(a.Password, g_chPassword);
+		strcpy(a.UserProductInfo, "");
+		strcpy(a.InterfaceProductInfo, "");
+		strcpy(a.MacAddress, "");
+		strcpy(a.ClientIPAddress, "");
+		strcpy(a.LoginRemark, "");
+		strcpy(a.Text, "");
 		a.ClientIPPort = 10000;
 		int b = m_pUserApi->ReqUserLoginWithText(&a, nRequestID++);
 		LOG((b == 0) ? "用户发出带有短信验证码的登陆请求......发送成功\n" : 
@@ -2830,16 +2843,16 @@ public:
 	void ReqUserLoginWithOTP()
 	{
 		CThostFtdcReqUserLoginWithOTPField a = { 0 };
-		strcpy_s(a.TradingDay, "");
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.UserID, g_chUserID);
-		strcpy_s(a.Password, g_chPassword);
-		strcpy_s(a.UserProductInfo, "");
-		strcpy_s(a.InterfaceProductInfo, "");
-		strcpy_s(a.MacAddress, "");
-		strcpy_s(a.ClientIPAddress, "");
-		strcpy_s(a.LoginRemark, "");
-		strcpy_s(a.OTPPassword, "");
+		strcpy(a.TradingDay, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.UserID, g_chUserID);
+		strcpy(a.Password, g_chPassword);
+		strcpy(a.UserProductInfo, "");
+		strcpy(a.InterfaceProductInfo, "");
+		strcpy(a.MacAddress, "");
+		strcpy(a.ClientIPAddress, "");
+		strcpy(a.LoginRemark, "");
+		strcpy(a.OTPPassword, "");
 		a.ClientIPPort = 10000;
 		int b = m_pUserApi->ReqUserLoginWithOTP(&a, nRequestID++);
 		LOG((b == 0) ? "用户发出带有动态口令的登陆请求......发送成功\n" : "用户发出带有动态口令的登陆请求......发送失败，错误序号=[%d]\n", b);
@@ -2849,8 +2862,8 @@ public:
 	void ReqQrySecAgentTradeInfo()
 	{
 		CThostFtdcQrySecAgentTradeInfoField a = { 0 };
-		strcpy_s(a.BrokerID, "");
-		strcpy_s(a.BrokerSecAgentID, "");
+		strcpy(a.BrokerID, "");
+		strcpy(a.BrokerSecAgentID, "");
 		int b = m_pUserApi->ReqQrySecAgentTradeInfo(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询二级代理商信息......发送成功\n" : "请求查询二级代理商信息......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2859,10 +2872,10 @@ public:
 	void ReqQryClassifiedInstrument()
 	{
 		CThostFtdcQryClassifiedInstrumentField a = { 0 };
-		//strcpy_s(a.InstrumentID,"");
-		//strcpy_s(a.ExchangeID,"INE");
-		//strcpy_s(a.ExchangeInstID,"");
-		//strcpy_s(a.ProductID,"nr");
+		//strcpy(a.InstrumentID,"");
+		//strcpy(a.ExchangeID,"INE");
+		//strcpy(a.ExchangeInstID,"");
+		//strcpy(a.ProductID,"nr");
 		a.TradingType = THOST_FTDC_TD_TRADE;
 		a.ClassType = THOST_FTDC_INS_FUTURE;
 		int b = m_pUserApi->ReqQryClassifiedInstrument(&a, nRequestID++);
@@ -2873,8 +2886,8 @@ public:
 	void ReqQryCombPromotionParam()
 	{
 		CThostFtdcQryCombPromotionParamField a = { 0 };
-		strcpy_s(a.ExchangeID,"DCE");
-		strcpy_s(a.InstrumentID,"SPD m_o&m_o");
+		strcpy(a.ExchangeID,"DCE");
+		strcpy(a.InstrumentID,"SPD m_o&m_o");
 		int b = m_pUserApi->ReqQryCombPromotionParam(&a, nRequestID++);
 		LOG((b == 0) ? "请求组合优惠比例......发送成功\n" : "请求组合优惠比例......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2883,12 +2896,12 @@ public:
 	void ReqQryInvestorProductGroupMargin()
 	{
 		CThostFtdcQryInvestorProductGroupMarginField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;
-		strcpy_s(a.ExchangeID, g_chExchangeID);
-		strcpy_s(a.ProductGroupID, g_chInstrumentID);
-		strcpy_s(a.reserve1,g_chInstrumentID);
+		strcpy(a.ExchangeID, g_chExchangeID);
+		strcpy(a.ProductGroupID, g_chInstrumentID);
+		strcpy(a.reserve1,g_chInstrumentID);
 		int b = m_pUserApi->ReqQryInvestorProductGroupMargin(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询投资者品种/跨品种保证金......发送成功\n" : "请求查询投资者品种/跨品种保证金......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2897,10 +2910,10 @@ public:
 	void ReqQryExchangeMarginRateAdjust()
 	{
 		CThostFtdcQryExchangeMarginRateAdjustField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		//strcpy_s(a.reserve1, "");
+		strcpy(a.BrokerID, g_chBrokerID);
+		//strcpy(a.reserve1, "");
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;
-		strcpy_s(a.InstrumentID,g_chInstrumentID);
+		strcpy(a.InstrumentID,g_chInstrumentID);
 		int b = m_pUserApi->ReqQryExchangeMarginRateAdjust(&a, nRequestID++);
 		LOG((b == 0) ? "请求查询交易所调整保证金率......发送成功\n" : "请求查询交易所调整保证金率......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2909,9 +2922,9 @@ public:
 	void ReqQryRiskSettleInvstPosition()
 	{
 		CThostFtdcQryRiskSettleInvstPositionField a = { 0 };
-		strcpy_s(a.BrokerID, g_chBrokerID);
-		strcpy_s(a.InvestorID, g_chInvestorID);
-		strcpy_s(a.InstrumentID,g_chInstrumentID);
+		strcpy(a.BrokerID, g_chBrokerID);
+		strcpy(a.InvestorID, g_chInvestorID);
+		strcpy(a.InstrumentID,g_chInstrumentID);
 		int b = m_pUserApi->ReqQryRiskSettleInvstPosition(&a, nRequestID++);
 		LOG((b == 0) ? "投资者风险结算持仓查询......发送成功\n" : "投资者风险结算持仓查询......发送失败，错误序号=[%d]\n", b);
 	}
@@ -2920,7 +2933,7 @@ public:
 	void ReqQryRiskSettleProductStatus()
 	{
 		CThostFtdcQryRiskSettleProductStatusField a = { 0 };
-		strcpy_s(a.ProductID, g_chBrokerID);
+		strcpy(a.ProductID, g_chBrokerID);
 		int b = m_pUserApi->ReqQryRiskSettleProductStatus(&a, nRequestID++);
 		LOG((b == 0) ? "风险结算产品查询......发送成功\n" : "风险结算产品查询......发送失败，错误序号=[%d]\n", b);
 	}

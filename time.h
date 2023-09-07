@@ -1,46 +1,27 @@
-//高进度计时器//微妙级
+// 高进度计时器//微妙级
 #pragma once
-#include <windows.h>
+#include <chrono>
 class timing
 {
 public:
-	timing(void);
-	~timing(void);//析构函数
+	timing() {}
+	~timing() {}
 
 private:
-	LARGE_INTEGER time_begin;
-
-	LARGE_INTEGER time_end;
-
-	LARGE_INTEGER CPU_frequence;
+	std::chrono::time_point<std::chrono::high_resolution_clock> time_begin;
+	std::chrono::time_point<std::chrono::high_resolution_clock> time_end;
 
 public:
-	double gettime;
+	double gettime() const {
+		auto duration = std::chrono::duration_cast<std::chrono::microseconds>(time_end - time_begin);
+		return duration.count() / 1000000.0;
+	}
 
 public:
-	void start();
-	void end();
+	void start() {
+		time_begin = std::chrono::high_resolution_clock::now();
+	}
+	void end() {
+		time_end = std::chrono::high_resolution_clock::now();
+	}
 };
-
-
-timing::timing(void)
-{
-	QueryPerformanceFrequency(&CPU_frequence);
-}
-
-timing::~timing(void)
-{
-}
-
-void timing::start()
-{
-	QueryPerformanceCounter(&time_begin);
-}
-
-void timing::end()
-{
-	QueryPerformanceCounter(&time_end);
-
-	gettime = ((double)time_end.QuadPart - (double)time_begin.QuadPart) / (double)CPU_frequence.QuadPart;
-
-}

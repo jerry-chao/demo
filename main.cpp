@@ -6,9 +6,9 @@ int main()
 {
 	system("COLOR 0A");
 	logfile = fopen("syslog.txt", "w");
+
 	while (true)
 	{
-		LOG("请选择连接行情/交易:\n");
 		LOG("1.连接交易\n");
 		LOG("2.连接行情\n");
 		int trade_md;
@@ -25,9 +25,9 @@ int main()
 			pUserMdApi->RegisterSpi(&ash);
 			pUserMdApi->RegisterFront(const_cast<char *>(g_chFrontMdaddr.c_str()));
 			pUserMdApi->Init();
-			WaitForSingleObject(xinhao, INFINITE);
+			// WaitForSingleObject(xinhao, INFINITE);
 			ash.ReqUserLogin();
-			WaitForSingleObject(xinhao, INFINITE);
+			// WaitForSingleObject(xinhao, INFINITE);
 			//开始获取合约
 			md_InstrumentID.clear();
 			string New_instrument;
@@ -41,7 +41,7 @@ int main()
 			//ash.UnSubscribeForQuoteRsp();//退订询价
 			//ash.ReqQryMulticastInstrument();//请求查询组播合约
 			//WaitForSingleObject(xinhao, INFINITE);
-			_getch();
+			cin.get();
 			pUserMdApi->Release();
 			return 0;
 			exit(-1);
@@ -61,7 +61,7 @@ int main()
 			pUserApi->SubscribePublicTopic(THOST_TERT_QUICK);
 			pUserApi->RegisterFront(const_cast<char *>(g_chFrontaddr.c_str()));
 			pUserApi->Init();
-			WaitForSingleObject(g_hEvent, INFINITE);
+			// WaitForSingleObject(g_hEvent, INFINITE);
 
 			while (true)
 			{
@@ -76,39 +76,39 @@ int main()
 				case 1://直连模式
 				{
 					sh.ReqAuthenticate();
-					WaitForSingleObject(g_hEvent, INFINITE);
+					// WaitForSingleObject(g_hEvent, INFINITE);
 					sh.ReqUserLogin();
-					WaitForSingleObject(g_hEvent, INFINITE);
+					// WaitForSingleObject(g_hEvent, INFINITE);
 					break;
 				}
 				case 2://操作员模式
 				{
 					sh.ReqAuthenticate();
-					WaitForSingleObject(g_hEvent, INFINITE);
+					// WaitForSingleObject(g_hEvent, INFINITE);
 					sh.ReqUserLogin();
-					WaitForSingleObject(g_hEvent, INFINITE);
+					// WaitForSingleObject(g_hEvent, INFINITE);
 					sh.SubmitUserSystemInfo();
 					break;
 				}
 				case 3://非操作员模式
 				{
 					sh.ReqAuthenticate();
-					WaitForSingleObject(g_hEvent, INFINITE);
+					// WaitForSingleObject(g_hEvent, INFINITE);
 					sh.RegisterUserSystemInfo();
 					sh.ReqUserLogin();
-					WaitForSingleObject(g_hEvent, INFINITE);
+					// WaitForSingleObject(g_hEvent, INFINITE);
 					break;
 				}
 				default:
 					LOG("选择的模式有误，请重新输入！\n");
-					_getch();
+					cin.get();
 					system("cls");
 					continue;
 				}
 				break;
 			}
 
-			_getch();
+			cin.get();
 
 			LOG("日期:");
 			LOG(pUserApi->GetTradingDay());
@@ -141,31 +141,31 @@ int main()
 				case 103:
 				{
 					sh.ReqUserLogout();
-					_getch();
+					cin.get();
 					break;
 					//goto cir;
 				}
 				case 1://结算单确认请求
 				{
 					sh.ReqSettlementInfoConfirm();//结算单确认请求
-					WaitForSingleObject(g_hEvent, INFINITE);
-					_getch();
+					// WaitForSingleObject(g_hEvent, INFINITE);
+					cin.get();
 					system("cls");
 					break;
 				}
 				case 2://用户口令更新请求
 				{
 					sh.ReqUserPasswordUpdate();//用户口令更新请求
-					WaitForSingleObject(g_hEvent, INFINITE);
-					_getch();
+					// WaitForSingleObject(g_hEvent, INFINITE);
+					cin.get();
 					system("cls");
 					break;
 				}
 				case 3://资金账户口令更新请求
 				{
 					sh.ReqTradingAccountPasswordUpdate();//资金账户口令更新请求
-					WaitForSingleObject(g_hEvent, INFINITE);
-					_getch();
+					// WaitForSingleObject(g_hEvent, INFINITE);
+					cin.get();
 					system("cls");
 					break;
 				}
@@ -199,43 +199,43 @@ int main()
 					case 3:
 					{
 						sh.ReqOrderInsert_dce();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 4://报入普通立即单
 					{
 						sh.ReqOrderInsert_Ordinary();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 5://撤销上一笔报单
 					{
 						sh.ReqOrderAction_Ordinary();//撤销上一笔报单
-						_getch();
+						cin.get();
 						break;
 					}
 					case 6://报入预埋单
 					{
 						sh.ReqParkedOrderInsert();//报入预埋单
-						_getch();
+						cin.get();
 						break;
 					}
 					case 7://删除预埋单
 					{
 						sh.ReqRemoveParkedOrder();//删除预埋单
-						_getch();
+						cin.get();
 						break;
 					}
 					case 8://报入预埋撤单
 					{
 						sh.ReqParkedOrderAction();//报入预埋撤单
-						_getch();
+						cin.get();
 						break;
 					}
 					case 9://删除预埋单撤单
 					{
 						sh.ReqRemoveParkedOrderAction();//删除预埋单撤单
-						_getch();
+						cin.get();
 						break;
 					}
 					case 10://报入条件单
@@ -259,7 +259,7 @@ int main()
 						if (num < 1 || num>13)
 						{
 							LOG("输入的序号有误,请重新输入.\n");
-							_getch();
+							cin.get();
 							goto it;
 						}
 						else if (num == 13)
@@ -269,68 +269,68 @@ int main()
 						else
 						{
 							sh.ReqOrderInsert_Condition(num);//报入条件单
-							_getch();
+							cin.get();
 							break;
 						}
 					}
 					case 11://报入条件单撤单
 					{
 						sh.ReqOrderAction_Condition();//报入条件单撤单
-						_getch();
+						cin.get();
 						break;
 					}
 
 					case 25://大商所止损单
 					{
 						sh.ReqOrderInsert_Touch();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 26://大商所止盈单
 					{
 						sh.ReqOrderInsert_TouchProfit();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 27://FOK全成全撤
 					{
 						sh.ReqOrderInsert_VC_CV();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 28://FAK部成部撤
 					{
 						sh.ReqOrderInsert_VC_AV();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 29://市价单
 					{
 						sh.ReqOrderInsert_AnyPrice();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 30://套利指令
 					{
 						sh.ReqOrderInsert_Arbitrage();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 31://互换单
 					{
 						sh.ReqOrderInsert_IsSwapOrder();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 32://申请组合
 					{
 						sh.ReqCombActionInsert();
-						_getch();
+						cin.get();
 						break;
 					}
 					default:
 						LOG("请输入正确的序号\n");
-						_getch();
+						cin.get();
 						goto orderinsert;
 					}
 					goto orderinsert;
@@ -388,37 +388,37 @@ int main()
 					case 4:
 					{
 						sh.ReqQryTradingNotice();//请求查询交易通知
-						_getch();
+						cin.get();
 						break;
 					}
 					case 5:
 					{
 						sh.ReqQryNotice();//请求查询客户通知
-						_getch();
+						cin.get();
 						break;
 					}
 					case 11://请求查询成交
 					{
 						sh.ReqQryTrade();//请求查询成交
-						_getch();
+						cin.get();
 						break;
 					}
 					case 12://请求查询服务器预埋单
 					{
 						sh.ReqQryParkedOrder();//请求查询服务器预埋单
-						_getch();
+						cin.get();
 						break;
 					}
 					case 13://请求查询服务器预埋撤单
 					{
 						sh.ReqQryParkedOrderAction();//请求查询服务器预埋撤单
-						_getch();
+						cin.get();
 						break;
 					}
 					case 14://请求查询报单
 					{
 						sh.ReqQryOrder();//请求查询报单
-						_getch();
+						cin.get();
 						break;
 					}
 					case 15://撤销查询的报单回报
@@ -430,215 +430,215 @@ int main()
 						if (action_num < 1 || action_num > vector_OrderSysID.size())
 						{
 							LOG("输入的序号有误,请重新输入.\n");
-							_getch();
+							cin.get();
 							goto action;
 						}
 						sh.ReqOrderAction_forqry(action_num);//撤销查询的报单回报
-						_getch();
+						cin.get();
 						break;
 					}
 					case 16://请求查询资金账户
 					{
 						sh.ReqQryTradingAccount();//请求查询资金账户
-						_getch();
+						cin.get();
 						break;
 					}
 					case 17://请求查询投资者持仓
 					{
 						sh.ReqQryInvestorPosition();//请求查询投资者持仓
-						_getch();
+						cin.get();
 						break;
 					}
 					case 18://请求查询投资者持仓明细
 					{
 						sh.ReqQryInvestorPositionDetail();//请求查询投资者持仓明细
-						_getch();
+						cin.get();
 						break;
 					}
 					case 19://请求查询交易所保证金率
 					{
 						sh.ReqQryExchangeMarginRate();//请求查询交易所保证金率
-						_getch();
+						cin.get();
 						break;
 					}
 					case 20://请求查询合约保证金率
 					{
 						sh.ReqQryInstrumentMarginRate();//请求查询合约保证金率
-						_getch();
+						cin.get();
 						break;
 					}
 					case 21://请求查询合约手续费率
 					{
 						sh.ReqQryInstrumentCommissionRate();//请求查询合约手续费率
-						_getch();
+						cin.get();
 						break;
 					}
 					case 22://请求查询做市商合约手续费率
 					{
 						sh.ReqQryMMInstrumentCommissionRate();//请求查询做市商合约手续费率
-						_getch();
+						cin.get();
 						break;
 					}
 					case 23://请求查询做市商期权合约手续费
 					{
 						sh.ReqQryMMOptionInstrCommRate();//请求查询做市商合约手续费率
-						_getch();
+						cin.get();
 						break;
 					}
 					case 24://请求查询报单手续费
 					{
 						sh.ReqQryInstrumentOrderCommRate();//请求查询报单手续费
-						_getch();
+						cin.get();
 						break;
 					}
 					case 25://请求查询期权合约手续费
 					{
 						sh.ReqQryOptionInstrCommRate();//请求查询期权合约手续费
-						_getch();
+						cin.get();
 						break;
 					}
 					case 26://请求查询合约
 					{
 						sh.ReqQryInstrument();//请求查询合约
-						_getch();
+						cin.get();
 						break;
 					}
 					case 27://请求查询投资者结算结果
 					{
 						sh.ReqQrySettlementInfo();//请求查询投资者结算结果
-						_getch();
+						cin.get();
 						break;
 					}
 					case 28://请求查询转帐流水
 					{
 						sh.ReqQryTransferSerial();//请求查询投资者结算结果
-						_getch();
+						cin.get();
 						break;
 					}
 					case 29://请求查询询价
 					{
 						sh.ReqQryForQuote();//请求查询询价
-						_getch();
+						cin.get();
 						break;
 					}
 					case 30://请求查询报价
 					{
 						sh.ReqQryQuote();//请求查询报价
-						_getch();
+						cin.get();
 						break;
 					}
 					case 31://请求查询执行宣告
 					{
 						sh.ReqQryExecOrder();//请求查询执行宣告
-						_getch();
+						cin.get();
 						break;
 					}
 					case 32://请求查询转帐银行
 					{
 						sh.ReqQryTransferBank();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 33://请求查询交易通知
 					{
 						sh.ReqQryTradingNotice();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 34://请求查询交易编码
 					{
 						sh.ReqQryTradingCode();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 35://请求查询结算信息确认
 					{
 						sh.ReqQrySettlementInfoConfirm();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 36://请求查询产品组
 					{
 						sh.ReqQryProductGroup();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 37://请求查询投资者单元
 					{
 						sh.ReqQryInvestUnit();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 38://期货发起查询银行余额请求
 					{
 						sh.ReqQueryBankAccountMoneyByFuture();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 39://请求查询经纪公司交易参数
 					{
 						sh.ReqQryBrokerTradingParams();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 40://查询最大报单数量请求
 					{
 						sh.ReqQryMaxOrderVolume();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 41://请求查询分类合约
 					{
 						sh.ReqQryClassifiedInstrument();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 42://请求组合优惠比例
 					{
 						sh.ReqQryCombPromotionParam();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 43://请求查询投资者品种/跨品种保证金
 					{
 						sh.ReqQryInvestorProductGroupMargin();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 44://请求查询交易所调整保证金率
 					{
 						sh.ReqQryExchangeMarginRateAdjust();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 45:
 					{
 						sh.ReqQryRiskSettleInvstPosition();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 46:
 					{
 						sh.ReqQryRiskSettleProductStatus();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 47://查询银期签约关系
 					{
 						sh.ReqQryAccountregister();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 48:
 					{
 						sh.ReqQryContractBank();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 49:
 					{
 						sh.ReqQryDepthMarketData();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 0:
@@ -647,7 +647,7 @@ int main()
 					}
 					default: {
 						LOG("请输入正确的序号\n");
-						_getch();
+						cin.get();
 						goto search;
 					}
 					}
@@ -671,19 +671,19 @@ int main()
 					case 32://执行宣告录入请求
 					{
 						sh.ReqExecOrderInsert(0);
-						_getch();
+						cin.get();
 						break;
 					}
 					case 33://执行宣告操作请求
 					{
 						sh.ReqExecOrderAction();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 34://放弃行权
 					{
 						sh.ReqExecOrderInsert(1);
-						_getch();
+						cin.get();
 						break;
 					}
 					case 35://询价录入请求
@@ -696,25 +696,25 @@ int main()
 						pUserMdApi->RegisterSpi(&ash);
 						pUserMdApi->RegisterFront(const_cast<char *>(g_chFrontMdaddr.c_str()));
 						pUserMdApi->Init();
-						WaitForSingleObject(xinhao, INFINITE);
+						// WaitForSingleObject(xinhao, INFINITE);
 						ash.ReqUserLogin();
-						WaitForSingleObject(xinhao, INFINITE);
+						// WaitForSingleObject(xinhao, INFINITE);
 						ash.SubscribeMarketData();//行情订阅询价请求
 						sh.ReqForQuoteInsert();//交易请求询价
-						_getch();
+						cin.get();
 						pUserMdApi->Release();
 						break;
 					}
 					case 36://做市商报价录入请求
 					{
 						sh.ReqQuoteInsert();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 37://做市商报价撤销请求
 					{
 						sh.ReqQuoteAction();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 0:
@@ -723,7 +723,7 @@ int main()
 					}
 					default:
 						LOG("输入的编码有误，请重新输入\n");
-						_getch();
+						cin.get();
 					}
 					goto Exec;
 				}
@@ -741,13 +741,13 @@ int main()
 					case 38://期货发起银行资金转期货请求
 					{
 						sh.ReqFromBankToFutureByFuture();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 39://期货发起期货资金转银行请求
 					{
 						sh.ReqFromFutureToBankByFuture();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 0:
@@ -756,7 +756,7 @@ int main()
 					}
 					default:
 						LOG("输入的编码有误，请重新输入\n");
-						_getch();
+						cin.get();
 					}
 					goto futrue;
 				}
@@ -776,19 +776,19 @@ int main()
 					case 1:
 					{
 						sh.ReqOptionSelfCloseInsert();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 2:
 					{
 						sh.ReqOptionSelfCloseAction();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 3:
 					{
 						sh.ReqQryOptionSelfClose();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 0:
@@ -796,7 +796,7 @@ int main()
 						break;
 					default:
 						LOG("输入的序号有误，请重新输入。\n\n");
-						_getch();
+						cin.get();
 					}
 					goto qiquan;
 				}
@@ -815,7 +815,7 @@ int main()
 					case 1://查询用户当前支持的认证模式
 					{
 						sh.ReqQryTraderOffer();
-						_getch();
+						cin.get();
 						break;
 					}
 					case 0:
@@ -823,7 +823,7 @@ int main()
 						break;
 					default:
 						LOG("输入的序号有误，请重新输入。\n\n");
-						_getch();
+						cin.get();
 						goto NewVersion;
 					}
 					goto NewVersion;
@@ -840,7 +840,7 @@ int main()
 		}
 		default: {
 			LOG("请输入正确的序号。/n");
-			_getch();
+			cin.get();
 		}
 		}
 	}

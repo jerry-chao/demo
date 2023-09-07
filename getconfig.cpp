@@ -1,13 +1,9 @@
-#pragma  once
 #include "stdafx.h"
 #include "getconfig.h"
-#include <wtypes.h>
-#include <conio.h>
 #include <iostream>
 #include <locale>
 #include <string>
 #include <fstream>
-#include <conio.h>
 #include <string>
 #include <time.h>
 #include <sstream>
@@ -59,7 +55,7 @@ string getConfig(string title, string cfgName)
 	{
 		cerr << "Could not open " << INIFile << endl;
 		inifile.clear();
-		_getch();
+		cin.get();
 		exit(-1);
 	}
 	string strtmp, strtitle, strcfgname, returnValue;
@@ -102,7 +98,7 @@ string getConfig(string title, string cfgName)
 		}
 	}
 	cout << "配置文件错误：没找到" << title << "对应配置项" << cfgName << "！" << endl;
-	_getch();
+	cin.get();
 	exit(-1);
 }
 

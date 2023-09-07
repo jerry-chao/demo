@@ -1,6 +1,5 @@
 #pragma once
 #include  "ThostFtdcTraderApi.h"
-#include <Windows.h>
 #include <vector>
 #include <string>
 #include "define.h"
