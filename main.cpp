@@ -4,13 +4,12 @@
 
 int main()
 {
-	system("COLOR 0A");
-	logfile = fopen("syslog.txt", "w");
+	logfile = fopen("sys.log", "w");
 
 	while (true)
 	{
-		LOG("1.连接交易\n");
-		LOG("2.连接行情\n");
+		LOG("1. connect front\n");
+		LOG("2. connect market\n");
 		int trade_md;
 		cin >> trade_md;
 		switch (trade_md) {
@@ -19,11 +18,12 @@ int main()
 			string g_chFrontMdaddr = getConfig("config", "FrontMdAddr");
 			LOG("g_chFrontMdaddr = %s\n", g_chFrontMdaddr.c_str());
 
-			CThostFtdcMdApi  *pUserMdApi =
-				CThostFtdcMdApi::CreateFtdcMdApi(".\\flow\\", false, false);
+			CThostFtdcMdApi* pUserMdApi = CThostFtdcMdApi::CreateFtdcMdApi(".\\flow\\", false, false);
 			CSimpleMdHandler ash(pUserMdApi);
 			pUserMdApi->RegisterSpi(&ash);
+			LOG("start register front\n");
 			pUserMdApi->RegisterFront(const_cast<char *>(g_chFrontMdaddr.c_str()));
+			LOG("end register front\n");
 			pUserMdApi->Init();
 			// WaitForSingleObject(xinhao, INFINITE);
 			ash.ReqUserLogin();
