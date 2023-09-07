@@ -2038,3 +2038,42 @@ int CTraderApi::ReqQryRiskSettleProductStatus(CThostFtdcQryRiskSettleProductStat
 
 	return m_pApi->ReqQryRiskSettleProductStatus(pQryRiskSettleProductStatus, nRequestID);
 };
+
+int CTraderApi::ReqQrySPBMFutureParameter(CThostFtdcQrySPBMFutureParameterField *pQrySPBMFutureParameter, int nRequestID) 
+{
+	return 0;
+}
+
+int CTraderApi::ReqQrySPBMOptionParameter(CThostFtdcQrySPBMOptionParameterField *pQrySPBMOptionParameter, int nRequestID) 
+{
+	return 0;
+}
+int CTraderApi::ReqQrySPBMIntraParameter(CThostFtdcQrySPBMIntraParameterField *pQrySPBMIntraParameter, int nRequestID)
+{
+	return 0;
+}
+
+int CTraderApi::ReqQrySPBMInterParameter(CThostFtdcQrySPBMInterParameterField *pQrySPBMInterParameter, int nRequestID)
+{
+	return 0;
+}
+
+int CTraderApi::ReqQrySPBMPortfDefinition(CThostFtdcQrySPBMPortfDefinitionField *pQrySPBMPortfDefinition, int nRequestID)
+{
+	return 0;
+}
+
+int CTraderApi::ReqQrySPBMInvestorPortfDef(CThostFtdcQrySPBMInvestorPortfDefField *pQrySPBMInvestorPortfDef, int nRequestID)
+{
+	return 0;
+}
+	
+int CTraderApi::ReqQryInvestorPortfMarginRatio(CThostFtdcQryInvestorPortfMarginRatioField *pQryInvestorPortfMarginRatio, int nRequestID)
+{
+	return 0;
+}
+
+int CTraderApi::ReqQryInvestorProdSPBMDetail(CThostFtdcQryInvestorProdSPBMDetailField *pQryInvestorProdSPBMDetail, int nRequestID) 
+{
+	return 0;
+}

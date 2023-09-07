@@ -3,8 +3,8 @@
 #include <iostream>
 #include <locale>
 #include <string>
+#include <cstring>
 #include <fstream>
-#include <string>
 #include <time.h>
 #include <sstream>
 #include <locale.h>

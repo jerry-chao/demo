@@ -3,7 +3,7 @@
 #include <list>
 #include <iostream>
 #include <sstream>
-#include <string>
+#include <cstring>
 #include <stdio.h>
 #include <time.h>
 #include "ThostFtdcTraderApi.h"
@@ -15,6 +15,7 @@
 #include "define.h"
 #include <vector>
 #include <map>
+#include <thread>
 #include "time.h"
 
 using namespace std;
