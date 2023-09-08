@@ -1,4 +1,4 @@
-// �߽��ȼ�ʱ��//΢�
+// 高进度计时器//微妙级
 #pragma once
 #include <chrono>
 class timing
