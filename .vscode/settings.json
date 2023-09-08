@@ -70,7 +70,8 @@
         "__string": "cpp",
         "compare": "cpp",
         "concepts": "cpp",
-        "algorithm": "cpp"
+        "algorithm": "cpp",
+        "*.tcc": "cpp"
     },
     "C_Cpp.default.compilerPath": "/usr/bin/g++"
 }

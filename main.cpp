@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "main.h"
+#include "qctpmdSpi.h"
 #include <thread>
 
 int main()
@@ -19,14 +20,13 @@ int main()
 			LOG("g_chFrontMdaddr = %s\n", g_chFrontMdaddr.c_str());
 
 			CThostFtdcMdApi* pUserMdApi = CThostFtdcMdApi::CreateFtdcMdApi(".\\flow\\", false, false);
-			CSimpleMdHandler ash(pUserMdApi);
+			QCTPMdSpi ash(pUserMdApi);
 			pUserMdApi->RegisterSpi(&ash);
-			LOG("start register front\n");
 			pUserMdApi->RegisterFront(const_cast<char *>(g_chFrontMdaddr.c_str()));
-			LOG("end register front\n");
 			pUserMdApi->Init();
-			pUserMdApi->Join();
-			ash.ReqUserLogin();
+			// pUserMdApi->Join();
+			// user login after connected callback
+			// ash.ReqUserLogin();
 			//开始获取合约
 			md_InstrumentID.clear();
 			string New_instrument;
@@ -38,12 +38,11 @@ int main()
 			//ash.SubscribeForQuoteRsp();//订阅询价
 			//ash.UnSubscribeMarketData();//退订行情
 			//ash.UnSubscribeForQuoteRsp();//退订询价
-			//ash.ReqQryMulticastInstrument();//请求查询组播合约
 			//WaitForSingleObject(xinhao, INFINITE);
 			cin.get();
+			pUserMdApi->Join();
 			pUserMdApi->Release();
 			return 0;
-			exit(-1);
 		}
 		case 1:
 		{
@@ -691,7 +690,7 @@ int main()
 						cout << "g_chFrontMdaddr = " << g_chFrontMdaddr << "\n" << endl;
 						CThostFtdcMdApi  *pUserMdApi =
 							CThostFtdcMdApi::CreateFtdcMdApi();
-						CSimpleMdHandler ash(pUserMdApi);
+						QCTPMdSpi ash(pUserMdApi);
 						pUserMdApi->RegisterSpi(&ash);
 						pUserMdApi->RegisterFront(const_cast<char *>(g_chFrontMdaddr.c_str()));
 						pUserMdApi->Init();
