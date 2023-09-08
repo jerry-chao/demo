@@ -89,8 +89,6 @@ TThostFtdcAuthCodeType	g_chAuthCode;
 ///App代码
 TThostFtdcAppIDType	g_chAppID;
 
-// HANDLE xinhao = CreateEvent(NULL, false, false, NULL);
-
 CTraderApi *pUserApi = new CTraderApi;
 
 //行情类

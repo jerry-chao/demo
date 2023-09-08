@@ -25,9 +25,8 @@ int main()
 			pUserMdApi->RegisterFront(const_cast<char *>(g_chFrontMdaddr.c_str()));
 			LOG("end register front\n");
 			pUserMdApi->Init();
-			// WaitForSingleObject(xinhao, INFINITE);
+			pUserMdApi->Join();
 			ash.ReqUserLogin();
-			// WaitForSingleObject(xinhao, INFINITE);
 			//开始获取合约
 			md_InstrumentID.clear();
 			string New_instrument;
