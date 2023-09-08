@@ -91,8 +91,6 @@ TThostFtdcAppIDType	g_chAppID;
 
 CTraderApi *pUserApi = new CTraderApi;
 
-//行情类
-//交易类
 class CSimpleHandler : public CTraderSpi
 {
 public:
@@ -413,7 +411,6 @@ public:
 	///报入大商所市价止损单
 	void ReqOrderInsert_dce()
 	{
-		system("cls");
 		string new_limitprice;
 		LOG("请输入止盈价格：\n");
 		cin >> new_limitprice;
@@ -494,7 +491,6 @@ public:
 	///报单录入请求
 	void ReqOrderInsert_Ordinary()
 	{
-		system("cls");
 		string new_limitprice;
 		LOG("请输入指定价格：\n");
 		cin >> new_limitprice;

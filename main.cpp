@@ -59,7 +59,6 @@ int main()
 			pUserApi->SubscribePublicTopic(THOST_TERT_QUICK);
 			pUserApi->RegisterFront(const_cast<char *>(g_chFrontaddr.c_str()));
 			pUserApi->Init();
-			// WaitForSingleObject(g_hEvent, INFINITE);
 
 			while (true)
 			{
@@ -74,33 +73,26 @@ int main()
 				case 1://直连模式
 				{
 					sh.ReqAuthenticate();
-					// WaitForSingleObject(g_hEvent, INFINITE);
 					sh.ReqUserLogin();
-					// WaitForSingleObject(g_hEvent, INFINITE);
 					break;
 				}
 				case 2://操作员模式
 				{
 					sh.ReqAuthenticate();
-					// WaitForSingleObject(g_hEvent, INFINITE);
 					sh.ReqUserLogin();
-					// WaitForSingleObject(g_hEvent, INFINITE);
 					sh.SubmitUserSystemInfo();
 					break;
 				}
 				case 3://非操作员模式
 				{
 					sh.ReqAuthenticate();
-					// WaitForSingleObject(g_hEvent, INFINITE);
 					sh.RegisterUserSystemInfo();
 					sh.ReqUserLogin();
-					// WaitForSingleObject(g_hEvent, INFINITE);
 					break;
 				}
 				default:
 					LOG("选择的模式有误，请重新输入！\n");
 					cin.get();
-					system("cls");
 					continue;
 				}
 				break;
@@ -114,7 +106,6 @@ int main()
 			while (true)
 			{
 			loop:int input1;
-				system("cls");
 				LOG("103.请求登出\n");
 				LOG("1.结算单确认请求\n");
 				LOG("2.用户口令更新请求\n");
@@ -146,30 +137,24 @@ int main()
 				case 1://结算单确认请求
 				{
 					sh.ReqSettlementInfoConfirm();//结算单确认请求
-					// WaitForSingleObject(g_hEvent, INFINITE);
 					cin.get();
-					system("cls");
 					break;
 				}
 				case 2://用户口令更新请求
 				{
 					sh.ReqUserPasswordUpdate();//用户口令更新请求
-					// WaitForSingleObject(g_hEvent, INFINITE);
 					cin.get();
-					system("cls");
 					break;
 				}
 				case 3://资金账户口令更新请求
 				{
 					sh.ReqTradingAccountPasswordUpdate();//资金账户口令更新请求
-					// WaitForSingleObject(g_hEvent, INFINITE);
 					cin.get();
-					system("cls");
 					break;
 				}
 				case 4://报单录入请求
 				{
-				orderinsert:system("cls");
+				orderinsert:
 					int orderinsert_num;
 					LOG("3.大商所市价止损单\n");
 					LOG("4.报入一笔立即单\n");
@@ -335,7 +320,7 @@ int main()
 				}
 				case 5://查询界面
 				{
-				search:system("cls");
+				search:
 					int choose_num;
 					LOG("4.请求查询交易通知\n");
 					LOG("5.请求查询客户通知\n");
@@ -653,7 +638,7 @@ int main()
 				}
 				case 6://行权&做市商
 				{
-				Exec:system("cls");
+				Exec:
 					int num_xingquan;
 					LOG("32.执行宣告录入请求\n");
 					LOG("33.执行宣告操作请求\n");
@@ -727,7 +712,7 @@ int main()
 				}
 				case 7://期货资金转账
 				{
-				futrue:system("cls");
+				futrue:
 					int num_future;
 					LOG("38.期货发起银行资金转期货请求\n");
 					LOG("39.期货发起期货资金转银行请求\n");
@@ -760,7 +745,7 @@ int main()
 				}
 				case 8://铜期权测试
 				{
-				qiquan:system("cls");
+				qiquan:
 					int num_qiquan;
 					LOG("//////////////铜期权测试////////////\n");
 					LOG("1.期权自对冲录入请求\n");
@@ -801,7 +786,6 @@ int main()
 				case 9://版本6.6.5新加接口
 				{
 				NewVersion:
-					system("cls");
 					int num_Newversion;
 					LOG("新版本测试\n");
 					LOG("1.请求查询交易员报盘机\n");
@@ -827,7 +811,6 @@ int main()
 					goto NewVersion;
 				}
 				case 0:
-					system("cls");
 					break;
 				case 100:
 					pUserApi->Release();
