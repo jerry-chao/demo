@@ -16,7 +16,7 @@
 #include <vector>
 #include <map>
 #include <thread>
-#include "time.h"
+#include "timing.h"
 
 using namespace std;
 FILE *logfile;
