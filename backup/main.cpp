@@ -3,7 +3,7 @@
 #include "qctpmdSpi.h"
 #include <thread>
 
-int main()
+int test()
 {
 	logfile = fopen("sys.log", "w");
 

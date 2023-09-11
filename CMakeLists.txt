@@ -36,6 +36,8 @@ else()
 	message(STATUS "thostmduserapi_se found in ${PROJECT_SOURCE_DIR}" )
 endif()
 
-add_executable(main ${SRC_LIST})
+# add_executable(main ${SRC_LIST})
 
-target_link_libraries(main ${datacollect} ${traderapi} ${mduserapi}) #链接动态库
+# target_link_libraries(main ${datacollect} ${traderapi} ${mduserapi}) #链接动态库
+add_executable(trade ${SRC_LIST})
+target_link_libraries(trade ${datacollect} ${traderapi} ${mduserapi}) #链接动态库
