@@ -552,7 +552,6 @@ public:
 		}
 		ord.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;
 		ord.LimitPrice = atoi(new_limitprice.c_str());
-		//ord.LimitPrice = 598;
 		ord.VolumeTotalOriginal = 1;
 		ord.TimeCondition = THOST_FTDC_TC_GFD;///当日有效
 		ord.VolumeCondition = THOST_FTDC_VC_AV;///任何数量
@@ -880,11 +879,13 @@ public:
 		strcpy(a.BrokerID, g_chBrokerID);
 		strcpy(a.InvestorID, g_chInvestorID);
 		a.OrderActionRef = 1;
-		strcpy(a.OrderRef, g_chOrderRef);
-		//a.FrontID = g_chFrontID;
-		//a.SessionID = g_chSessionID;
 		strcpy(a.ExchangeID, g_chExchangeID);
-		strcpy(a.InstrumentID, g_chInstrumentID);
+		char orderSysID[21] = {0};
+		LOG("请输入订单信息：\n");
+		cin.getline(orderSysID, 21);
+		LOG("再次输入订单信息：\n");
+		cin.getline(orderSysID, 21);
+		LOG("撤销订单信息为 %s \n", g_chOrderSysID);
 		strcpy(a.OrderSysID, g_chOrderSysID);
 		a.ActionFlag = THOST_FTDC_AF_Delete;
 		strcpy(a.UserID, g_chUserID);

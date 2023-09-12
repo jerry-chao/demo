@@ -27,22 +27,40 @@ int main()
     sh.ReqUserLogin();
 
     cout << "waiting login response " << endl;
+    cin.get();
+
+     // set settlement info confirm
+     cout << "set settlement info confirm" << endl;
+     cin.get();
+     sh.ReqSettlementInfoConfirm();
 
     // get investor position
-    cout << "get investor position" << endl;
-    cin.get();
-    sh.ReqQryInvestorPosition();
+    // cout << "get investor position" << endl;
+    // cin.get();
+    // sh.ReqQryInvestorPosition();
 
     // get trading account info
-    cout << "get trading account info" << endl;
-    cin.get();
-    sh.ReqQryTradingAccount();
+    // cout << "get trading account info" << endl;
+    // cin.get();
+    // sh.ReqQryTradingAccount();
 
     // get investor position detail    
-    cout << "get investor position detail" << endl;
+    // cout << "get investor position detail" << endl;
+    // cin.get();
+    // sh.ReqQryInvestorPositionDetail();
+
+    // request order 
+    cout << "request order " << endl;
     cin.get();
-    sh.ReqQryInvestorPositionDetail();
+    sh.ReqOrderInsert_Ordinary();
+
+    // cancel request order
+    cout << "cancel order" << endl;
+    cin.get();
+    sh.ReqOrderAction_Ordinary();
     
+    cin.get();
     cout << "finish all test" << endl;
+    cin.get();
     cin.get();
 }
