@@ -69,17 +69,17 @@ public:
 		strcpy(a.BrokerID, g_chBrokerID);
 		strcpy(a.UserID, g_chUserID);
 		int num = m_pUserMdApi->ReqUserLogout(&a, 1);
-		LOG("\tlogout num = %d\n", num);
+		LOG("logout num = %d\n", num);
 	}
 
 	virtual void OnHeartBeatWarning(int nTimeLapse)
 	{
-		LOG("<OnHeartBeatWarning>, nTimeLapse: [%d]\n", nTimeLapse);
+		LOG("<OnHeartBeatWarning>, nTimeLapse: [%d]", nTimeLapse);
 	}
 
 	virtual void OnFrontDisconnected(int nReason)
 	{
-		LOG("<OnFrontDisconnected> nReason= = [%d]\n", nReason);
+		LOG("<OnFrontDisconnected> nReason= = [%d]", nReason);
 	}
 
 	// 当客户端发出登录请求之后，该方法会被调用，通知客户端登录是否成功
@@ -89,31 +89,31 @@ public:
 		LOG("<OnRspUserLogin>\n");
 		if (pRspUserLogin)
 		{
-			LOG("\tTradingDay [%s]\n", pRspUserLogin->TradingDay);
-			LOG("\tLoginTime [%s]\n", pRspUserLogin->LoginTime);
-			LOG("\tBrokerID [%s]\n", pRspUserLogin->BrokerID);
-			LOG("\tUserID [%s]\n", pRspUserLogin->UserID);
-			LOG("\tSystemName [%s]\n", pRspUserLogin->SystemName);
-			LOG("\tMaxOrderRef [%s]\n", pRspUserLogin->MaxOrderRef);
-			LOG("\tSHFETime [%s]\n", pRspUserLogin->SHFETime);
-			LOG("\tDCETime [%s]\n", pRspUserLogin->DCETime);
-			LOG("\tCZCETime [%s]\n", pRspUserLogin->CZCETime);
-			LOG("\tFFEXTime [%s]\n", pRspUserLogin->FFEXTime);
-			LOG("\tINETime [%s]\n", pRspUserLogin->INETime);
-			LOG("\tFrontID [%d]\n", pRspUserLogin->FrontID);
-			LOG("\tSessionID [%d]\n", pRspUserLogin->SessionID);
+			LOG("TradingDay [%s]", pRspUserLogin->TradingDay);
+			LOG("LoginTime [%s]", pRspUserLogin->LoginTime);
+			LOG("BrokerID [%s]", pRspUserLogin->BrokerID);
+			LOG("UserID [%s]", pRspUserLogin->UserID);
+			LOG("SystemName [%s]", pRspUserLogin->SystemName);
+			LOG("MaxOrderRef [%s]", pRspUserLogin->MaxOrderRef);
+			LOG("SHFETime [%s]", pRspUserLogin->SHFETime);
+			LOG("DCETime [%s]", pRspUserLogin->DCETime);
+			LOG("CZCETime [%s]", pRspUserLogin->CZCETime);
+			LOG("FFEXTime [%s]", pRspUserLogin->FFEXTime);
+			LOG("INETime [%s]", pRspUserLogin->INETime);
+			LOG("FrontID [%d]", pRspUserLogin->FrontID);
+			LOG("SessionID [%d]", pRspUserLogin->SessionID);
 		}
 		if (pRspInfo)
 		{
-			LOG("\tErrorMsg [%s]\n", pRspInfo->ErrorMsg);
-			LOG("\tErrorID [%d]\n", pRspInfo->ErrorID);
+			LOG("ErrorMsg [%s]", pRspInfo->ErrorMsg);
+			LOG("ErrorID [%d]", pRspInfo->ErrorID);
 		}
-		LOG("\tnRequestID [%d]\n", nRequestID);
-		LOG("\tbIsLast [%d]\n", bIsLast);
+		LOG("nRequestID [%d]", nRequestID);
+		LOG("bIsLast [%d]", bIsLast);
 		LOG("</OnRspUserLogin>\n");
 		if (pRspInfo->ErrorID != 0) {
 			// 端登失败，客户端需进行错误处理
-			LOG("\tFailed to login, errorcode=%d errormsg=%s requestid=%d chain = %d",
+			LOG("Failed to login, errorcode=%d errormsg=%s requestid=%d chain = %d",
 				pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
 			cin.get();
 			cin.ignore();
@@ -127,16 +127,16 @@ public:
 		LOG("<OnRspUserLogout>\n");
 		if (pUserLogout)
 		{
-			LOG("\tBrokerID [%s]\n", pUserLogout->BrokerID);
-			LOG("\tUserID [%s]\n", pUserLogout->UserID);
+			LOG("BrokerID [%s]", pUserLogout->BrokerID);
+			LOG("UserID [%s]", pUserLogout->UserID);
 		}
 		if (pRspInfo)
 		{
-			LOG("\tErrorMsg [%s]\n", pRspInfo->ErrorMsg);
-			LOG("\tErrorID [%d]\n", pRspInfo->ErrorID);
+			LOG("ErrorMsg [%s]", pRspInfo->ErrorMsg);
+			LOG("ErrorID [%d]", pRspInfo->ErrorID);
 		}
-		LOG("\tnRequestID [%d]\n", nRequestID);
-		LOG("\tbIsLast [%d]\n", bIsLast);
+		LOG("nRequestID [%d]", nRequestID);
+		LOG("bIsLast [%d]", bIsLast);
 		LOG("</OnRspUserLogout>\n");
 		//SetEvent(xinhao);
 		//pUserApi->Release();
@@ -157,7 +157,7 @@ public:
 					md_num++;
 				}
 				int result = m_pUserMdApi->UnSubscribeMarketData(ppInstrumentID, a);
-				LOG((result == 0) ? "退订行情请求1......发送成功\n" : "退订行情请求1......发送失败，错误序号=[%d]\n", result);
+				LOG((result == 0) ? "退订行情请求1......发送成功\n" : "退订行情请求1......发送失败，错误序号=[%d]", result);
 			}
 			else if (count1 == md_InstrumentID.size() / 500)
 			{
@@ -168,7 +168,7 @@ public:
 					md_num++;
 				}
 				int result = m_pUserMdApi->UnSubscribeMarketData(ppInstrumentID, count2);
-				LOG((result == 0) ? "退订行情请求2......发送成功\n" : "退订行情请求2......发送失败，错误序号=[%d]\n", result);
+				LOG((result == 0) ? "退订行情请求2......发送成功\n" : "退订行情请求2......发送失败，错误序号=[%d]", result);
 			}
 		}
 	}
@@ -178,15 +178,15 @@ public:
 		LOG("<OnRspUnSubMarketData>\n");
 		if (pSpecificInstrument)
 		{
-			LOG("\tInstrumentID [%s]\n", pSpecificInstrument->InstrumentID);
+			LOG("InstrumentID [%s]", pSpecificInstrument->InstrumentID);
 		}
 		if (pRspInfo)
 		{
-			LOG("\tErrorMsg [%s]\n", pRspInfo->ErrorMsg);
-			LOG("\tErrorID [%d]\n", pRspInfo->ErrorID);
+			LOG("ErrorMsg [%s]", pRspInfo->ErrorMsg);
+			LOG("ErrorID [%d]", pRspInfo->ErrorID);
 		}
-		LOG("\tnRequestID [%d]\n", nRequestID);
-		LOG("\tbIsLast [%d]\n", bIsLast);
+		LOG("nRequestID [%d]", nRequestID);
+		LOG("bIsLast [%d]", bIsLast);
 		LOG("</OnRspUnSubMarketData>\n");
 		if (bIsLast)
 		{
@@ -209,7 +209,7 @@ public:
 					md_num++;
 				}
 				int result = m_pUserMdApi->SubscribeMarketData(ppInstrumentID, a);
-				LOG((result == 0) ? "订阅行情请求1......发送成功\n" : "订阅行情请求1......发送失败，错误序号=[%d]\n", result);
+				LOG((result == 0) ? "订阅行情请求1......发送成功\n" : "订阅行情请求1......发送失败，错误序号=[%d]", result);
 			}
 			else if (count1 == md_InstrumentID.size() / 500)
 			{
@@ -221,7 +221,7 @@ public:
 				}
 				LOG("send subscribe request [%d] \n", count2);
 				int result = m_pUserMdApi->SubscribeMarketData(ppInstrumentID, count2);
-				LOG((result == 0) ? "订阅行情请求2......发送成功\n" : "订阅行情请求2......发送失败，错误序号=[%d]\n", result);
+				LOG((result == 0) ? "订阅行情请求2......发送成功\n" : "订阅行情请求2......发送失败，错误序号=[%d]", result);
 			}
 		}
 	}
@@ -231,15 +231,15 @@ public:
 		LOG("<OnRspSubMarketData>\n");
 		if (pSpecificInstrument)
 		{
-			LOG("\tInstrumentID [%s]\n", pSpecificInstrument->InstrumentID);
+			LOG("InstrumentID [%s]", pSpecificInstrument->InstrumentID);
 		}
 		if (pRspInfo)
 		{
-			LOG("\tErrorMsg [%s]\n", pRspInfo->ErrorMsg);
-			LOG("\tErrorID [%d]\n", pRspInfo->ErrorID);
+			LOG("ErrorMsg [%s]", pRspInfo->ErrorMsg);
+			LOG("ErrorID [%d]", pRspInfo->ErrorID);
 		}
-		LOG("\tnRequestID [%d]\n", nRequestID);
-		LOG("\tbIsLast [%d]\n", bIsLast);
+		LOG("nRequestID [%d]", nRequestID);
+		LOG("bIsLast [%d]", bIsLast);
 		LOG("</OnRspSubMarketData>\n");
 		if (bIsLast)
 		{
@@ -263,50 +263,50 @@ public:
 		LOG("<OnRtnDepthMarketData>");
 		if (pDepthMarketData)
 		{
-			LOG("\tTradingDay [%s]\n", pDepthMarketData->TradingDay);
-			LOG("\tInstrumentID [%s]", pDepthMarketData->InstrumentID);
-			LOG("\tExchangeID [%s]", pDepthMarketData->ExchangeID);
-			LOG("\tExchangeInstID [%s]\n", pDepthMarketData->ExchangeInstID);
-			LOG("\tUpdateTime [%s]", pDepthMarketData->UpdateTime);
-			LOG("\tActionDay [%s]\n", pDepthMarketData->ActionDay);
-			LOG("\tVolume [%d]\n", pDepthMarketData->Volume);
-			LOG("\tUpdateMillisec [%d]", pDepthMarketData->UpdateMillisec);
-			LOG("\tBidVolume1 [%d]\n", pDepthMarketData->BidVolume1);
-			LOG("\tAskVolume1 [%d]\n", pDepthMarketData->AskVolume1);
-			LOG("\tBidVolume2 [%d]\n", pDepthMarketData->BidVolume2);
-			LOG("\tAskVolume2 [%d]\n", pDepthMarketData->AskVolume2);
-			LOG("\tBidVolume3 [%d]\n", pDepthMarketData->BidVolume3);
-			LOG("\tAskVolume3 [%d]\n", pDepthMarketData->AskVolume3);
-			LOG("\tBidVolume4 [%d]\n", pDepthMarketData->BidVolume4);
-			LOG("\tAskVolume4 [%d]\n", pDepthMarketData->AskVolume4);
-			LOG("\tBidVolume5 [%d]\n", pDepthMarketData->BidVolume5);
-			LOG("\tAskVolume5 [%d]\n", pDepthMarketData->AskVolume5);
-			LOG("\tLastPrice [%.8lf]\n", (pDepthMarketData->LastPrice > 10000000) ? 0 : pDepthMarketData->LastPrice);
-			LOG("\tPreSettlementPrice [%.8lf]\n", (pDepthMarketData->PreSettlementPrice > 10000000) ? 0 : pDepthMarketData->PreSettlementPrice);
-			LOG("\tPreClosePrice [%.8lf]\n", (pDepthMarketData->PreClosePrice > 10000000) ? 0 : pDepthMarketData->PreClosePrice);
-			LOG("\tPreOpenInterest [%.8lf]\n", (pDepthMarketData->PreOpenInterest > 10000000) ? 0 : pDepthMarketData->PreOpenInterest);
-			LOG("\tOpenPrice [%.8lf]\n", (pDepthMarketData->OpenPrice > 10000000) ? 0 : pDepthMarketData->OpenPrice);
-			LOG("\tHighestPrice [%.8lf]\n", (pDepthMarketData->HighestPrice > 10000000) ? 0 : pDepthMarketData->HighestPrice);
-			LOG("\tLowestPrice [%.8lf]\n", (pDepthMarketData->LowestPrice > 10000000) ? 0 : pDepthMarketData->LowestPrice);
-			LOG("\tTurnover [%.8lf]\n", (pDepthMarketData->Turnover > 10000000) ? 0 : pDepthMarketData->Turnover);
-			LOG("\tOpenInterest [%.8lf]\n", (pDepthMarketData->OpenInterest > 10000000) ? 0 : pDepthMarketData->OpenInterest);
-			LOG("\tClosePrice [%.8lf]\n", (pDepthMarketData->ClosePrice > 10000000) ? 0 : pDepthMarketData->ClosePrice);
-			LOG("\tSettlementPrice [%.8lf]\n", (pDepthMarketData->SettlementPrice > 10000000) ? 0 : pDepthMarketData->SettlementPrice);
-			LOG("\tUpperLimitPrice [%.8lf]\n", (pDepthMarketData->UpperLimitPrice > 10000000) ? 0 : pDepthMarketData->UpperLimitPrice);
-			LOG("\tLowerLimitPrice [%.8lf]\n", (pDepthMarketData->LowerLimitPrice > 10000000) ? 0 : pDepthMarketData->LowerLimitPrice);
-			LOG("\tPreDelta [%.8lf]\n", (pDepthMarketData->PreDelta > 10000000) ? 0 : pDepthMarketData->PreDelta);
-			LOG("\tCurrDelta [%.8lf]\n", (pDepthMarketData->CurrDelta > 10000000) ? 0 : pDepthMarketData->CurrDelta);
-			LOG("\tBidPrice1 [%.8lf]\n", (pDepthMarketData->BidPrice1 > 10000000) ? 0 : pDepthMarketData->BidPrice1);
-			LOG("\tAskPrice1 [%.8lf]\n", (pDepthMarketData->AskPrice1 > 10000000) ? 0 : pDepthMarketData->AskPrice1);
-			LOG("\tBidPrice2 [%.8lf]\n", (pDepthMarketData->BidPrice2 > 10000000) ? 0 : pDepthMarketData->BidPrice2);
-			LOG("\tAskPrice2 [%.8lf]\n", (pDepthMarketData->AskPrice2 > 10000000) ? 0 : pDepthMarketData->AskPrice2);
-			LOG("\tBidPrice3 [%.8lf]\n", (pDepthMarketData->BidPrice3 > 10000000) ? 0 : pDepthMarketData->BidPrice3);
-			LOG("\tAskPrice3 [%.8lf]\n", (pDepthMarketData->AskPrice3 > 10000000) ? 0 : pDepthMarketData->AskPrice3);
-			LOG("\tBidPrice4 [%.8lf]\n", (pDepthMarketData->BidPrice4 > 10000000) ? 0 : pDepthMarketData->BidPrice4);
-			LOG("\tAskPrice4 [%.8lf]\n", (pDepthMarketData->AskPrice4 > 10000000) ? 0 : pDepthMarketData->AskPrice4);
-			LOG("\tBidPrice5 [%.8lf]\n", (pDepthMarketData->BidPrice5 > 10000000) ? 0 : pDepthMarketData->BidPrice5);
-			LOG("\tAskPrice5 [%.8lf]\n", (pDepthMarketData->AskPrice5 > 10000000) ? 0 : pDepthMarketData->AskPrice5);
-			LOG("\tAveragePrice [%.8lf]\n", (pDepthMarketData->AveragePrice > 10000000) ? 0 : pDepthMarketData->AveragePrice);
+			LOG("TradingDay [%s]", pDepthMarketData->TradingDay);
+			LOG("InstrumentID [%s]", pDepthMarketData->InstrumentID);
+			LOG("ExchangeID [%s]", pDepthMarketData->ExchangeID);
+			LOG("ExchangeInstID [%s]", pDepthMarketData->ExchangeInstID);
+			LOG("UpdateTime [%s]", pDepthMarketData->UpdateTime);
+			LOG("ActionDay [%s]", pDepthMarketData->ActionDay);
+			LOG("Volume [%d]", pDepthMarketData->Volume);
+			LOG("UpdateMillisec [%d]", pDepthMarketData->UpdateMillisec);
+			LOG("BidVolume1 [%d]", pDepthMarketData->BidVolume1);
+			LOG("AskVolume1 [%d]", pDepthMarketData->AskVolume1);
+			LOG("BidVolume2 [%d]", pDepthMarketData->BidVolume2);
+			LOG("AskVolume2 [%d]", pDepthMarketData->AskVolume2);
+			LOG("BidVolume3 [%d]", pDepthMarketData->BidVolume3);
+			LOG("AskVolume3 [%d]", pDepthMarketData->AskVolume3);
+			LOG("BidVolume4 [%d]", pDepthMarketData->BidVolume4);
+			LOG("AskVolume4 [%d]", pDepthMarketData->AskVolume4);
+			LOG("BidVolume5 [%d]", pDepthMarketData->BidVolume5);
+			LOG("AskVolume5 [%d]", pDepthMarketData->AskVolume5);
+			LOG("LastPrice [%.8lf]", (pDepthMarketData->LastPrice > 10000000) ? 0 : pDepthMarketData->LastPrice);
+			LOG("PreSettlementPrice [%.8lf]", (pDepthMarketData->PreSettlementPrice > 10000000) ? 0 : pDepthMarketData->PreSettlementPrice);
+			LOG("PreClosePrice [%.8lf]", (pDepthMarketData->PreClosePrice > 10000000) ? 0 : pDepthMarketData->PreClosePrice);
+			LOG("PreOpenInterest [%.8lf]", (pDepthMarketData->PreOpenInterest > 10000000) ? 0 : pDepthMarketData->PreOpenInterest);
+			LOG("OpenPrice [%.8lf]", (pDepthMarketData->OpenPrice > 10000000) ? 0 : pDepthMarketData->OpenPrice);
+			LOG("HighestPrice [%.8lf]", (pDepthMarketData->HighestPrice > 10000000) ? 0 : pDepthMarketData->HighestPrice);
+			LOG("LowestPrice [%.8lf]", (pDepthMarketData->LowestPrice > 10000000) ? 0 : pDepthMarketData->LowestPrice);
+			LOG("Turnover [%.8lf]", (pDepthMarketData->Turnover > 10000000) ? 0 : pDepthMarketData->Turnover);
+			LOG("OpenInterest [%.8lf]", (pDepthMarketData->OpenInterest > 10000000) ? 0 : pDepthMarketData->OpenInterest);
+			LOG("ClosePrice [%.8lf]", (pDepthMarketData->ClosePrice > 10000000) ? 0 : pDepthMarketData->ClosePrice);
+			LOG("SettlementPrice [%.8lf]", (pDepthMarketData->SettlementPrice > 10000000) ? 0 : pDepthMarketData->SettlementPrice);
+			LOG("UpperLimitPrice [%.8lf]", (pDepthMarketData->UpperLimitPrice > 10000000) ? 0 : pDepthMarketData->UpperLimitPrice);
+			LOG("LowerLimitPrice [%.8lf]", (pDepthMarketData->LowerLimitPrice > 10000000) ? 0 : pDepthMarketData->LowerLimitPrice);
+			LOG("PreDelta [%.8lf]", (pDepthMarketData->PreDelta > 10000000) ? 0 : pDepthMarketData->PreDelta);
+			LOG("CurrDelta [%.8lf]", (pDepthMarketData->CurrDelta > 10000000) ? 0 : pDepthMarketData->CurrDelta);
+			LOG("BidPrice1 [%.8lf]", (pDepthMarketData->BidPrice1 > 10000000) ? 0 : pDepthMarketData->BidPrice1);
+			LOG("AskPrice1 [%.8lf]", (pDepthMarketData->AskPrice1 > 10000000) ? 0 : pDepthMarketData->AskPrice1);
+			LOG("BidPrice2 [%.8lf]", (pDepthMarketData->BidPrice2 > 10000000) ? 0 : pDepthMarketData->BidPrice2);
+			LOG("AskPrice2 [%.8lf]", (pDepthMarketData->AskPrice2 > 10000000) ? 0 : pDepthMarketData->AskPrice2);
+			LOG("BidPrice3 [%.8lf]", (pDepthMarketData->BidPrice3 > 10000000) ? 0 : pDepthMarketData->BidPrice3);
+			LOG("AskPrice3 [%.8lf]", (pDepthMarketData->AskPrice3 > 10000000) ? 0 : pDepthMarketData->AskPrice3);
+			LOG("BidPrice4 [%.8lf]", (pDepthMarketData->BidPrice4 > 10000000) ? 0 : pDepthMarketData->BidPrice4);
+			LOG("AskPrice4 [%.8lf]", (pDepthMarketData->AskPrice4 > 10000000) ? 0 : pDepthMarketData->AskPrice4);
+			LOG("BidPrice5 [%.8lf]", (pDepthMarketData->BidPrice5 > 10000000) ? 0 : pDepthMarketData->BidPrice5);
+			LOG("AskPrice5 [%.8lf]", (pDepthMarketData->AskPrice5 > 10000000) ? 0 : pDepthMarketData->AskPrice5);
+			LOG("AveragePrice [%.8lf]", (pDepthMarketData->AveragePrice > 10000000) ? 0 : pDepthMarketData->AveragePrice);
 		}
 		LOG("</OnRtnDepthMarketData>\n");
 	};
@@ -327,7 +327,7 @@ public:
 					md_num++;
 				}
 				int result = m_pUserMdApi->SubscribeForQuoteRsp(ppInstrumentID, a);
-				LOG((result == 0) ? "订阅询价请求1......发送成功\n" : "订阅询价请求1......发送失败，错误序号=[%d]\n", result);
+				LOG((result == 0) ? "订阅询价请求1......发送成功\n" : "订阅询价请求1......发送失败，错误序号=[%d]", result);
 			}
 			else if (count1 == md_InstrumentID.size() / 500)
 			{
@@ -338,7 +338,7 @@ public:
 					md_num++;
 				}
 				int result = m_pUserMdApi->SubscribeForQuoteRsp(ppInstrumentID, count2);
-				LOG((result == 0) ? "订阅询价请求2......发送成功\n" : "订阅询价请求2......发送失败，错误序号=[%d]\n", result);
+				LOG((result == 0) ? "订阅询价请求2......发送成功\n" : "订阅询价请求2......发送失败，错误序号=[%d]", result);
 			}
 		}
 	}
@@ -348,15 +348,15 @@ public:
 		LOG("<OnRspSubForQuoteRsp>\n");
 		if (pSpecificInstrument)
 		{
-			LOG("\tInstrumentID [%s]\n", pSpecificInstrument->InstrumentID);
+			LOG("InstrumentID [%s]", pSpecificInstrument->InstrumentID);
 		}
 		if (pRspInfo)
 		{
-			LOG("\tErrorMsg [%s]\n", pRspInfo->ErrorMsg);
-			LOG("\tErrorID [%d]\n", pRspInfo->ErrorID);
+			LOG("ErrorMsg [%s]", pRspInfo->ErrorMsg);
+			LOG("ErrorID [%d]", pRspInfo->ErrorID);
 		}
-		LOG("\tnRequestID [%d]\n", nRequestID);
-		LOG("\tbIsLast [%d]\n", bIsLast);
+		LOG("nRequestID [%d]", nRequestID);
+		LOG("bIsLast [%d]", bIsLast);
 		LOG("</OnRspSubForQuoteRsp>\n");
 		if (bIsLast)
 		{
@@ -379,7 +379,7 @@ public:
 					md_num++;
 				}
 				int result = m_pUserMdApi->UnSubscribeForQuoteRsp(ppInstrumentID, a);
-				LOG((result == 0) ? "退订询价请求1......发送成功\n" : "退订询价请求1......发送失败，错误序号=[%d]\n", result);
+				LOG((result == 0) ? "退订询价请求1......发送成功\n" : "退订询价请求1......发送失败，错误序号=[%d]", result);
 			}
 			else if (count1 == md_InstrumentID.size() / 500)
 			{
@@ -390,7 +390,7 @@ public:
 					md_num++;
 				}
 				int result = m_pUserMdApi->UnSubscribeForQuoteRsp(ppInstrumentID, count2);
-				LOG((result == 0) ? "退订询价请求2......发送成功\n" : "退订询价请求2......发送失败，错误序号=[%d]\n", result);
+				LOG((result == 0) ? "退订询价请求2......发送成功\n" : "退订询价请求2......发送失败，错误序号=[%d]", result);
 			}
 		}
 	}
@@ -400,15 +400,15 @@ public:
 		LOG("<OnRspUnSubForQuoteRsp>\n");
 		if (pSpecificInstrument)
 		{
-			LOG("\tInstrumentID [%s]\n", pSpecificInstrument->InstrumentID);
+			LOG("InstrumentID [%s]", pSpecificInstrument->InstrumentID);
 		}
 		if (pRspInfo)
 		{
-			LOG("\tErrorMsg [%s]\n", pRspInfo->ErrorMsg);
-			LOG("\tErrorID [%d]\n", pRspInfo->ErrorID);
+			LOG("ErrorMsg [%s]", pRspInfo->ErrorMsg);
+			LOG("ErrorID [%d]", pRspInfo->ErrorID);
 		}
-		LOG("\tnRequestID [%d]\n", nRequestID);
-		LOG("\tbIsLast [%d]\n", bIsLast);
+		LOG("nRequestID [%d]", nRequestID);
+		LOG("bIsLast [%d]", bIsLast);
 		LOG("</OnRspUnSubForQuoteRsp>\n");
 		if (bIsLast)
 		{
@@ -422,12 +422,12 @@ public:
 		LOG("<OnRtnForQuoteRsp>\n");
 		if (pForQuoteRsp)
 		{
-			LOG("\tTradingDay [%s]\n", pForQuoteRsp->TradingDay);
-			LOG("\tInstrumentID [%s]\n", pForQuoteRsp->InstrumentID);
-			LOG("\tForQuoteSysID [%s]\n", pForQuoteRsp->ForQuoteSysID);
-			LOG("\tForQuoteTime [%s]\n", pForQuoteRsp->ForQuoteTime);
-			LOG("\tActionDay [%s]\n", pForQuoteRsp->ActionDay);
-			LOG("\tExchangeID [%s]\n", pForQuoteRsp->ExchangeID);
+			LOG("TradingDay [%s]", pForQuoteRsp->TradingDay);
+			LOG("InstrumentID [%s]", pForQuoteRsp->InstrumentID);
+			LOG("ForQuoteSysID [%s]", pForQuoteRsp->ForQuoteSysID);
+			LOG("ForQuoteTime [%s]", pForQuoteRsp->ForQuoteTime);
+			LOG("ActionDay [%s]", pForQuoteRsp->ActionDay);
+			LOG("ExchangeID [%s]", pForQuoteRsp->ExchangeID);
 		}
 		LOG("</OnRtnForQuoteRsp>\n");
 	}
@@ -442,7 +442,7 @@ public:
 		a.TopicID = atoi(new_TopicID.c_str());
 		//strcpy(a.InstrumentID, "");
 		int b = m_pUserMdApi->ReqQryMulticastInstrument(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询组播合约......发送成功\n" : "请求查询组播合约......发送失败，序号=[%d]\n", b);
+		LOG((b == 0) ? "请求查询组播合约......发送成功\n" : "请求查询组播合约......发送失败，序号=[%d]", b);
 	}
 
 	virtual void OnRspQryMulticastInstrument(CThostFtdcMulticastInstrumentField *pMulticastInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
@@ -450,20 +450,20 @@ public:
 		LOG("<OnRspQryMulticastInstrument>\n");
 		if (pMulticastInstrument)
 		{
-			LOG("\tInstrumentID [%s]\n", pMulticastInstrument->InstrumentID);
-			LOG("\tTopicID [%d]\n", pMulticastInstrument->TopicID);
-			LOG("\tInstrumentNo [%d]\n", pMulticastInstrument->InstrumentNo);
-			LOG("\tVolumeMultiple [%d]\n", pMulticastInstrument->VolumeMultiple);
-			LOG("\tCodePrice [%.8lf]\n", (pMulticastInstrument->CodePrice > 10000000) ? 0 : pMulticastInstrument->CodePrice);
-			LOG("\tPriceTick [%.8lf]\n", (pMulticastInstrument->PriceTick > 10000000) ? 0 : pMulticastInstrument->PriceTick);
+			LOG("InstrumentID [%s]", pMulticastInstrument->InstrumentID);
+			LOG("TopicID [%d]", pMulticastInstrument->TopicID);
+			LOG("InstrumentNo [%d]", pMulticastInstrument->InstrumentNo);
+			LOG("VolumeMultiple [%d]", pMulticastInstrument->VolumeMultiple);
+			LOG("CodePrice [%.8lf]", (pMulticastInstrument->CodePrice > 10000000) ? 0 : pMulticastInstrument->CodePrice);
+			LOG("PriceTick [%.8lf]", (pMulticastInstrument->PriceTick > 10000000) ? 0 : pMulticastInstrument->PriceTick);
 		}
 		if (pRspInfo)
 		{
-			LOG("\tErrorMsg [%s]\n", pRspInfo->ErrorMsg);
-			LOG("\tErrorID [%d]\n", pRspInfo->ErrorID);
+			LOG("ErrorMsg [%s]", pRspInfo->ErrorMsg);
+			LOG("ErrorID [%d]", pRspInfo->ErrorID);
 		}
-		LOG("\tnRequestID [%d]\n", nRequestID);
-		LOG("\tbIsLast [%d]\n", bIsLast);
+		LOG("nRequestID [%d]", nRequestID);
+		LOG("bIsLast [%d]", bIsLast);
 		LOG("</OnRspQryMulticastInstrument>\n");
 	};
 

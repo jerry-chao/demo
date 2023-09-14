@@ -25,7 +25,7 @@ void CTraderApi::Release()
 
 void CTraderApi::Init()
 {
-	LOG("<Init>\n");
+	LOG("<Init>");
 	LOG("</Init>\n");
 
 	m_pApi->Init();
@@ -33,7 +33,7 @@ void CTraderApi::Init()
 
 int CTraderApi::Join()
 {
-	LOG("<Join>\n");
+	LOG("<Join>");
 	LOG("</Join>\n");
 
 	return m_pApi->Join();
@@ -48,8 +48,8 @@ const char* CTraderApi::GetTradingDay()
 
 void CTraderApi::RegisterFront(char* pszFrontAddress)
 {
-	LOG("<RegisterFront>\n");
-	LOG("\tpszFrontAddress [%s]\n", pszFrontAddress);
+	LOG("<RegisterFront>");
+	LOG("pszFrontAddress [%s]", pszFrontAddress);
 	LOG("</RegisterFront>\n");
 
 	m_pApi->RegisterFront(pszFrontAddress);
@@ -58,7 +58,7 @@ void CTraderApi::RegisterFront(char* pszFrontAddress)
 void CTraderApi::RegisterNameServer(char* pszNsAddress)
 {
 	LOG("<RegisterNameServer>\n");
-	LOG("\tpszNsAddress [%s]\n", pszNsAddress);
+	LOG("pszNsAddress [%s]", pszNsAddress);
 	LOG("</RegisterNameServer>\n");
 
 	m_pApi->RegisterNameServer(pszNsAddress);
@@ -69,9 +69,9 @@ void CTraderApi::RegisterFensUserInfo(CThostFtdcFensUserInfoField* pFensUserInfo
 	LOG("<RegisterFensUserInfo>\n");
 	if (pFensUserInfo)
 	{
-		LOG("\tBrokerID [%s]\n", pFensUserInfo->BrokerID);
-		LOG("\tUserID [%s]\n", pFensUserInfo->UserID);
-		LOG("\tLoginMode [%c]\n", pFensUserInfo->LoginMode);
+		LOG("BrokerID [%s]", pFensUserInfo->BrokerID);
+		LOG("UserID [%s]", pFensUserInfo->UserID);
+		LOG("LoginMode [%c]", pFensUserInfo->LoginMode);
 	}
 	LOG("</RegisterFensUserInfo>\n");
 
@@ -80,45 +80,31 @@ void CTraderApi::RegisterFensUserInfo(CThostFtdcFensUserInfoField* pFensUserInfo
 
 void CTraderApi::RegisterSpi(CThostFtdcTraderSpi* pSpi)
 {
-	LOG("<RegisterSpi>\n");
-	if (pSpi)
-	{
-	}
-	LOG("</RegisterSpi>\n");
-
 	m_pApi->RegisterSpi(pSpi);
 };
 
 void CTraderApi::SubscribePrivateTopic(THOST_TE_RESUME_TYPE nResumeType)
 {
-	LOG("<SubscribePrivateTopic>\n");
-	LOG("\tnResumeType [%d]\n", nResumeType);
-	LOG("</SubscribePrivateTopic>\n");
-
 	m_pApi->SubscribePrivateTopic(nResumeType);
 }
 
 void CTraderApi::SubscribePublicTopic(THOST_TE_RESUME_TYPE nResumeType)
 {
-	LOG("<SubscribePublicTopic>\n");
-	LOG("\tnResumeType [%d]\n", nResumeType);
-	LOG("</SubscribePublicTopic>\n");
-
 	m_pApi->SubscribePublicTopic(nResumeType);
 }
 
 int CTraderApi::ReqAuthenticate(CThostFtdcReqAuthenticateField* pReqAuthenticateField, int nRequestID)
 {
-	LOG("<ReqAuthenticate>\n");
+	LOG("<ReqAuthenticate>");
 	if (pReqAuthenticateField)
 	{
-		LOG("\tBrokerID [%s]\n", pReqAuthenticateField->BrokerID);
-		LOG("\tUserID [%s]\n", pReqAuthenticateField->UserID);
-		LOG("\tUserProductInfo [%s]\n", pReqAuthenticateField->UserProductInfo);
-		LOG("\tAuthCode [%s]\n", pReqAuthenticateField->AuthCode);
-		LOG("\tAppID [%s]\n", pReqAuthenticateField->AppID);
+		LOG("BrokerID [%s]", pReqAuthenticateField->BrokerID);
+		LOG("UserID [%s]", pReqAuthenticateField->UserID);
+		LOG("UserProductInfo [%s]", pReqAuthenticateField->UserProductInfo);
+		LOG("AuthCode [%s]", pReqAuthenticateField->AuthCode);
+		LOG("AppID [%s]", pReqAuthenticateField->AppID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqAuthenticate>\n");
 
 	return m_pApi->ReqAuthenticate(pReqAuthenticateField, nRequestID);
@@ -130,16 +116,16 @@ int CTraderApi::RegisterUserSystemInfo(CThostFtdcUserSystemInfoField* pUserSyste
 	LOG("<RegisterUserSystemInfo>\n");
 	if (pUserSystemInfo)
 	{
-		LOG("\tBrokerID [%s]\n", pUserSystemInfo->BrokerID);
-		LOG("\tUserID [%s]\n", pUserSystemInfo->UserID);
-		LOG("\tClientSystemInfo [%s]\n", pUserSystemInfo->ClientSystemInfo);
-		LOG("\treserve1 [%s]\n", pUserSystemInfo->reserve1);
-		LOG("\tClientLoginTime [%s]\n", pUserSystemInfo->ClientLoginTime);
-		LOG("\tClientAppID [%s]\n", pUserSystemInfo->ClientAppID);
-		LOG("\tClientPublicIP [%s]\n", pUserSystemInfo->ClientPublicIP);
-		LOG("\tClientLoginRemark [%s]\n", pUserSystemInfo->ClientLoginRemark);
-		LOG("\tClientSystemInfoLen [%d]\n", pUserSystemInfo->ClientSystemInfoLen);
-		LOG("\tClientIPPort [%d]\n", pUserSystemInfo->ClientIPPort);
+		LOG("BrokerID [%s]", pUserSystemInfo->BrokerID);
+		LOG("UserID [%s]", pUserSystemInfo->UserID);
+		LOG("ClientSystemInfo [%s]", pUserSystemInfo->ClientSystemInfo);
+		LOG("reserve1 [%s]", pUserSystemInfo->reserve1);
+		LOG("ClientLoginTime [%s]", pUserSystemInfo->ClientLoginTime);
+		LOG("ClientAppID [%s]", pUserSystemInfo->ClientAppID);
+		LOG("ClientPublicIP [%s]", pUserSystemInfo->ClientPublicIP);
+		LOG("ClientLoginRemark [%s]", pUserSystemInfo->ClientLoginRemark);
+		LOG("ClientSystemInfoLen [%d]", pUserSystemInfo->ClientSystemInfoLen);
+		LOG("ClientIPPort [%d]", pUserSystemInfo->ClientIPPort);
 	}
 	LOG("</RegisterUserSystemInfo>\n");
 
@@ -151,16 +137,16 @@ int CTraderApi::SubmitUserSystemInfo(CThostFtdcUserSystemInfoField* pUserSystemI
 	LOG("<SubmitUserSystemInfo>\n");
 	if (pUserSystemInfo)
 	{
-		LOG("\tBrokerID [%s]\n", pUserSystemInfo->BrokerID);
-		LOG("\tUserID [%s]\n", pUserSystemInfo->UserID);
-		LOG("\tClientSystemInfo [%s]\n", pUserSystemInfo->ClientSystemInfo);
-		LOG("\treserve1 [%s]\n", pUserSystemInfo->reserve1);
-		LOG("\tClientLoginTime [%s]\n", pUserSystemInfo->ClientLoginTime);
-		LOG("\tClientAppID [%s]\n", pUserSystemInfo->ClientAppID);
-		LOG("\tClientPublicIP [%s]\n", pUserSystemInfo->ClientPublicIP);
-		LOG("\tClientLoginRemark [%s]\n", pUserSystemInfo->ClientLoginRemark);
-		LOG("\tClientSystemInfoLen [%d]\n", pUserSystemInfo->ClientSystemInfoLen);
-		LOG("\tClientIPPort [%d]\n", pUserSystemInfo->ClientIPPort);
+		LOG("BrokerID [%s]", pUserSystemInfo->BrokerID);
+		LOG("UserID [%s]", pUserSystemInfo->UserID);
+		LOG("ClientSystemInfo [%s]", pUserSystemInfo->ClientSystemInfo);
+		LOG("reserve1 [%s]", pUserSystemInfo->reserve1);
+		LOG("ClientLoginTime [%s]", pUserSystemInfo->ClientLoginTime);
+		LOG("ClientAppID [%s]", pUserSystemInfo->ClientAppID);
+		LOG("ClientPublicIP [%s]", pUserSystemInfo->ClientPublicIP);
+		LOG("ClientLoginRemark [%s]", pUserSystemInfo->ClientLoginRemark);
+		LOG("ClientSystemInfoLen [%d]", pUserSystemInfo->ClientSystemInfoLen);
+		LOG("ClientIPPort [%d]", pUserSystemInfo->ClientIPPort);
 	}
 	LOG("</SubmitUserSystemInfo>\n");
 
@@ -169,24 +155,24 @@ int CTraderApi::SubmitUserSystemInfo(CThostFtdcUserSystemInfoField* pUserSystemI
 
 int CTraderApi::ReqUserLogin(CThostFtdcReqUserLoginField* pReqUserLoginField, int nRequestID)
 {
-	LOG("<ReqUserLogin>\n");
+	LOG("<ReqUserLogin>");
 	if (pReqUserLoginField)
 	{
-		LOG("\tTradingDay [%s]\n", pReqUserLoginField->TradingDay);
-		LOG("\tBrokerID [%s]\n", pReqUserLoginField->BrokerID);
-		LOG("\tUserID [%s]\n", pReqUserLoginField->UserID);
-		LOG("\tPassword [%s]\n", pReqUserLoginField->Password);
-		LOG("\tUserProductInfo [%s]\n", pReqUserLoginField->UserProductInfo);
-		LOG("\tInterfaceProductInfo [%s]\n", pReqUserLoginField->InterfaceProductInfo);
-		LOG("\tProtocolInfo [%s]\n", pReqUserLoginField->ProtocolInfo);
-		LOG("\tMacAddress [%s]\n", pReqUserLoginField->MacAddress);
-		LOG("\tOneTimePassword [%s]\n", pReqUserLoginField->OneTimePassword);
-		LOG("\treserve1 [%s]\n", pReqUserLoginField->reserve1);
-		LOG("\tLoginRemark [%s]\n", pReqUserLoginField->LoginRemark);
-		LOG("\tClientIPAddress [%s]\n", pReqUserLoginField->ClientIPAddress);
-		LOG("\tClientIPPort [%d]\n", pReqUserLoginField->ClientIPPort);
+		LOG("TradingDay [%s]", pReqUserLoginField->TradingDay);
+		LOG("BrokerID [%s]", pReqUserLoginField->BrokerID);
+		LOG("UserID [%s]", pReqUserLoginField->UserID);
+		LOG("Password [%s]", pReqUserLoginField->Password);
+		LOG("UserProductInfo [%s]", pReqUserLoginField->UserProductInfo);
+		LOG("InterfaceProductInfo [%s]", pReqUserLoginField->InterfaceProductInfo);
+		LOG("ProtocolInfo [%s]", pReqUserLoginField->ProtocolInfo);
+		LOG("MacAddress [%s]", pReqUserLoginField->MacAddress);
+		LOG("OneTimePassword [%s]", pReqUserLoginField->OneTimePassword);
+		LOG("reserve1 [%s]", pReqUserLoginField->reserve1);
+		LOG("LoginRemark [%s]", pReqUserLoginField->LoginRemark);
+		LOG("ClientIPAddress [%s]", pReqUserLoginField->ClientIPAddress);
+		LOG("ClientIPPort [%d]", pReqUserLoginField->ClientIPPort);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqUserLogin>\n");
 
 	return m_pApi->ReqUserLogin(pReqUserLoginField, nRequestID);
@@ -198,10 +184,10 @@ int CTraderApi::ReqUserLogout(CThostFtdcUserLogoutField* pUserLogout, int nReque
 	LOG("<ReqUserLogout>\n");
 	if (pUserLogout)
 	{
-		LOG("\tBrokerID [%s]\n", pUserLogout->BrokerID);
-		LOG("\tUserID [%s]\n", pUserLogout->UserID);
+		LOG("BrokerID [%s]", pUserLogout->BrokerID);
+		LOG("UserID [%s]", pUserLogout->UserID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqUserLogout>\n");
 
 	return m_pApi->ReqUserLogout(pUserLogout, nRequestID);
@@ -213,12 +199,12 @@ int CTraderApi::ReqUserPasswordUpdate(CThostFtdcUserPasswordUpdateField* pUserPa
 	LOG("<ReqUserPasswordUpdate>\n");
 	if (pUserPasswordUpdate)
 	{
-		LOG("\tBrokerID [%s]\n", pUserPasswordUpdate->BrokerID);
-		LOG("\tUserID [%s]\n", pUserPasswordUpdate->UserID);
-		LOG("\tOldPassword [%s]\n", pUserPasswordUpdate->OldPassword);
-		LOG("\tNewPassword [%s]\n", pUserPasswordUpdate->NewPassword);
+		LOG("BrokerID [%s]", pUserPasswordUpdate->BrokerID);
+		LOG("UserID [%s]", pUserPasswordUpdate->UserID);
+		LOG("OldPassword [%s]", pUserPasswordUpdate->OldPassword);
+		LOG("NewPassword [%s]", pUserPasswordUpdate->NewPassword);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqUserPasswordUpdate>\n");
 
 	return m_pApi->ReqUserPasswordUpdate(pUserPasswordUpdate, nRequestID);
@@ -230,13 +216,13 @@ int CTraderApi::ReqTradingAccountPasswordUpdate(CThostFtdcTradingAccountPassword
 	LOG("<ReqTradingAccountPasswordUpdate>\n");
 	if (pTradingAccountPasswordUpdate)
 	{
-		LOG("\tBrokerID [%s]\n", pTradingAccountPasswordUpdate->BrokerID);
-		LOG("\tAccountID [%s]\n", pTradingAccountPasswordUpdate->AccountID);
-		LOG("\tOldPassword [%s]\n", pTradingAccountPasswordUpdate->OldPassword);
-		LOG("\tNewPassword [%s]\n", pTradingAccountPasswordUpdate->NewPassword);
-		LOG("\tCurrencyID [%s]\n", pTradingAccountPasswordUpdate->CurrencyID);
+		LOG("BrokerID [%s]", pTradingAccountPasswordUpdate->BrokerID);
+		LOG("AccountID [%s]", pTradingAccountPasswordUpdate->AccountID);
+		LOG("OldPassword [%s]", pTradingAccountPasswordUpdate->OldPassword);
+		LOG("NewPassword [%s]", pTradingAccountPasswordUpdate->NewPassword);
+		LOG("CurrencyID [%s]", pTradingAccountPasswordUpdate->CurrencyID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqTradingAccountPasswordUpdate>\n");
 
 	return m_pApi->ReqTradingAccountPasswordUpdate(pTradingAccountPasswordUpdate, nRequestID);
@@ -248,11 +234,11 @@ int CTraderApi::ReqUserAuthMethod(CThostFtdcReqUserAuthMethodField* pReqUserAuth
 	LOG("<ReqUserAuthMethod>\n");
 	if (pReqUserAuthMethod)
 	{
-		LOG("\tTradingDay [%s]\n", pReqUserAuthMethod->TradingDay);
-		LOG("\tBrokerID [%s]\n", pReqUserAuthMethod->BrokerID);
-		LOG("\tUserID [%s]\n", pReqUserAuthMethod->UserID);
+		LOG("TradingDay [%s]", pReqUserAuthMethod->TradingDay);
+		LOG("BrokerID [%s]", pReqUserAuthMethod->BrokerID);
+		LOG("UserID [%s]", pReqUserAuthMethod->UserID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqUserAuthMethod>\n");
 
 	return m_pApi->ReqUserAuthMethod(pReqUserAuthMethod, nRequestID);
@@ -264,11 +250,11 @@ int CTraderApi::ReqGenUserCaptcha(CThostFtdcReqGenUserCaptchaField* pReqGenUserC
 	LOG("<ReqGenUserCaptcha>\n");
 	if (pReqGenUserCaptcha)
 	{
-		LOG("\tTradingDay [%s]\n", pReqGenUserCaptcha->TradingDay);
-		LOG("\tBrokerID [%s]\n", pReqGenUserCaptcha->BrokerID);
-		LOG("\tUserID [%s]\n", pReqGenUserCaptcha->UserID);
+		LOG("TradingDay [%s]", pReqGenUserCaptcha->TradingDay);
+		LOG("BrokerID [%s]", pReqGenUserCaptcha->BrokerID);
+		LOG("UserID [%s]", pReqGenUserCaptcha->UserID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqGenUserCaptcha>\n");
 
 	return m_pApi->ReqGenUserCaptcha(pReqGenUserCaptcha, nRequestID);
@@ -280,11 +266,11 @@ int CTraderApi::ReqGenUserText(CThostFtdcReqGenUserTextField* pReqGenUserText, i
 	LOG("<ReqGenUserText>\n");
 	if (pReqGenUserText)
 	{
-		LOG("\tTradingDay [%s]\n", pReqGenUserText->TradingDay);
-		LOG("\tBrokerID [%s]\n", pReqGenUserText->BrokerID);
-		LOG("\tUserID [%s]\n", pReqGenUserText->UserID);
+		LOG("TradingDay [%s]", pReqGenUserText->TradingDay);
+		LOG("BrokerID [%s]", pReqGenUserText->BrokerID);
+		LOG("UserID [%s]", pReqGenUserText->UserID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqGenUserText>\n");
 
 	return m_pApi->ReqGenUserText(pReqGenUserText, nRequestID);
@@ -296,21 +282,21 @@ int CTraderApi::ReqUserLoginWithCaptcha(CThostFtdcReqUserLoginWithCaptchaField* 
 	LOG("<ReqUserLoginWithCaptcha>\n");
 	if (pReqUserLoginWithCaptcha)
 	{
-		LOG("\tTradingDay [%s]\n", pReqUserLoginWithCaptcha->TradingDay);
-		LOG("\tBrokerID [%s]\n", pReqUserLoginWithCaptcha->BrokerID);
-		LOG("\tUserID [%s]\n", pReqUserLoginWithCaptcha->UserID);
-		LOG("\tPassword [%s]\n", pReqUserLoginWithCaptcha->Password);
-		LOG("\tUserProductInfo [%s]\n", pReqUserLoginWithCaptcha->UserProductInfo);
-		LOG("\tInterfaceProductInfo [%s]\n", pReqUserLoginWithCaptcha->InterfaceProductInfo);
-		LOG("\tProtocolInfo [%s]\n", pReqUserLoginWithCaptcha->ProtocolInfo);
-		LOG("\tMacAddress [%s]\n", pReqUserLoginWithCaptcha->MacAddress);
-		LOG("\treserve1 [%s]\n", pReqUserLoginWithCaptcha->reserve1);
-		LOG("\tLoginRemark [%s]\n", pReqUserLoginWithCaptcha->LoginRemark);
-		LOG("\tCaptcha [%s]\n", pReqUserLoginWithCaptcha->Captcha);
-		LOG("\tClientIPAddress [%s]\n", pReqUserLoginWithCaptcha->ClientIPAddress);
-		LOG("\tClientIPPort [%d]\n", pReqUserLoginWithCaptcha->ClientIPPort);
+		LOG("TradingDay [%s]", pReqUserLoginWithCaptcha->TradingDay);
+		LOG("BrokerID [%s]", pReqUserLoginWithCaptcha->BrokerID);
+		LOG("UserID [%s]", pReqUserLoginWithCaptcha->UserID);
+		LOG("Password [%s]", pReqUserLoginWithCaptcha->Password);
+		LOG("UserProductInfo [%s]", pReqUserLoginWithCaptcha->UserProductInfo);
+		LOG("InterfaceProductInfo [%s]", pReqUserLoginWithCaptcha->InterfaceProductInfo);
+		LOG("ProtocolInfo [%s]", pReqUserLoginWithCaptcha->ProtocolInfo);
+		LOG("MacAddress [%s]", pReqUserLoginWithCaptcha->MacAddress);
+		LOG("reserve1 [%s]", pReqUserLoginWithCaptcha->reserve1);
+		LOG("LoginRemark [%s]", pReqUserLoginWithCaptcha->LoginRemark);
+		LOG("Captcha [%s]", pReqUserLoginWithCaptcha->Captcha);
+		LOG("ClientIPAddress [%s]", pReqUserLoginWithCaptcha->ClientIPAddress);
+		LOG("ClientIPPort [%d]", pReqUserLoginWithCaptcha->ClientIPPort);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqUserLoginWithCaptcha>\n");
 
 	return m_pApi->ReqUserLoginWithCaptcha(pReqUserLoginWithCaptcha, nRequestID);
@@ -322,21 +308,21 @@ int CTraderApi::ReqUserLoginWithText(CThostFtdcReqUserLoginWithTextField* pReqUs
 	LOG("<ReqUserLoginWithText>\n");
 	if (pReqUserLoginWithText)
 	{
-		LOG("\tTradingDay [%s]\n", pReqUserLoginWithText->TradingDay);
-		LOG("\tBrokerID [%s]\n", pReqUserLoginWithText->BrokerID);
-		LOG("\tUserID [%s]\n", pReqUserLoginWithText->UserID);
-		LOG("\tPassword [%s]\n", pReqUserLoginWithText->Password);
-		LOG("\tUserProductInfo [%s]\n", pReqUserLoginWithText->UserProductInfo);
-		LOG("\tInterfaceProductInfo [%s]\n", pReqUserLoginWithText->InterfaceProductInfo);
-		LOG("\tProtocolInfo [%s]\n", pReqUserLoginWithText->ProtocolInfo);
-		LOG("\tMacAddress [%s]\n", pReqUserLoginWithText->MacAddress);
-		LOG("\treserve1 [%s]\n", pReqUserLoginWithText->reserve1);
-		LOG("\tLoginRemark [%s]\n", pReqUserLoginWithText->LoginRemark);
-		LOG("\tText [%s]\n", pReqUserLoginWithText->Text);
-		LOG("\tClientIPAddress [%s]\n", pReqUserLoginWithText->ClientIPAddress);
-		LOG("\tClientIPPort [%d]\n", pReqUserLoginWithText->ClientIPPort);
+		LOG("TradingDay [%s]", pReqUserLoginWithText->TradingDay);
+		LOG("BrokerID [%s]", pReqUserLoginWithText->BrokerID);
+		LOG("UserID [%s]", pReqUserLoginWithText->UserID);
+		LOG("Password [%s]", pReqUserLoginWithText->Password);
+		LOG("UserProductInfo [%s]", pReqUserLoginWithText->UserProductInfo);
+		LOG("InterfaceProductInfo [%s]", pReqUserLoginWithText->InterfaceProductInfo);
+		LOG("ProtocolInfo [%s]", pReqUserLoginWithText->ProtocolInfo);
+		LOG("MacAddress [%s]", pReqUserLoginWithText->MacAddress);
+		LOG("reserve1 [%s]", pReqUserLoginWithText->reserve1);
+		LOG("LoginRemark [%s]", pReqUserLoginWithText->LoginRemark);
+		LOG("Text [%s]", pReqUserLoginWithText->Text);
+		LOG("ClientIPAddress [%s]", pReqUserLoginWithText->ClientIPAddress);
+		LOG("ClientIPPort [%d]", pReqUserLoginWithText->ClientIPPort);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqUserLoginWithText>\n");
 
 	return m_pApi->ReqUserLoginWithText(pReqUserLoginWithText, nRequestID);
@@ -348,21 +334,21 @@ int CTraderApi::ReqUserLoginWithOTP(CThostFtdcReqUserLoginWithOTPField* pReqUser
 	LOG("<ReqUserLoginWithOTP>\n");
 	if (pReqUserLoginWithOTP)
 	{
-		LOG("\tTradingDay [%s]\n", pReqUserLoginWithOTP->TradingDay);
-		LOG("\tBrokerID [%s]\n", pReqUserLoginWithOTP->BrokerID);
-		LOG("\tUserID [%s]\n", pReqUserLoginWithOTP->UserID);
-		LOG("\tPassword [%s]\n", pReqUserLoginWithOTP->Password);
-		LOG("\tUserProductInfo [%s]\n", pReqUserLoginWithOTP->UserProductInfo);
-		LOG("\tInterfaceProductInfo [%s]\n", pReqUserLoginWithOTP->InterfaceProductInfo);
-		LOG("\tProtocolInfo [%s]\n", pReqUserLoginWithOTP->ProtocolInfo);
-		LOG("\tMacAddress [%s]\n", pReqUserLoginWithOTP->MacAddress);
-		LOG("\treserve1 [%s]\n", pReqUserLoginWithOTP->reserve1);
-		LOG("\tLoginRemark [%s]\n", pReqUserLoginWithOTP->LoginRemark);
-		LOG("\tOTPPassword [%s]\n", pReqUserLoginWithOTP->OTPPassword);
-		LOG("\tClientIPAddress [%s]\n", pReqUserLoginWithOTP->ClientIPAddress);
-		LOG("\tClientIPPort [%d]\n", pReqUserLoginWithOTP->ClientIPPort);
+		LOG("TradingDay [%s]", pReqUserLoginWithOTP->TradingDay);
+		LOG("BrokerID [%s]", pReqUserLoginWithOTP->BrokerID);
+		LOG("UserID [%s]", pReqUserLoginWithOTP->UserID);
+		LOG("Password [%s]", pReqUserLoginWithOTP->Password);
+		LOG("UserProductInfo [%s]", pReqUserLoginWithOTP->UserProductInfo);
+		LOG("InterfaceProductInfo [%s]", pReqUserLoginWithOTP->InterfaceProductInfo);
+		LOG("ProtocolInfo [%s]", pReqUserLoginWithOTP->ProtocolInfo);
+		LOG("MacAddress [%s]", pReqUserLoginWithOTP->MacAddress);
+		LOG("reserve1 [%s]", pReqUserLoginWithOTP->reserve1);
+		LOG("LoginRemark [%s]", pReqUserLoginWithOTP->LoginRemark);
+		LOG("OTPPassword [%s]", pReqUserLoginWithOTP->OTPPassword);
+		LOG("ClientIPAddress [%s]", pReqUserLoginWithOTP->ClientIPAddress);
+		LOG("ClientIPPort [%d]", pReqUserLoginWithOTP->ClientIPPort);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqUserLoginWithOTP>\n");
 
 	return m_pApi->ReqUserLoginWithOTP(pReqUserLoginWithOTP, nRequestID);
@@ -371,43 +357,43 @@ int CTraderApi::ReqUserLoginWithOTP(CThostFtdcReqUserLoginWithOTPField* pReqUser
 
 int CTraderApi::ReqOrderInsert(CThostFtdcInputOrderField* pInputOrder, int nRequestID)
 {
-	LOG("<ReqOrderInsert>\n");
+	LOG("<ReqOrderInsert>");
 	if (pInputOrder)
 	{
-		LOG("\tBrokerID [%s]\n", pInputOrder->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputOrder->InvestorID);
-		LOG("\treserve1 [%s]\n", pInputOrder->reserve1);
-		LOG("\tOrderRef [%s]\n", pInputOrder->OrderRef);
-		LOG("\tUserID [%s]\n", pInputOrder->UserID);
-		LOG("\tCombOffsetFlag [%s]\n", pInputOrder->CombOffsetFlag);
-		LOG("\tCombHedgeFlag [%s]\n", pInputOrder->CombHedgeFlag);
-		LOG("\tGTDDate [%s]\n", pInputOrder->GTDDate);
-		LOG("\tBusinessUnit [%s]\n", pInputOrder->BusinessUnit);
-		LOG("\tExchangeID [%s]\n", pInputOrder->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pInputOrder->InvestUnitID);
-		LOG("\tAccountID [%s]\n", pInputOrder->AccountID);
-		LOG("\tCurrencyID [%s]\n", pInputOrder->CurrencyID);
-		LOG("\tClientID [%s]\n", pInputOrder->ClientID);
-		LOG("\treserve2 [%s]\n", pInputOrder->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputOrder->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pInputOrder->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputOrder->IPAddress);
-		LOG("\tVolumeTotalOriginal [%d]\n", pInputOrder->VolumeTotalOriginal);
-		LOG("\tMinVolume [%d]\n", pInputOrder->MinVolume);
-		LOG("\tIsAutoSuspend [%d]\n", pInputOrder->IsAutoSuspend);
-		LOG("\tRequestID [%d]\n", pInputOrder->RequestID);
-		LOG("\tUserForceClose [%d]\n", pInputOrder->UserForceClose);
-		LOG("\tIsSwapOrder [%d]\n", pInputOrder->IsSwapOrder);
-		LOG("\tOrderPriceType [%c]\n", pInputOrder->OrderPriceType);
-		LOG("\tDirection [%c]\n", pInputOrder->Direction);
-		LOG("\tTimeCondition [%c]\n", pInputOrder->TimeCondition);
-		LOG("\tVolumeCondition [%c]\n", pInputOrder->VolumeCondition);
-		LOG("\tContingentCondition [%c]\n", pInputOrder->ContingentCondition);
-		LOG("\tForceCloseReason [%c]\n", pInputOrder->ForceCloseReason);
-		LOG("\tLimitPrice [%.8lf]\n", pInputOrder->LimitPrice);
-		LOG("\tStopPrice [%.8lf]\n", pInputOrder->StopPrice);
+		LOG("BrokerID [%s]", pInputOrder->BrokerID);
+		LOG("InvestorID [%s]", pInputOrder->InvestorID);
+		LOG("reserve1 [%s]", pInputOrder->reserve1);
+		LOG("OrderRef [%s]", pInputOrder->OrderRef);
+		LOG("UserID [%s]", pInputOrder->UserID);
+		LOG("CombOffsetFlag [%s]", pInputOrder->CombOffsetFlag);
+		LOG("CombHedgeFlag [%s]", pInputOrder->CombHedgeFlag);
+		LOG("GTDDate [%s]", pInputOrder->GTDDate);
+		LOG("BusinessUnit [%s]", pInputOrder->BusinessUnit);
+		LOG("ExchangeID [%s]", pInputOrder->ExchangeID);
+		LOG("InvestUnitID [%s]", pInputOrder->InvestUnitID);
+		LOG("AccountID [%s]", pInputOrder->AccountID);
+		LOG("CurrencyID [%s]", pInputOrder->CurrencyID);
+		LOG("ClientID [%s]", pInputOrder->ClientID);
+		LOG("reserve2 [%s]", pInputOrder->reserve2);
+		LOG("MacAddress [%s]", pInputOrder->MacAddress);
+		LOG("InstrumentID [%s]", pInputOrder->InstrumentID);
+		LOG("IPAddress [%s]", pInputOrder->IPAddress);
+		LOG("VolumeTotalOriginal [%d]", pInputOrder->VolumeTotalOriginal);
+		LOG("MinVolume [%d]", pInputOrder->MinVolume);
+		LOG("IsAutoSuspend [%d]", pInputOrder->IsAutoSuspend);
+		LOG("RequestID [%d]", pInputOrder->RequestID);
+		LOG("UserForceClose [%d]", pInputOrder->UserForceClose);
+		LOG("IsSwapOrder [%d]", pInputOrder->IsSwapOrder);
+		LOG("OrderPriceType [%c]", pInputOrder->OrderPriceType);
+		LOG("Direction [%c]", pInputOrder->Direction);
+		LOG("TimeCondition [%c]", pInputOrder->TimeCondition);
+		LOG("VolumeCondition [%c]", pInputOrder->VolumeCondition);
+		LOG("ContingentCondition [%c]", pInputOrder->ContingentCondition);
+		LOG("ForceCloseReason [%c]", pInputOrder->ForceCloseReason);
+		LOG("LimitPrice [%.8lf]", pInputOrder->LimitPrice);
+		LOG("StopPrice [%.8lf]", pInputOrder->StopPrice);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqOrderInsert>\n");
 
 	return m_pApi->ReqOrderInsert(pInputOrder, nRequestID);
@@ -419,45 +405,45 @@ int CTraderApi::ReqParkedOrderInsert(CThostFtdcParkedOrderField* pParkedOrder, i
 	LOG("<ReqParkedOrderInsert>\n");
 	if (pParkedOrder)
 	{
-		LOG("\tBrokerID [%s]\n", pParkedOrder->BrokerID);
-		LOG("\tInvestorID [%s]\n", pParkedOrder->InvestorID);
-		LOG("\treserve1 [%s]\n", pParkedOrder->reserve1);
-		LOG("\tOrderRef [%s]\n", pParkedOrder->OrderRef);
-		LOG("\tUserID [%s]\n", pParkedOrder->UserID);
-		LOG("\tCombOffsetFlag [%s]\n", pParkedOrder->CombOffsetFlag);
-		LOG("\tCombHedgeFlag [%s]\n", pParkedOrder->CombHedgeFlag);
-		LOG("\tGTDDate [%s]\n", pParkedOrder->GTDDate);
-		LOG("\tBusinessUnit [%s]\n", pParkedOrder->BusinessUnit);
-		LOG("\tExchangeID [%s]\n", pParkedOrder->ExchangeID);
-		LOG("\tParkedOrderID [%s]\n", pParkedOrder->ParkedOrderID);
-		LOG("\tErrorMsg [%s]\n", pParkedOrder->ErrorMsg);
-		LOG("\tAccountID [%s]\n", pParkedOrder->AccountID);
-		LOG("\tCurrencyID [%s]\n", pParkedOrder->CurrencyID);
-		LOG("\tClientID [%s]\n", pParkedOrder->ClientID);
-		LOG("\tInvestUnitID [%s]\n", pParkedOrder->InvestUnitID);
-		LOG("\treserve2 [%s]\n", pParkedOrder->reserve2);
-		LOG("\tMacAddress [%s]\n", pParkedOrder->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pParkedOrder->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pParkedOrder->IPAddress);
-		LOG("\tVolumeTotalOriginal [%d]\n", pParkedOrder->VolumeTotalOriginal);
-		LOG("\tMinVolume [%d]\n", pParkedOrder->MinVolume);
-		LOG("\tIsAutoSuspend [%d]\n", pParkedOrder->IsAutoSuspend);
-		LOG("\tRequestID [%d]\n", pParkedOrder->RequestID);
-		LOG("\tUserForceClose [%d]\n", pParkedOrder->UserForceClose);
-		LOG("\tErrorID [%d]\n", pParkedOrder->ErrorID);
-		LOG("\tIsSwapOrder [%d]\n", pParkedOrder->IsSwapOrder);
-		LOG("\tOrderPriceType [%c]\n", pParkedOrder->OrderPriceType);
-		LOG("\tDirection [%c]\n", pParkedOrder->Direction);
-		LOG("\tTimeCondition [%c]\n", pParkedOrder->TimeCondition);
-		LOG("\tVolumeCondition [%c]\n", pParkedOrder->VolumeCondition);
-		LOG("\tContingentCondition [%c]\n", pParkedOrder->ContingentCondition);
-		LOG("\tForceCloseReason [%c]\n", pParkedOrder->ForceCloseReason);
-		LOG("\tUserType [%c]\n", pParkedOrder->UserType);
-		LOG("\tStatus [%c]\n", pParkedOrder->Status);
-		LOG("\tLimitPrice [%.8lf]\n", pParkedOrder->LimitPrice);
-		LOG("\tStopPrice [%.8lf]\n", pParkedOrder->StopPrice);
+		LOG("BrokerID [%s]", pParkedOrder->BrokerID);
+		LOG("InvestorID [%s]", pParkedOrder->InvestorID);
+		LOG("reserve1 [%s]", pParkedOrder->reserve1);
+		LOG("OrderRef [%s]", pParkedOrder->OrderRef);
+		LOG("UserID [%s]", pParkedOrder->UserID);
+		LOG("CombOffsetFlag [%s]", pParkedOrder->CombOffsetFlag);
+		LOG("CombHedgeFlag [%s]", pParkedOrder->CombHedgeFlag);
+		LOG("GTDDate [%s]", pParkedOrder->GTDDate);
+		LOG("BusinessUnit [%s]", pParkedOrder->BusinessUnit);
+		LOG("ExchangeID [%s]", pParkedOrder->ExchangeID);
+		LOG("ParkedOrderID [%s]", pParkedOrder->ParkedOrderID);
+		LOG("ErrorMsg [%s]", pParkedOrder->ErrorMsg);
+		LOG("AccountID [%s]", pParkedOrder->AccountID);
+		LOG("CurrencyID [%s]", pParkedOrder->CurrencyID);
+		LOG("ClientID [%s]", pParkedOrder->ClientID);
+		LOG("InvestUnitID [%s]", pParkedOrder->InvestUnitID);
+		LOG("reserve2 [%s]", pParkedOrder->reserve2);
+		LOG("MacAddress [%s]", pParkedOrder->MacAddress);
+		LOG("InstrumentID [%s]", pParkedOrder->InstrumentID);
+		LOG("IPAddress [%s]", pParkedOrder->IPAddress);
+		LOG("VolumeTotalOriginal [%d]", pParkedOrder->VolumeTotalOriginal);
+		LOG("MinVolume [%d]", pParkedOrder->MinVolume);
+		LOG("IsAutoSuspend [%d]", pParkedOrder->IsAutoSuspend);
+		LOG("RequestID [%d]", pParkedOrder->RequestID);
+		LOG("UserForceClose [%d]", pParkedOrder->UserForceClose);
+		LOG("ErrorID [%d]", pParkedOrder->ErrorID);
+		LOG("IsSwapOrder [%d]", pParkedOrder->IsSwapOrder);
+		LOG("OrderPriceType [%c]", pParkedOrder->OrderPriceType);
+		LOG("Direction [%c]", pParkedOrder->Direction);
+		LOG("TimeCondition [%c]", pParkedOrder->TimeCondition);
+		LOG("VolumeCondition [%c]", pParkedOrder->VolumeCondition);
+		LOG("ContingentCondition [%c]", pParkedOrder->ContingentCondition);
+		LOG("ForceCloseReason [%c]", pParkedOrder->ForceCloseReason);
+		LOG("UserType [%c]", pParkedOrder->UserType);
+		LOG("Status [%c]", pParkedOrder->Status);
+		LOG("LimitPrice [%.8lf]", pParkedOrder->LimitPrice);
+		LOG("StopPrice [%.8lf]", pParkedOrder->StopPrice);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqParkedOrderInsert>\n");
 
 	return m_pApi->ReqParkedOrderInsert(pParkedOrder, nRequestID);
@@ -469,32 +455,32 @@ int CTraderApi::ReqParkedOrderAction(CThostFtdcParkedOrderActionField* pParkedOr
 	LOG("<ReqParkedOrderAction>\n");
 	if (pParkedOrderAction)
 	{
-		LOG("\tBrokerID [%s]\n", pParkedOrderAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pParkedOrderAction->InvestorID);
-		LOG("\tOrderRef [%s]\n", pParkedOrderAction->OrderRef);
-		LOG("\tExchangeID [%s]\n", pParkedOrderAction->ExchangeID);
-		LOG("\tOrderSysID [%s]\n", pParkedOrderAction->OrderSysID);
-		LOG("\tUserID [%s]\n", pParkedOrderAction->UserID);
-		LOG("\treserve1 [%s]\n", pParkedOrderAction->reserve1);
-		LOG("\tParkedOrderActionID [%s]\n", pParkedOrderAction->ParkedOrderActionID);
-		LOG("\tErrorMsg [%s]\n", pParkedOrderAction->ErrorMsg);
-		LOG("\tInvestUnitID [%s]\n", pParkedOrderAction->InvestUnitID);
-		LOG("\treserve2 [%s]\n", pParkedOrderAction->reserve2);
-		LOG("\tMacAddress [%s]\n", pParkedOrderAction->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pParkedOrderAction->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pParkedOrderAction->IPAddress);
-		LOG("\tOrderActionRef [%d]\n", pParkedOrderAction->OrderActionRef);
-		LOG("\tRequestID [%d]\n", pParkedOrderAction->RequestID);
-		LOG("\tFrontID [%d]\n", pParkedOrderAction->FrontID);
-		LOG("\tSessionID [%d]\n", pParkedOrderAction->SessionID);
-		LOG("\tVolumeChange [%d]\n", pParkedOrderAction->VolumeChange);
-		LOG("\tErrorID [%d]\n", pParkedOrderAction->ErrorID);
-		LOG("\tActionFlag [%c]\n", pParkedOrderAction->ActionFlag);
-		LOG("\tUserType [%c]\n", pParkedOrderAction->UserType);
-		LOG("\tStatus [%c]\n", pParkedOrderAction->Status);
-		LOG("\tLimitPrice [%.8lf]\n", pParkedOrderAction->LimitPrice);
+		LOG("BrokerID [%s]", pParkedOrderAction->BrokerID);
+		LOG("InvestorID [%s]", pParkedOrderAction->InvestorID);
+		LOG("OrderRef [%s]", pParkedOrderAction->OrderRef);
+		LOG("ExchangeID [%s]", pParkedOrderAction->ExchangeID);
+		LOG("OrderSysID [%s]", pParkedOrderAction->OrderSysID);
+		LOG("UserID [%s]", pParkedOrderAction->UserID);
+		LOG("reserve1 [%s]", pParkedOrderAction->reserve1);
+		LOG("ParkedOrderActionID [%s]", pParkedOrderAction->ParkedOrderActionID);
+		LOG("ErrorMsg [%s]", pParkedOrderAction->ErrorMsg);
+		LOG("InvestUnitID [%s]", pParkedOrderAction->InvestUnitID);
+		LOG("reserve2 [%s]", pParkedOrderAction->reserve2);
+		LOG("MacAddress [%s]", pParkedOrderAction->MacAddress);
+		LOG("InstrumentID [%s]", pParkedOrderAction->InstrumentID);
+		LOG("IPAddress [%s]", pParkedOrderAction->IPAddress);
+		LOG("OrderActionRef [%d]", pParkedOrderAction->OrderActionRef);
+		LOG("RequestID [%d]", pParkedOrderAction->RequestID);
+		LOG("FrontID [%d]", pParkedOrderAction->FrontID);
+		LOG("SessionID [%d]", pParkedOrderAction->SessionID);
+		LOG("VolumeChange [%d]", pParkedOrderAction->VolumeChange);
+		LOG("ErrorID [%d]", pParkedOrderAction->ErrorID);
+		LOG("ActionFlag [%c]", pParkedOrderAction->ActionFlag);
+		LOG("UserType [%c]", pParkedOrderAction->UserType);
+		LOG("Status [%c]", pParkedOrderAction->Status);
+		LOG("LimitPrice [%.8lf]", pParkedOrderAction->LimitPrice);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqParkedOrderAction>\n");
 
 	return m_pApi->ReqParkedOrderAction(pParkedOrderAction, nRequestID);
@@ -506,27 +492,27 @@ int CTraderApi::ReqOrderAction(CThostFtdcInputOrderActionField* pInputOrderActio
 	LOG("<ReqOrderAction>\n");
 	if (pInputOrderAction)
 	{
-		LOG("\tBrokerID [%s]\n", pInputOrderAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputOrderAction->InvestorID);
-		LOG("\tOrderRef [%s]\n", pInputOrderAction->OrderRef);
-		LOG("\tExchangeID [%s]\n", pInputOrderAction->ExchangeID);
-		LOG("\tOrderSysID [%s]\n", pInputOrderAction->OrderSysID);
-		LOG("\tUserID [%s]\n", pInputOrderAction->UserID);
-		LOG("\treserve1 [%s]\n", pInputOrderAction->reserve1);
-		LOG("\tInvestUnitID [%s]\n", pInputOrderAction->InvestUnitID);
-		LOG("\treserve2 [%s]\n", pInputOrderAction->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputOrderAction->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pInputOrderAction->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputOrderAction->IPAddress);
-		LOG("\tOrderActionRef [%d]\n", pInputOrderAction->OrderActionRef);
-		LOG("\tRequestID [%d]\n", pInputOrderAction->RequestID);
-		LOG("\tFrontID [%d]\n", pInputOrderAction->FrontID);
-		LOG("\tSessionID [%d]\n", pInputOrderAction->SessionID);
-		LOG("\tVolumeChange [%d]\n", pInputOrderAction->VolumeChange);
-		LOG("\tActionFlag [%c]\n", pInputOrderAction->ActionFlag);
-		LOG("\tLimitPrice [%.8lf]\n", pInputOrderAction->LimitPrice);
+		LOG("BrokerID [%s]", pInputOrderAction->BrokerID);
+		LOG("InvestorID [%s]", pInputOrderAction->InvestorID);
+		LOG("OrderRef [%s]", pInputOrderAction->OrderRef);
+		LOG("ExchangeID [%s]", pInputOrderAction->ExchangeID);
+		LOG("OrderSysID [%s]", pInputOrderAction->OrderSysID);
+		LOG("UserID [%s]", pInputOrderAction->UserID);
+		LOG("reserve1 [%s]", pInputOrderAction->reserve1);
+		LOG("InvestUnitID [%s]", pInputOrderAction->InvestUnitID);
+		LOG("reserve2 [%s]", pInputOrderAction->reserve2);
+		LOG("MacAddress [%s]", pInputOrderAction->MacAddress);
+		LOG("InstrumentID [%s]", pInputOrderAction->InstrumentID);
+		LOG("IPAddress [%s]", pInputOrderAction->IPAddress);
+		LOG("OrderActionRef [%d]", pInputOrderAction->OrderActionRef);
+		LOG("RequestID [%d]", pInputOrderAction->RequestID);
+		LOG("FrontID [%d]", pInputOrderAction->FrontID);
+		LOG("SessionID [%d]", pInputOrderAction->SessionID);
+		LOG("VolumeChange [%d]", pInputOrderAction->VolumeChange);
+		LOG("ActionFlag [%c]", pInputOrderAction->ActionFlag);
+		LOG("LimitPrice [%.8lf]", pInputOrderAction->LimitPrice);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqOrderAction>\n");
 
 	return m_pApi->ReqOrderAction(pInputOrderAction, nRequestID);
@@ -538,18 +524,18 @@ int CTraderApi::ReqQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField* pQryMaxOr
 	LOG("<ReqQryMaxOrderVolume>\n");
 	if (pQryMaxOrderVolume)
 	{
-		LOG("\tBrokerID [%s]\n", pQryMaxOrderVolume->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryMaxOrderVolume->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryMaxOrderVolume->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryMaxOrderVolume->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryMaxOrderVolume->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryMaxOrderVolume->InstrumentID);
-		LOG("\tMaxVolume [%d]\n", pQryMaxOrderVolume->MaxVolume);
-		LOG("\tDirection [%c]\n", pQryMaxOrderVolume->Direction);
-		LOG("\tOffsetFlag [%c]\n", pQryMaxOrderVolume->OffsetFlag);
-		LOG("\tHedgeFlag [%c]\n", pQryMaxOrderVolume->HedgeFlag);
+		LOG("BrokerID [%s]", pQryMaxOrderVolume->BrokerID);
+		LOG("InvestorID [%s]", pQryMaxOrderVolume->InvestorID);
+		LOG("reserve1 [%s]", pQryMaxOrderVolume->reserve1);
+		LOG("ExchangeID [%s]", pQryMaxOrderVolume->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryMaxOrderVolume->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryMaxOrderVolume->InstrumentID);
+		LOG("MaxVolume [%d]", pQryMaxOrderVolume->MaxVolume);
+		LOG("Direction [%c]", pQryMaxOrderVolume->Direction);
+		LOG("OffsetFlag [%c]", pQryMaxOrderVolume->OffsetFlag);
+		LOG("HedgeFlag [%c]", pQryMaxOrderVolume->HedgeFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryMaxOrderVolume>\n");
 
 	return m_pApi->ReqQryMaxOrderVolume(pQryMaxOrderVolume, nRequestID);
@@ -558,18 +544,18 @@ int CTraderApi::ReqQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField* pQryMaxOr
 
 int CTraderApi::ReqSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField* pSettlementInfoConfirm, int nRequestID)
 {
-	LOG("<ReqSettlementInfoConfirm>\n");
+	LOG("<ReqSettlementInfoConfirm>");
 	if (pSettlementInfoConfirm)
 	{
-		LOG("\tBrokerID [%s]\n", pSettlementInfoConfirm->BrokerID);
-		LOG("\tInvestorID [%s]\n", pSettlementInfoConfirm->InvestorID);
-		LOG("\tConfirmDate [%s]\n", pSettlementInfoConfirm->ConfirmDate);
-		LOG("\tConfirmTime [%s]\n", pSettlementInfoConfirm->ConfirmTime);
-		LOG("\tAccountID [%s]\n", pSettlementInfoConfirm->AccountID);
-		LOG("\tCurrencyID [%s]\n", pSettlementInfoConfirm->CurrencyID);
-		LOG("\tSettlementID [%d]\n", pSettlementInfoConfirm->SettlementID);
+		LOG("BrokerID [%s]", pSettlementInfoConfirm->BrokerID);
+		LOG("InvestorID [%s]", pSettlementInfoConfirm->InvestorID);
+		LOG("ConfirmDate [%s]", pSettlementInfoConfirm->ConfirmDate);
+		LOG("ConfirmTime [%s]", pSettlementInfoConfirm->ConfirmTime);
+		LOG("AccountID [%s]", pSettlementInfoConfirm->AccountID);
+		LOG("CurrencyID [%s]", pSettlementInfoConfirm->CurrencyID);
+		LOG("SettlementID [%d]", pSettlementInfoConfirm->SettlementID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqSettlementInfoConfirm>\n");
 
 	return m_pApi->ReqSettlementInfoConfirm(pSettlementInfoConfirm, nRequestID);
@@ -581,12 +567,12 @@ int CTraderApi::ReqRemoveParkedOrder(CThostFtdcRemoveParkedOrderField* pRemovePa
 	LOG("<ReqRemoveParkedOrder>\n");
 	if (pRemoveParkedOrder)
 	{
-		LOG("\tBrokerID [%s]\n", pRemoveParkedOrder->BrokerID);
-		LOG("\tInvestorID [%s]\n", pRemoveParkedOrder->InvestorID);
-		LOG("\tParkedOrderID [%s]\n", pRemoveParkedOrder->ParkedOrderID);
-		LOG("\tInvestUnitID [%s]\n", pRemoveParkedOrder->InvestUnitID);
+		LOG("BrokerID [%s]", pRemoveParkedOrder->BrokerID);
+		LOG("InvestorID [%s]", pRemoveParkedOrder->InvestorID);
+		LOG("ParkedOrderID [%s]", pRemoveParkedOrder->ParkedOrderID);
+		LOG("InvestUnitID [%s]", pRemoveParkedOrder->InvestUnitID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqRemoveParkedOrder>\n");
 
 	return m_pApi->ReqRemoveParkedOrder(pRemoveParkedOrder, nRequestID);
@@ -598,12 +584,12 @@ int CTraderApi::ReqRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionFiel
 	LOG("<ReqRemoveParkedOrderAction>\n");
 	if (pRemoveParkedOrderAction)
 	{
-		LOG("\tBrokerID [%s]\n", pRemoveParkedOrderAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pRemoveParkedOrderAction->InvestorID);
-		LOG("\tParkedOrderActionID [%s]\n", pRemoveParkedOrderAction->ParkedOrderActionID);
-		LOG("\tInvestUnitID [%s]\n", pRemoveParkedOrderAction->InvestUnitID);
+		LOG("BrokerID [%s]", pRemoveParkedOrderAction->BrokerID);
+		LOG("InvestorID [%s]", pRemoveParkedOrderAction->InvestorID);
+		LOG("ParkedOrderActionID [%s]", pRemoveParkedOrderAction->ParkedOrderActionID);
+		LOG("InvestUnitID [%s]", pRemoveParkedOrderAction->InvestUnitID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqRemoveParkedOrderAction>\n");
 
 	return m_pApi->ReqRemoveParkedOrderAction(pRemoveParkedOrderAction, nRequestID);
@@ -615,31 +601,31 @@ int CTraderApi::ReqExecOrderInsert(CThostFtdcInputExecOrderField* pInputExecOrde
 	LOG("<ReqExecOrderInsert>\n");
 	if (pInputExecOrder)
 	{
-		LOG("\tBrokerID [%s]\n", pInputExecOrder->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputExecOrder->InvestorID);
-		LOG("\treserve1 [%s]\n", pInputExecOrder->reserve1);
-		LOG("\tExecOrderRef [%s]\n", pInputExecOrder->ExecOrderRef);
-		LOG("\tUserID [%s]\n", pInputExecOrder->UserID);
-		LOG("\tBusinessUnit [%s]\n", pInputExecOrder->BusinessUnit);
-		LOG("\tExchangeID [%s]\n", pInputExecOrder->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pInputExecOrder->InvestUnitID);
-		LOG("\tAccountID [%s]\n", pInputExecOrder->AccountID);
-		LOG("\tCurrencyID [%s]\n", pInputExecOrder->CurrencyID);
-		LOG("\tClientID [%s]\n", pInputExecOrder->ClientID);
-		LOG("\treserve2 [%s]\n", pInputExecOrder->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputExecOrder->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pInputExecOrder->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputExecOrder->IPAddress);
-		LOG("\tVolume [%d]\n", pInputExecOrder->Volume);
-		LOG("\tRequestID [%d]\n", pInputExecOrder->RequestID);
-		LOG("\tOffsetFlag [%c]\n", pInputExecOrder->OffsetFlag);
-		LOG("\tHedgeFlag [%c]\n", pInputExecOrder->HedgeFlag);
-		LOG("\tActionType [%c]\n", pInputExecOrder->ActionType);
-		LOG("\tPosiDirection [%c]\n", pInputExecOrder->PosiDirection);
-		LOG("\tReservePositionFlag [%c]\n", pInputExecOrder->ReservePositionFlag);
-		LOG("\tCloseFlag [%c]\n", pInputExecOrder->CloseFlag);
+		LOG("BrokerID [%s]", pInputExecOrder->BrokerID);
+		LOG("InvestorID [%s]", pInputExecOrder->InvestorID);
+		LOG("reserve1 [%s]", pInputExecOrder->reserve1);
+		LOG("ExecOrderRef [%s]", pInputExecOrder->ExecOrderRef);
+		LOG("UserID [%s]", pInputExecOrder->UserID);
+		LOG("BusinessUnit [%s]", pInputExecOrder->BusinessUnit);
+		LOG("ExchangeID [%s]", pInputExecOrder->ExchangeID);
+		LOG("InvestUnitID [%s]", pInputExecOrder->InvestUnitID);
+		LOG("AccountID [%s]", pInputExecOrder->AccountID);
+		LOG("CurrencyID [%s]", pInputExecOrder->CurrencyID);
+		LOG("ClientID [%s]", pInputExecOrder->ClientID);
+		LOG("reserve2 [%s]", pInputExecOrder->reserve2);
+		LOG("MacAddress [%s]", pInputExecOrder->MacAddress);
+		LOG("InstrumentID [%s]", pInputExecOrder->InstrumentID);
+		LOG("IPAddress [%s]", pInputExecOrder->IPAddress);
+		LOG("Volume [%d]", pInputExecOrder->Volume);
+		LOG("RequestID [%d]", pInputExecOrder->RequestID);
+		LOG("OffsetFlag [%c]", pInputExecOrder->OffsetFlag);
+		LOG("HedgeFlag [%c]", pInputExecOrder->HedgeFlag);
+		LOG("ActionType [%c]", pInputExecOrder->ActionType);
+		LOG("PosiDirection [%c]", pInputExecOrder->PosiDirection);
+		LOG("ReservePositionFlag [%c]", pInputExecOrder->ReservePositionFlag);
+		LOG("CloseFlag [%c]", pInputExecOrder->CloseFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqExecOrderInsert>\n");
 
 	return m_pApi->ReqExecOrderInsert(pInputExecOrder, nRequestID);
@@ -651,25 +637,25 @@ int CTraderApi::ReqExecOrderAction(CThostFtdcInputExecOrderActionField* pInputEx
 	LOG("<ReqExecOrderAction>\n");
 	if (pInputExecOrderAction)
 	{
-		LOG("\tBrokerID [%s]\n", pInputExecOrderAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputExecOrderAction->InvestorID);
-		LOG("\tExecOrderRef [%s]\n", pInputExecOrderAction->ExecOrderRef);
-		LOG("\tExchangeID [%s]\n", pInputExecOrderAction->ExchangeID);
-		LOG("\tExecOrderSysID [%s]\n", pInputExecOrderAction->ExecOrderSysID);
-		LOG("\tUserID [%s]\n", pInputExecOrderAction->UserID);
-		LOG("\treserve1 [%s]\n", pInputExecOrderAction->reserve1);
-		LOG("\tInvestUnitID [%s]\n", pInputExecOrderAction->InvestUnitID);
-		LOG("\treserve2 [%s]\n", pInputExecOrderAction->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputExecOrderAction->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pInputExecOrderAction->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputExecOrderAction->IPAddress);
-		LOG("\tExecOrderActionRef [%d]\n", pInputExecOrderAction->ExecOrderActionRef);
-		LOG("\tRequestID [%d]\n", pInputExecOrderAction->RequestID);
-		LOG("\tFrontID [%d]\n", pInputExecOrderAction->FrontID);
-		LOG("\tSessionID [%d]\n", pInputExecOrderAction->SessionID);
-		LOG("\tActionFlag [%c]\n", pInputExecOrderAction->ActionFlag);
+		LOG("BrokerID [%s]", pInputExecOrderAction->BrokerID);
+		LOG("InvestorID [%s]", pInputExecOrderAction->InvestorID);
+		LOG("ExecOrderRef [%s]", pInputExecOrderAction->ExecOrderRef);
+		LOG("ExchangeID [%s]", pInputExecOrderAction->ExchangeID);
+		LOG("ExecOrderSysID [%s]", pInputExecOrderAction->ExecOrderSysID);
+		LOG("UserID [%s]", pInputExecOrderAction->UserID);
+		LOG("reserve1 [%s]", pInputExecOrderAction->reserve1);
+		LOG("InvestUnitID [%s]", pInputExecOrderAction->InvestUnitID);
+		LOG("reserve2 [%s]", pInputExecOrderAction->reserve2);
+		LOG("MacAddress [%s]", pInputExecOrderAction->MacAddress);
+		LOG("InstrumentID [%s]", pInputExecOrderAction->InstrumentID);
+		LOG("IPAddress [%s]", pInputExecOrderAction->IPAddress);
+		LOG("ExecOrderActionRef [%d]", pInputExecOrderAction->ExecOrderActionRef);
+		LOG("RequestID [%d]", pInputExecOrderAction->RequestID);
+		LOG("FrontID [%d]", pInputExecOrderAction->FrontID);
+		LOG("SessionID [%d]", pInputExecOrderAction->SessionID);
+		LOG("ActionFlag [%c]", pInputExecOrderAction->ActionFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqExecOrderAction>\n");
 
 	return m_pApi->ReqExecOrderAction(pInputExecOrderAction, nRequestID);
@@ -681,19 +667,19 @@ int CTraderApi::ReqForQuoteInsert(CThostFtdcInputForQuoteField* pInputForQuote, 
 	LOG("<ReqForQuoteInsert>\n");
 	if (pInputForQuote)
 	{
-		LOG("\tBrokerID [%s]\n", pInputForQuote->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputForQuote->InvestorID);
-		LOG("\treserve1 [%s]\n", pInputForQuote->reserve1);
-		LOG("\tForQuoteRef [%s]\n", pInputForQuote->ForQuoteRef);
-		LOG("\tUserID [%s]\n", pInputForQuote->UserID);
-		LOG("\tExchangeID [%s]\n", pInputForQuote->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pInputForQuote->InvestUnitID);
-		LOG("\treserve2 [%s]\n", pInputForQuote->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputForQuote->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pInputForQuote->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputForQuote->IPAddress);
+		LOG("BrokerID [%s]", pInputForQuote->BrokerID);
+		LOG("InvestorID [%s]", pInputForQuote->InvestorID);
+		LOG("reserve1 [%s]", pInputForQuote->reserve1);
+		LOG("ForQuoteRef [%s]", pInputForQuote->ForQuoteRef);
+		LOG("UserID [%s]", pInputForQuote->UserID);
+		LOG("ExchangeID [%s]", pInputForQuote->ExchangeID);
+		LOG("InvestUnitID [%s]", pInputForQuote->InvestUnitID);
+		LOG("reserve2 [%s]", pInputForQuote->reserve2);
+		LOG("MacAddress [%s]", pInputForQuote->MacAddress);
+		LOG("InstrumentID [%s]", pInputForQuote->InstrumentID);
+		LOG("IPAddress [%s]", pInputForQuote->IPAddress);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqForQuoteInsert>\n");
 
 	return m_pApi->ReqForQuoteInsert(pInputForQuote, nRequestID);
@@ -705,34 +691,34 @@ int CTraderApi::ReqQuoteInsert(CThostFtdcInputQuoteField* pInputQuote, int nRequ
 	LOG("<ReqQuoteInsert>\n");
 	if (pInputQuote)
 	{
-		LOG("\tBrokerID [%s]\n", pInputQuote->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputQuote->InvestorID);
-		LOG("\treserve1 [%s]\n", pInputQuote->reserve1);
-		LOG("\tQuoteRef [%s]\n", pInputQuote->QuoteRef);
-		LOG("\tUserID [%s]\n", pInputQuote->UserID);
-		LOG("\tBusinessUnit [%s]\n", pInputQuote->BusinessUnit);
-		LOG("\tAskOrderRef [%s]\n", pInputQuote->AskOrderRef);
-		LOG("\tBidOrderRef [%s]\n", pInputQuote->BidOrderRef);
-		LOG("\tForQuoteSysID [%s]\n", pInputQuote->ForQuoteSysID);
-		LOG("\tExchangeID [%s]\n", pInputQuote->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pInputQuote->InvestUnitID);
-		LOG("\tClientID [%s]\n", pInputQuote->ClientID);
-		LOG("\treserve2 [%s]\n", pInputQuote->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputQuote->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pInputQuote->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputQuote->IPAddress);
-		LOG("\tReplaceSysID [%s]\n", pInputQuote->ReplaceSysID);
-		LOG("\tAskVolume [%d]\n", pInputQuote->AskVolume);
-		LOG("\tBidVolume [%d]\n", pInputQuote->BidVolume);
-		LOG("\tRequestID [%d]\n", pInputQuote->RequestID);
-		LOG("\tAskOffsetFlag [%c]\n", pInputQuote->AskOffsetFlag);
-		LOG("\tBidOffsetFlag [%c]\n", pInputQuote->BidOffsetFlag);
-		LOG("\tAskHedgeFlag [%c]\n", pInputQuote->AskHedgeFlag);
-		LOG("\tBidHedgeFlag [%c]\n", pInputQuote->BidHedgeFlag);
-		LOG("\tAskPrice [%.8lf]\n", pInputQuote->AskPrice);
-		LOG("\tBidPrice [%.8lf]\n", pInputQuote->BidPrice);
+		LOG("BrokerID [%s]", pInputQuote->BrokerID);
+		LOG("InvestorID [%s]", pInputQuote->InvestorID);
+		LOG("reserve1 [%s]", pInputQuote->reserve1);
+		LOG("QuoteRef [%s]", pInputQuote->QuoteRef);
+		LOG("UserID [%s]", pInputQuote->UserID);
+		LOG("BusinessUnit [%s]", pInputQuote->BusinessUnit);
+		LOG("AskOrderRef [%s]", pInputQuote->AskOrderRef);
+		LOG("BidOrderRef [%s]", pInputQuote->BidOrderRef);
+		LOG("ForQuoteSysID [%s]", pInputQuote->ForQuoteSysID);
+		LOG("ExchangeID [%s]", pInputQuote->ExchangeID);
+		LOG("InvestUnitID [%s]", pInputQuote->InvestUnitID);
+		LOG("ClientID [%s]", pInputQuote->ClientID);
+		LOG("reserve2 [%s]", pInputQuote->reserve2);
+		LOG("MacAddress [%s]", pInputQuote->MacAddress);
+		LOG("InstrumentID [%s]", pInputQuote->InstrumentID);
+		LOG("IPAddress [%s]", pInputQuote->IPAddress);
+		LOG("ReplaceSysID [%s]", pInputQuote->ReplaceSysID);
+		LOG("AskVolume [%d]", pInputQuote->AskVolume);
+		LOG("BidVolume [%d]", pInputQuote->BidVolume);
+		LOG("RequestID [%d]", pInputQuote->RequestID);
+		LOG("AskOffsetFlag [%c]", pInputQuote->AskOffsetFlag);
+		LOG("BidOffsetFlag [%c]", pInputQuote->BidOffsetFlag);
+		LOG("AskHedgeFlag [%c]", pInputQuote->AskHedgeFlag);
+		LOG("BidHedgeFlag [%c]", pInputQuote->BidHedgeFlag);
+		LOG("AskPrice [%.8lf]", pInputQuote->AskPrice);
+		LOG("BidPrice [%.8lf]", pInputQuote->BidPrice);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQuoteInsert>\n");
 
 	return m_pApi->ReqQuoteInsert(pInputQuote, nRequestID);
@@ -744,26 +730,26 @@ int CTraderApi::ReqQuoteAction(CThostFtdcInputQuoteActionField* pInputQuoteActio
 	LOG("<ReqQuoteAction>\n");
 	if (pInputQuoteAction)
 	{
-		LOG("\tBrokerID [%s]\n", pInputQuoteAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputQuoteAction->InvestorID);
-		LOG("\tQuoteRef [%s]\n", pInputQuoteAction->QuoteRef);
-		LOG("\tExchangeID [%s]\n", pInputQuoteAction->ExchangeID);
-		LOG("\tQuoteSysID [%s]\n", pInputQuoteAction->QuoteSysID);
-		LOG("\tUserID [%s]\n", pInputQuoteAction->UserID);
-		LOG("\treserve1 [%s]\n", pInputQuoteAction->reserve1);
-		LOG("\tInvestUnitID [%s]\n", pInputQuoteAction->InvestUnitID);
-		LOG("\tClientID [%s]\n", pInputQuoteAction->ClientID);
-		LOG("\treserve2 [%s]\n", pInputQuoteAction->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputQuoteAction->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pInputQuoteAction->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputQuoteAction->IPAddress);
-		LOG("\tQuoteActionRef [%d]\n", pInputQuoteAction->QuoteActionRef);
-		LOG("\tRequestID [%d]\n", pInputQuoteAction->RequestID);
-		LOG("\tFrontID [%d]\n", pInputQuoteAction->FrontID);
-		LOG("\tSessionID [%d]\n", pInputQuoteAction->SessionID);
-		LOG("\tActionFlag [%c]\n", pInputQuoteAction->ActionFlag);
+		LOG("BrokerID [%s]", pInputQuoteAction->BrokerID);
+		LOG("InvestorID [%s]", pInputQuoteAction->InvestorID);
+		LOG("QuoteRef [%s]", pInputQuoteAction->QuoteRef);
+		LOG("ExchangeID [%s]", pInputQuoteAction->ExchangeID);
+		LOG("QuoteSysID [%s]", pInputQuoteAction->QuoteSysID);
+		LOG("UserID [%s]", pInputQuoteAction->UserID);
+		LOG("reserve1 [%s]", pInputQuoteAction->reserve1);
+		LOG("InvestUnitID [%s]", pInputQuoteAction->InvestUnitID);
+		LOG("ClientID [%s]", pInputQuoteAction->ClientID);
+		LOG("reserve2 [%s]", pInputQuoteAction->reserve2);
+		LOG("MacAddress [%s]", pInputQuoteAction->MacAddress);
+		LOG("InstrumentID [%s]", pInputQuoteAction->InstrumentID);
+		LOG("IPAddress [%s]", pInputQuoteAction->IPAddress);
+		LOG("QuoteActionRef [%d]", pInputQuoteAction->QuoteActionRef);
+		LOG("RequestID [%d]", pInputQuoteAction->RequestID);
+		LOG("FrontID [%d]", pInputQuoteAction->FrontID);
+		LOG("SessionID [%d]", pInputQuoteAction->SessionID);
+		LOG("ActionFlag [%c]", pInputQuoteAction->ActionFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQuoteAction>\n");
 
 	return m_pApi->ReqQuoteAction(pInputQuoteAction, nRequestID);
@@ -775,20 +761,20 @@ int CTraderApi::ReqBatchOrderAction(CThostFtdcInputBatchOrderActionField* pInput
 	LOG("<ReqBatchOrderAction>\n");
 	if (pInputBatchOrderAction)
 	{
-		LOG("\tBrokerID [%s]\n", pInputBatchOrderAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputBatchOrderAction->InvestorID);
-		LOG("\tExchangeID [%s]\n", pInputBatchOrderAction->ExchangeID);
-		LOG("\tUserID [%s]\n", pInputBatchOrderAction->UserID);
-		LOG("\tInvestUnitID [%s]\n", pInputBatchOrderAction->InvestUnitID);
-		LOG("\treserve1 [%s]\n", pInputBatchOrderAction->reserve1);
-		LOG("\tMacAddress [%s]\n", pInputBatchOrderAction->MacAddress);
-		LOG("\tIPAddress [%s]\n", pInputBatchOrderAction->IPAddress);
-		LOG("\tOrderActionRef [%d]\n", pInputBatchOrderAction->OrderActionRef);
-		LOG("\tRequestID [%d]\n", pInputBatchOrderAction->RequestID);
-		LOG("\tFrontID [%d]\n", pInputBatchOrderAction->FrontID);
-		LOG("\tSessionID [%d]\n", pInputBatchOrderAction->SessionID);
+		LOG("BrokerID [%s]", pInputBatchOrderAction->BrokerID);
+		LOG("InvestorID [%s]", pInputBatchOrderAction->InvestorID);
+		LOG("ExchangeID [%s]", pInputBatchOrderAction->ExchangeID);
+		LOG("UserID [%s]", pInputBatchOrderAction->UserID);
+		LOG("InvestUnitID [%s]", pInputBatchOrderAction->InvestUnitID);
+		LOG("reserve1 [%s]", pInputBatchOrderAction->reserve1);
+		LOG("MacAddress [%s]", pInputBatchOrderAction->MacAddress);
+		LOG("IPAddress [%s]", pInputBatchOrderAction->IPAddress);
+		LOG("OrderActionRef [%d]", pInputBatchOrderAction->OrderActionRef);
+		LOG("RequestID [%d]", pInputBatchOrderAction->RequestID);
+		LOG("FrontID [%d]", pInputBatchOrderAction->FrontID);
+		LOG("SessionID [%d]", pInputBatchOrderAction->SessionID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqBatchOrderAction>\n");
 
 	return m_pApi->ReqBatchOrderAction(pInputBatchOrderAction, nRequestID);
@@ -800,27 +786,27 @@ int CTraderApi::ReqOptionSelfCloseInsert(CThostFtdcInputOptionSelfCloseField* pI
 	LOG("<ReqOptionSelfCloseInsert>\n");
 	if (pInputOptionSelfClose)
 	{
-		LOG("\tBrokerID [%s]\n", pInputOptionSelfClose->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputOptionSelfClose->InvestorID);
-		LOG("\treserve1 [%s]\n", pInputOptionSelfClose->reserve1);
-		LOG("\tOptionSelfCloseRef [%s]\n", pInputOptionSelfClose->OptionSelfCloseRef);
-		LOG("\tUserID [%s]\n", pInputOptionSelfClose->UserID);
-		LOG("\tBusinessUnit [%s]\n", pInputOptionSelfClose->BusinessUnit);
-		LOG("\tExchangeID [%s]\n", pInputOptionSelfClose->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pInputOptionSelfClose->InvestUnitID);
-		LOG("\tAccountID [%s]\n", pInputOptionSelfClose->AccountID);
-		LOG("\tCurrencyID [%s]\n", pInputOptionSelfClose->CurrencyID);
-		LOG("\tClientID [%s]\n", pInputOptionSelfClose->ClientID);
-		LOG("\treserve2 [%s]\n", pInputOptionSelfClose->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputOptionSelfClose->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pInputOptionSelfClose->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputOptionSelfClose->IPAddress);
-		LOG("\tVolume [%d]\n", pInputOptionSelfClose->Volume);
-		LOG("\tRequestID [%d]\n", pInputOptionSelfClose->RequestID);
-		LOG("\tHedgeFlag [%c]\n", pInputOptionSelfClose->HedgeFlag);
-		LOG("\tOptSelfCloseFlag [%c]\n", pInputOptionSelfClose->OptSelfCloseFlag);
+		LOG("BrokerID [%s]", pInputOptionSelfClose->BrokerID);
+		LOG("InvestorID [%s]", pInputOptionSelfClose->InvestorID);
+		LOG("reserve1 [%s]", pInputOptionSelfClose->reserve1);
+		LOG("OptionSelfCloseRef [%s]", pInputOptionSelfClose->OptionSelfCloseRef);
+		LOG("UserID [%s]", pInputOptionSelfClose->UserID);
+		LOG("BusinessUnit [%s]", pInputOptionSelfClose->BusinessUnit);
+		LOG("ExchangeID [%s]", pInputOptionSelfClose->ExchangeID);
+		LOG("InvestUnitID [%s]", pInputOptionSelfClose->InvestUnitID);
+		LOG("AccountID [%s]", pInputOptionSelfClose->AccountID);
+		LOG("CurrencyID [%s]", pInputOptionSelfClose->CurrencyID);
+		LOG("ClientID [%s]", pInputOptionSelfClose->ClientID);
+		LOG("reserve2 [%s]", pInputOptionSelfClose->reserve2);
+		LOG("MacAddress [%s]", pInputOptionSelfClose->MacAddress);
+		LOG("InstrumentID [%s]", pInputOptionSelfClose->InstrumentID);
+		LOG("IPAddress [%s]", pInputOptionSelfClose->IPAddress);
+		LOG("Volume [%d]", pInputOptionSelfClose->Volume);
+		LOG("RequestID [%d]", pInputOptionSelfClose->RequestID);
+		LOG("HedgeFlag [%c]", pInputOptionSelfClose->HedgeFlag);
+		LOG("OptSelfCloseFlag [%c]", pInputOptionSelfClose->OptSelfCloseFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqOptionSelfCloseInsert>\n");
 
 	return m_pApi->ReqOptionSelfCloseInsert(pInputOptionSelfClose, nRequestID);
@@ -832,25 +818,25 @@ int CTraderApi::ReqOptionSelfCloseAction(CThostFtdcInputOptionSelfCloseActionFie
 	LOG("<ReqOptionSelfCloseAction>\n");
 	if (pInputOptionSelfCloseAction)
 	{
-		LOG("\tBrokerID [%s]\n", pInputOptionSelfCloseAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputOptionSelfCloseAction->InvestorID);
-		LOG("\tOptionSelfCloseRef [%s]\n", pInputOptionSelfCloseAction->OptionSelfCloseRef);
-		LOG("\tExchangeID [%s]\n", pInputOptionSelfCloseAction->ExchangeID);
-		LOG("\tOptionSelfCloseSysID [%s]\n", pInputOptionSelfCloseAction->OptionSelfCloseSysID);
-		LOG("\tUserID [%s]\n", pInputOptionSelfCloseAction->UserID);
-		LOG("\treserve1 [%s]\n", pInputOptionSelfCloseAction->reserve1);
-		LOG("\tInvestUnitID [%s]\n", pInputOptionSelfCloseAction->InvestUnitID);
-		LOG("\treserve2 [%s]\n", pInputOptionSelfCloseAction->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputOptionSelfCloseAction->MacAddress);
-		LOG("\tInstrumentID [%s]\n", pInputOptionSelfCloseAction->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputOptionSelfCloseAction->IPAddress);
-		LOG("\tOptionSelfCloseActionRef [%d]\n", pInputOptionSelfCloseAction->OptionSelfCloseActionRef);
-		LOG("\tRequestID [%d]\n", pInputOptionSelfCloseAction->RequestID);
-		LOG("\tFrontID [%d]\n", pInputOptionSelfCloseAction->FrontID);
-		LOG("\tSessionID [%d]\n", pInputOptionSelfCloseAction->SessionID);
-		LOG("\tActionFlag [%c]\n", pInputOptionSelfCloseAction->ActionFlag);
+		LOG("BrokerID [%s]", pInputOptionSelfCloseAction->BrokerID);
+		LOG("InvestorID [%s]", pInputOptionSelfCloseAction->InvestorID);
+		LOG("OptionSelfCloseRef [%s]", pInputOptionSelfCloseAction->OptionSelfCloseRef);
+		LOG("ExchangeID [%s]", pInputOptionSelfCloseAction->ExchangeID);
+		LOG("OptionSelfCloseSysID [%s]", pInputOptionSelfCloseAction->OptionSelfCloseSysID);
+		LOG("UserID [%s]", pInputOptionSelfCloseAction->UserID);
+		LOG("reserve1 [%s]", pInputOptionSelfCloseAction->reserve1);
+		LOG("InvestUnitID [%s]", pInputOptionSelfCloseAction->InvestUnitID);
+		LOG("reserve2 [%s]", pInputOptionSelfCloseAction->reserve2);
+		LOG("MacAddress [%s]", pInputOptionSelfCloseAction->MacAddress);
+		LOG("InstrumentID [%s]", pInputOptionSelfCloseAction->InstrumentID);
+		LOG("IPAddress [%s]", pInputOptionSelfCloseAction->IPAddress);
+		LOG("OptionSelfCloseActionRef [%d]", pInputOptionSelfCloseAction->OptionSelfCloseActionRef);
+		LOG("RequestID [%d]", pInputOptionSelfCloseAction->RequestID);
+		LOG("FrontID [%d]", pInputOptionSelfCloseAction->FrontID);
+		LOG("SessionID [%d]", pInputOptionSelfCloseAction->SessionID);
+		LOG("ActionFlag [%c]", pInputOptionSelfCloseAction->ActionFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqOptionSelfCloseAction>\n");
 
 	return m_pApi->ReqOptionSelfCloseAction(pInputOptionSelfCloseAction, nRequestID);
@@ -862,25 +848,25 @@ int CTraderApi::ReqCombActionInsert(CThostFtdcInputCombActionField* pInputCombAc
 	LOG("<ReqCombActionInsert>\n");
 	if (pInputCombAction)
 	{
-		LOG("\tBrokerID [%s]\n", pInputCombAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pInputCombAction->InvestorID);
-		LOG("\treserve1 [%s]\n", pInputCombAction->reserve1);
-		LOG("\tCombActionRef [%s]\n", pInputCombAction->CombActionRef);
-		LOG("\tUserID [%s]\n", pInputCombAction->UserID);
-		LOG("\tExchangeID [%s]\n", pInputCombAction->ExchangeID);
-		LOG("\treserve2 [%s]\n", pInputCombAction->reserve2);
-		LOG("\tMacAddress [%s]\n", pInputCombAction->MacAddress);
-		LOG("\tInvestUnitID [%s]\n", pInputCombAction->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pInputCombAction->InstrumentID);
-		LOG("\tIPAddress [%s]\n", pInputCombAction->IPAddress);
-		LOG("\tVolume [%d]\n", pInputCombAction->Volume);
-		LOG("\tFrontID [%d]\n", pInputCombAction->FrontID);
-		LOG("\tSessionID [%d]\n", pInputCombAction->SessionID);
-		LOG("\tDirection [%c]\n", pInputCombAction->Direction);
-		LOG("\tCombDirection [%c]\n", pInputCombAction->CombDirection);
-		LOG("\tHedgeFlag [%c]\n", pInputCombAction->HedgeFlag);
+		LOG("BrokerID [%s]", pInputCombAction->BrokerID);
+		LOG("InvestorID [%s]", pInputCombAction->InvestorID);
+		LOG("reserve1 [%s]", pInputCombAction->reserve1);
+		LOG("CombActionRef [%s]", pInputCombAction->CombActionRef);
+		LOG("UserID [%s]", pInputCombAction->UserID);
+		LOG("ExchangeID [%s]", pInputCombAction->ExchangeID);
+		LOG("reserve2 [%s]", pInputCombAction->reserve2);
+		LOG("MacAddress [%s]", pInputCombAction->MacAddress);
+		LOG("InvestUnitID [%s]", pInputCombAction->InvestUnitID);
+		LOG("InstrumentID [%s]", pInputCombAction->InstrumentID);
+		LOG("IPAddress [%s]", pInputCombAction->IPAddress);
+		LOG("Volume [%d]", pInputCombAction->Volume);
+		LOG("FrontID [%d]", pInputCombAction->FrontID);
+		LOG("SessionID [%d]", pInputCombAction->SessionID);
+		LOG("Direction [%c]", pInputCombAction->Direction);
+		LOG("CombDirection [%c]", pInputCombAction->CombDirection);
+		LOG("HedgeFlag [%c]", pInputCombAction->HedgeFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqCombActionInsert>\n");
 
 	return m_pApi->ReqCombActionInsert(pInputCombAction, nRequestID);
@@ -892,17 +878,17 @@ int CTraderApi::ReqQryOrder(CThostFtdcQryOrderField* pQryOrder, int nRequestID)
 	LOG("<ReqQryOrder>\n");
 	if (pQryOrder)
 	{
-		LOG("\tBrokerID [%s]\n", pQryOrder->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryOrder->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryOrder->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryOrder->ExchangeID);
-		LOG("\tOrderSysID [%s]\n", pQryOrder->OrderSysID);
-		LOG("\tInsertTimeStart [%s]\n", pQryOrder->InsertTimeStart);
-		LOG("\tInsertTimeEnd [%s]\n", pQryOrder->InsertTimeEnd);
-		LOG("\tInvestUnitID [%s]\n", pQryOrder->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryOrder->InstrumentID);
+		LOG("BrokerID [%s]", pQryOrder->BrokerID);
+		LOG("InvestorID [%s]", pQryOrder->InvestorID);
+		LOG("reserve1 [%s]", pQryOrder->reserve1);
+		LOG("ExchangeID [%s]", pQryOrder->ExchangeID);
+		LOG("OrderSysID [%s]", pQryOrder->OrderSysID);
+		LOG("InsertTimeStart [%s]", pQryOrder->InsertTimeStart);
+		LOG("InsertTimeEnd [%s]", pQryOrder->InsertTimeEnd);
+		LOG("InvestUnitID [%s]", pQryOrder->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryOrder->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryOrder>\n");
 
 	return m_pApi->ReqQryOrder(pQryOrder, nRequestID);
@@ -914,17 +900,17 @@ int CTraderApi::ReqQryTrade(CThostFtdcQryTradeField* pQryTrade, int nRequestID)
 	LOG("<ReqQryTrade>\n");
 	if (pQryTrade)
 	{
-		LOG("\tBrokerID [%s]\n", pQryTrade->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryTrade->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryTrade->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryTrade->ExchangeID);
-		LOG("\tTradeID [%s]\n", pQryTrade->TradeID);
-		LOG("\tTradeTimeStart [%s]\n", pQryTrade->TradeTimeStart);
-		LOG("\tTradeTimeEnd [%s]\n", pQryTrade->TradeTimeEnd);
-		LOG("\tInvestUnitID [%s]\n", pQryTrade->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryTrade->InstrumentID);
+		LOG("BrokerID [%s]", pQryTrade->BrokerID);
+		LOG("InvestorID [%s]", pQryTrade->InvestorID);
+		LOG("reserve1 [%s]", pQryTrade->reserve1);
+		LOG("ExchangeID [%s]", pQryTrade->ExchangeID);
+		LOG("TradeID [%s]", pQryTrade->TradeID);
+		LOG("TradeTimeStart [%s]", pQryTrade->TradeTimeStart);
+		LOG("TradeTimeEnd [%s]", pQryTrade->TradeTimeEnd);
+		LOG("InvestUnitID [%s]", pQryTrade->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryTrade->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryTrade>\n");
 
 	return m_pApi->ReqQryTrade(pQryTrade, nRequestID);
@@ -936,14 +922,14 @@ int CTraderApi::ReqQryInvestorPosition(CThostFtdcQryInvestorPositionField* pQryI
 	LOG("<ReqQryInvestorPosition>\n");
 	if (pQryInvestorPosition)
 	{
-		LOG("\tBrokerID [%s]\n", pQryInvestorPosition->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryInvestorPosition->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryInvestorPosition->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryInvestorPosition->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryInvestorPosition->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryInvestorPosition->InstrumentID);
+		LOG("BrokerID [%s]", pQryInvestorPosition->BrokerID);
+		LOG("InvestorID [%s]", pQryInvestorPosition->InvestorID);
+		LOG("reserve1 [%s]", pQryInvestorPosition->reserve1);
+		LOG("ExchangeID [%s]", pQryInvestorPosition->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryInvestorPosition->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryInvestorPosition->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInvestorPosition>\n");
 
 	return m_pApi->ReqQryInvestorPosition(pQryInvestorPosition, nRequestID);
@@ -955,13 +941,13 @@ int CTraderApi::ReqQryTradingAccount(CThostFtdcQryTradingAccountField* pQryTradi
 	LOG("<ReqQryTradingAccount>\n");
 	if (pQryTradingAccount)
 	{
-		LOG("\tBrokerID [%s]\n", pQryTradingAccount->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryTradingAccount->InvestorID);
-		LOG("\tCurrencyID [%s]\n", pQryTradingAccount->CurrencyID);
-		LOG("\tAccountID [%s]\n", pQryTradingAccount->AccountID);
-		LOG("\tBizType [%c]\n", pQryTradingAccount->BizType);
+		LOG("BrokerID [%s]", pQryTradingAccount->BrokerID);
+		LOG("InvestorID [%s]", pQryTradingAccount->InvestorID);
+		LOG("CurrencyID [%s]", pQryTradingAccount->CurrencyID);
+		LOG("AccountID [%s]", pQryTradingAccount->AccountID);
+		LOG("BizType [%c]", pQryTradingAccount->BizType);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryTradingAccount>\n");
 
 	return m_pApi->ReqQryTradingAccount(pQryTradingAccount, nRequestID);
@@ -973,10 +959,10 @@ int CTraderApi::ReqQryInvestor(CThostFtdcQryInvestorField* pQryInvestor, int nRe
 	LOG("<ReqQryInvestor>\n");
 	if (pQryInvestor)
 	{
-		LOG("\tBrokerID [%s]\n", pQryInvestor->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryInvestor->InvestorID);
+		LOG("BrokerID [%s]", pQryInvestor->BrokerID);
+		LOG("InvestorID [%s]", pQryInvestor->InvestorID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInvestor>\n");
 
 	return m_pApi->ReqQryInvestor(pQryInvestor, nRequestID);
@@ -988,14 +974,14 @@ int CTraderApi::ReqQryTradingCode(CThostFtdcQryTradingCodeField* pQryTradingCode
 	LOG("<ReqQryTradingCode>\n");
 	if (pQryTradingCode)
 	{
-		LOG("\tBrokerID [%s]\n", pQryTradingCode->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryTradingCode->InvestorID);
-		LOG("\tExchangeID [%s]\n", pQryTradingCode->ExchangeID);
-		LOG("\tClientID [%s]\n", pQryTradingCode->ClientID);
-		LOG("\tInvestUnitID [%s]\n", pQryTradingCode->InvestUnitID);
-		LOG("\tClientIDType [%c]\n", pQryTradingCode->ClientIDType);
+		LOG("BrokerID [%s]", pQryTradingCode->BrokerID);
+		LOG("InvestorID [%s]", pQryTradingCode->InvestorID);
+		LOG("ExchangeID [%s]", pQryTradingCode->ExchangeID);
+		LOG("ClientID [%s]", pQryTradingCode->ClientID);
+		LOG("InvestUnitID [%s]", pQryTradingCode->InvestUnitID);
+		LOG("ClientIDType [%c]", pQryTradingCode->ClientIDType);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryTradingCode>\n");
 
 	return m_pApi->ReqQryTradingCode(pQryTradingCode, nRequestID);
@@ -1007,15 +993,15 @@ int CTraderApi::ReqQryInstrumentMarginRate(CThostFtdcQryInstrumentMarginRateFiel
 	LOG("<ReqQryInstrumentMarginRate>\n");
 	if (pQryInstrumentMarginRate)
 	{
-		LOG("\tBrokerID [%s]\n", pQryInstrumentMarginRate->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryInstrumentMarginRate->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryInstrumentMarginRate->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryInstrumentMarginRate->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryInstrumentMarginRate->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryInstrumentMarginRate->InstrumentID);
-		LOG("\tHedgeFlag [%c]\n", pQryInstrumentMarginRate->HedgeFlag);
+		LOG("BrokerID [%s]", pQryInstrumentMarginRate->BrokerID);
+		LOG("InvestorID [%s]", pQryInstrumentMarginRate->InvestorID);
+		LOG("reserve1 [%s]", pQryInstrumentMarginRate->reserve1);
+		LOG("ExchangeID [%s]", pQryInstrumentMarginRate->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryInstrumentMarginRate->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryInstrumentMarginRate->InstrumentID);
+		LOG("HedgeFlag [%c]", pQryInstrumentMarginRate->HedgeFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInstrumentMarginRate>\n");
 
 	return m_pApi->ReqQryInstrumentMarginRate(pQryInstrumentMarginRate, nRequestID);
@@ -1027,14 +1013,14 @@ int CTraderApi::ReqQryInstrumentCommissionRate(CThostFtdcQryInstrumentCommission
 	LOG("<ReqQryInstrumentCommissionRate>\n");
 	if (pQryInstrumentCommissionRate)
 	{
-		LOG("\tBrokerID [%s]\n", pQryInstrumentCommissionRate->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryInstrumentCommissionRate->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryInstrumentCommissionRate->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryInstrumentCommissionRate->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryInstrumentCommissionRate->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryInstrumentCommissionRate->InstrumentID);
+		LOG("BrokerID [%s]", pQryInstrumentCommissionRate->BrokerID);
+		LOG("InvestorID [%s]", pQryInstrumentCommissionRate->InvestorID);
+		LOG("reserve1 [%s]", pQryInstrumentCommissionRate->reserve1);
+		LOG("ExchangeID [%s]", pQryInstrumentCommissionRate->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryInstrumentCommissionRate->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryInstrumentCommissionRate->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInstrumentCommissionRate>\n");
 
 	return m_pApi->ReqQryInstrumentCommissionRate(pQryInstrumentCommissionRate, nRequestID);
@@ -1046,9 +1032,9 @@ int CTraderApi::ReqQryExchange(CThostFtdcQryExchangeField* pQryExchange, int nRe
 	LOG("<ReqQryExchange>\n");
 	if (pQryExchange)
 	{
-		LOG("\tExchangeID [%s]\n", pQryExchange->ExchangeID);
+		LOG("ExchangeID [%s]", pQryExchange->ExchangeID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryExchange>\n");
 
 	return m_pApi->ReqQryExchange(pQryExchange, nRequestID);
@@ -1060,12 +1046,12 @@ int CTraderApi::ReqQryProduct(CThostFtdcQryProductField* pQryProduct, int nReque
 	LOG("<ReqQryProduct>\n");
 	if (pQryProduct)
 	{
-		LOG("\treserve1 [%s]\n", pQryProduct->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryProduct->ExchangeID);
-		LOG("\tProductID [%s]\n", pQryProduct->ProductID);
-		LOG("\tProductClass [%c]\n", pQryProduct->ProductClass);
+		LOG("reserve1 [%s]", pQryProduct->reserve1);
+		LOG("ExchangeID [%s]", pQryProduct->ExchangeID);
+		LOG("ProductID [%s]", pQryProduct->ProductID);
+		LOG("ProductClass [%c]", pQryProduct->ProductClass);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryProduct>\n");
 
 	return m_pApi->ReqQryProduct(pQryProduct, nRequestID);
@@ -1077,15 +1063,15 @@ int CTraderApi::ReqQryInstrument(CThostFtdcQryInstrumentField* pQryInstrument, i
 	LOG("<ReqQryInstrument>\n");
 	if (pQryInstrument)
 	{
-		LOG("\treserve1 [%s]\n", pQryInstrument->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryInstrument->ExchangeID);
-		LOG("\treserve2 [%s]\n", pQryInstrument->reserve2);
-		LOG("\treserve3 [%s]\n", pQryInstrument->reserve3);
-		LOG("\tInstrumentID [%s]\n", pQryInstrument->InstrumentID);
-		LOG("\tExchangeInstID [%s]\n", pQryInstrument->ExchangeInstID);
-		LOG("\tProductID [%s]\n", pQryInstrument->ProductID);
+		LOG("reserve1 [%s]", pQryInstrument->reserve1);
+		LOG("ExchangeID [%s]", pQryInstrument->ExchangeID);
+		LOG("reserve2 [%s]", pQryInstrument->reserve2);
+		LOG("reserve3 [%s]", pQryInstrument->reserve3);
+		LOG("InstrumentID [%s]", pQryInstrument->InstrumentID);
+		LOG("ExchangeInstID [%s]", pQryInstrument->ExchangeInstID);
+		LOG("ProductID [%s]", pQryInstrument->ProductID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInstrument>\n");
 
 	return m_pApi->ReqQryInstrument(pQryInstrument, nRequestID);
@@ -1097,11 +1083,11 @@ int CTraderApi::ReqQryDepthMarketData(CThostFtdcQryDepthMarketDataField* pQryDep
 	LOG("<ReqQryDepthMarketData>\n");
 	if (pQryDepthMarketData)
 	{
-		LOG("\treserve1 [%s]\n", pQryDepthMarketData->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryDepthMarketData->ExchangeID);
-		LOG("\tInstrumentID [%s]\n", pQryDepthMarketData->InstrumentID);
+		LOG("reserve1 [%s]", pQryDepthMarketData->reserve1);
+		LOG("ExchangeID [%s]", pQryDepthMarketData->ExchangeID);
+		LOG("InstrumentID [%s]", pQryDepthMarketData->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryDepthMarketData>\n");
 
 	return m_pApi->ReqQryDepthMarketData(pQryDepthMarketData, nRequestID);
@@ -1113,11 +1099,11 @@ int CTraderApi::ReqQryTraderOffer(CThostFtdcQryTraderOfferField* pQryTraderOffer
 	LOG("<ReqQryTraderOffer>\n");
 	if (pQryTraderOffer)
 	{
-		LOG("\tExchangeID [%s]\n", pQryTraderOffer->ExchangeID);
-		LOG("\tParticipantID [%s]\n", pQryTraderOffer->ParticipantID);
-		LOG("\tTraderID [%s]\n", pQryTraderOffer->TraderID);
+		LOG("ExchangeID [%s]", pQryTraderOffer->ExchangeID);
+		LOG("ParticipantID [%s]", pQryTraderOffer->ParticipantID);
+		LOG("TraderID [%s]", pQryTraderOffer->TraderID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryTraderOffer>\n");
 
 	return m_pApi->ReqQryTraderOffer(pQryTraderOffer, nRequestID);
@@ -1129,13 +1115,13 @@ int CTraderApi::ReqQrySettlementInfo(CThostFtdcQrySettlementInfoField* pQrySettl
 	LOG("<ReqQrySettlementInfo>\n");
 	if (pQrySettlementInfo)
 	{
-		LOG("\tBrokerID [%s]\n", pQrySettlementInfo->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQrySettlementInfo->InvestorID);
-		LOG("\tTradingDay [%s]\n", pQrySettlementInfo->TradingDay);
-		LOG("\tAccountID [%s]\n", pQrySettlementInfo->AccountID);
-		LOG("\tCurrencyID [%s]\n", pQrySettlementInfo->CurrencyID);
+		LOG("BrokerID [%s]", pQrySettlementInfo->BrokerID);
+		LOG("InvestorID [%s]", pQrySettlementInfo->InvestorID);
+		LOG("TradingDay [%s]", pQrySettlementInfo->TradingDay);
+		LOG("AccountID [%s]", pQrySettlementInfo->AccountID);
+		LOG("CurrencyID [%s]", pQrySettlementInfo->CurrencyID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQrySettlementInfo>\n");
 
 	return m_pApi->ReqQrySettlementInfo(pQrySettlementInfo, nRequestID);
@@ -1147,10 +1133,10 @@ int CTraderApi::ReqQryTransferBank(CThostFtdcQryTransferBankField* pQryTransferB
 	LOG("<ReqQryTransferBank>\n");
 	if (pQryTransferBank)
 	{
-		LOG("\tBankID [%s]\n", pQryTransferBank->BankID);
-		LOG("\tBankBrchID [%s]\n", pQryTransferBank->BankBrchID);
+		LOG("BankID [%s]", pQryTransferBank->BankID);
+		LOG("BankBrchID [%s]", pQryTransferBank->BankBrchID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryTransferBank>\n");
 
 	return m_pApi->ReqQryTransferBank(pQryTransferBank, nRequestID);
@@ -1162,14 +1148,14 @@ int CTraderApi::ReqQryInvestorPositionDetail(CThostFtdcQryInvestorPositionDetail
 	LOG("<ReqQryInvestorPositionDetail>\n");
 	if (pQryInvestorPositionDetail)
 	{
-		LOG("\tBrokerID [%s]\n", pQryInvestorPositionDetail->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryInvestorPositionDetail->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryInvestorPositionDetail->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryInvestorPositionDetail->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryInvestorPositionDetail->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryInvestorPositionDetail->InstrumentID);
+		LOG("BrokerID [%s]", pQryInvestorPositionDetail->BrokerID);
+		LOG("InvestorID [%s]", pQryInvestorPositionDetail->InvestorID);
+		LOG("reserve1 [%s]", pQryInvestorPositionDetail->reserve1);
+		LOG("ExchangeID [%s]", pQryInvestorPositionDetail->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryInvestorPositionDetail->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryInvestorPositionDetail->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInvestorPositionDetail>\n");
 
 	return m_pApi->ReqQryInvestorPositionDetail(pQryInvestorPositionDetail, nRequestID);
@@ -1181,9 +1167,9 @@ int CTraderApi::ReqQryNotice(CThostFtdcQryNoticeField* pQryNotice, int nRequestI
 	LOG("<ReqQryNotice>\n");
 	if (pQryNotice)
 	{
-		LOG("\tBrokerID [%s]\n", pQryNotice->BrokerID);
+		LOG("BrokerID [%s]", pQryNotice->BrokerID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryNotice>\n");
 
 	return m_pApi->ReqQryNotice(pQryNotice, nRequestID);
@@ -1195,12 +1181,12 @@ int CTraderApi::ReqQrySettlementInfoConfirm(CThostFtdcQrySettlementInfoConfirmFi
 	LOG("<ReqQrySettlementInfoConfirm>\n");
 	if (pQrySettlementInfoConfirm)
 	{
-		LOG("\tBrokerID [%s]\n", pQrySettlementInfoConfirm->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQrySettlementInfoConfirm->InvestorID);
-		LOG("\tAccountID [%s]\n", pQrySettlementInfoConfirm->AccountID);
-		LOG("\tCurrencyID [%s]\n", pQrySettlementInfoConfirm->CurrencyID);
+		LOG("BrokerID [%s]", pQrySettlementInfoConfirm->BrokerID);
+		LOG("InvestorID [%s]", pQrySettlementInfoConfirm->InvestorID);
+		LOG("AccountID [%s]", pQrySettlementInfoConfirm->AccountID);
+		LOG("CurrencyID [%s]", pQrySettlementInfoConfirm->CurrencyID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQrySettlementInfoConfirm>\n");
 
 	return m_pApi->ReqQrySettlementInfoConfirm(pQrySettlementInfoConfirm, nRequestID);
@@ -1212,14 +1198,14 @@ int CTraderApi::ReqQryInvestorPositionCombineDetail(CThostFtdcQryInvestorPositio
 	LOG("<ReqQryInvestorPositionCombineDetail>\n");
 	if (pQryInvestorPositionCombineDetail)
 	{
-		LOG("\tBrokerID [%s]\n", pQryInvestorPositionCombineDetail->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryInvestorPositionCombineDetail->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryInvestorPositionCombineDetail->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryInvestorPositionCombineDetail->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryInvestorPositionCombineDetail->InvestUnitID);
-		LOG("\tCombInstrumentID [%s]\n", pQryInvestorPositionCombineDetail->CombInstrumentID);
+		LOG("BrokerID [%s]", pQryInvestorPositionCombineDetail->BrokerID);
+		LOG("InvestorID [%s]", pQryInvestorPositionCombineDetail->InvestorID);
+		LOG("reserve1 [%s]", pQryInvestorPositionCombineDetail->reserve1);
+		LOG("ExchangeID [%s]", pQryInvestorPositionCombineDetail->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryInvestorPositionCombineDetail->InvestUnitID);
+		LOG("CombInstrumentID [%s]", pQryInvestorPositionCombineDetail->CombInstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInvestorPositionCombineDetail>\n");
 
 	return m_pApi->ReqQryInvestorPositionCombineDetail(pQryInvestorPositionCombineDetail, nRequestID);
@@ -1231,10 +1217,10 @@ int CTraderApi::ReqQryCFMMCTradingAccountKey(CThostFtdcQryCFMMCTradingAccountKey
 	LOG("<ReqQryCFMMCTradingAccountKey>\n");
 	if (pQryCFMMCTradingAccountKey)
 	{
-		LOG("\tBrokerID [%s]\n", pQryCFMMCTradingAccountKey->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryCFMMCTradingAccountKey->InvestorID);
+		LOG("BrokerID [%s]", pQryCFMMCTradingAccountKey->BrokerID);
+		LOG("InvestorID [%s]", pQryCFMMCTradingAccountKey->InvestorID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryCFMMCTradingAccountKey>\n");
 
 	return m_pApi->ReqQryCFMMCTradingAccountKey(pQryCFMMCTradingAccountKey, nRequestID);
@@ -1246,14 +1232,14 @@ int CTraderApi::ReqQryEWarrantOffset(CThostFtdcQryEWarrantOffsetField* pQryEWarr
 	LOG("<ReqQryEWarrantOffset>\n");
 	if (pQryEWarrantOffset)
 	{
-		LOG("\tBrokerID [%s]\n", pQryEWarrantOffset->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryEWarrantOffset->InvestorID);
-		LOG("\tExchangeID [%s]\n", pQryEWarrantOffset->ExchangeID);
-		LOG("\treserve1 [%s]\n", pQryEWarrantOffset->reserve1);
-		LOG("\tInvestUnitID [%s]\n", pQryEWarrantOffset->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryEWarrantOffset->InstrumentID);
+		LOG("BrokerID [%s]", pQryEWarrantOffset->BrokerID);
+		LOG("InvestorID [%s]", pQryEWarrantOffset->InvestorID);
+		LOG("ExchangeID [%s]", pQryEWarrantOffset->ExchangeID);
+		LOG("reserve1 [%s]", pQryEWarrantOffset->reserve1);
+		LOG("InvestUnitID [%s]", pQryEWarrantOffset->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryEWarrantOffset->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryEWarrantOffset>\n");
 
 	return m_pApi->ReqQryEWarrantOffset(pQryEWarrantOffset, nRequestID);
@@ -1265,15 +1251,15 @@ int CTraderApi::ReqQryInvestorProductGroupMargin(CThostFtdcQryInvestorProductGro
 	LOG("<ReqQryInvestorProductGroupMargin>\n");
 	if (pQryInvestorProductGroupMargin)
 	{
-		LOG("\tBrokerID [%s]\n", pQryInvestorProductGroupMargin->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryInvestorProductGroupMargin->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryInvestorProductGroupMargin->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryInvestorProductGroupMargin->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryInvestorProductGroupMargin->InvestUnitID);
-		LOG("\tProductGroupID [%s]\n", pQryInvestorProductGroupMargin->ProductGroupID);
-		LOG("\tHedgeFlag [%c]\n", pQryInvestorProductGroupMargin->HedgeFlag);
+		LOG("BrokerID [%s]", pQryInvestorProductGroupMargin->BrokerID);
+		LOG("InvestorID [%s]", pQryInvestorProductGroupMargin->InvestorID);
+		LOG("reserve1 [%s]", pQryInvestorProductGroupMargin->reserve1);
+		LOG("ExchangeID [%s]", pQryInvestorProductGroupMargin->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryInvestorProductGroupMargin->InvestUnitID);
+		LOG("ProductGroupID [%s]", pQryInvestorProductGroupMargin->ProductGroupID);
+		LOG("HedgeFlag [%c]", pQryInvestorProductGroupMargin->HedgeFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInvestorProductGroupMargin>\n");
 
 	return m_pApi->ReqQryInvestorProductGroupMargin(pQryInvestorProductGroupMargin, nRequestID);
@@ -1285,13 +1271,13 @@ int CTraderApi::ReqQryExchangeMarginRate(CThostFtdcQryExchangeMarginRateField* p
 	LOG("<ReqQryExchangeMarginRate>\n");
 	if (pQryExchangeMarginRate)
 	{
-		LOG("\tBrokerID [%s]\n", pQryExchangeMarginRate->BrokerID);
-		LOG("\treserve1 [%s]\n", pQryExchangeMarginRate->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryExchangeMarginRate->ExchangeID);
-		LOG("\tInstrumentID [%s]\n", pQryExchangeMarginRate->InstrumentID);
-		LOG("\tHedgeFlag [%c]\n", pQryExchangeMarginRate->HedgeFlag);
+		LOG("BrokerID [%s]", pQryExchangeMarginRate->BrokerID);
+		LOG("reserve1 [%s]", pQryExchangeMarginRate->reserve1);
+		LOG("ExchangeID [%s]", pQryExchangeMarginRate->ExchangeID);
+		LOG("InstrumentID [%s]", pQryExchangeMarginRate->InstrumentID);
+		LOG("HedgeFlag [%c]", pQryExchangeMarginRate->HedgeFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryExchangeMarginRate>\n");
 
 	return m_pApi->ReqQryExchangeMarginRate(pQryExchangeMarginRate, nRequestID);
@@ -1303,12 +1289,12 @@ int CTraderApi::ReqQryExchangeMarginRateAdjust(CThostFtdcQryExchangeMarginRateAd
 	LOG("<ReqQryExchangeMarginRateAdjust>\n");
 	if (pQryExchangeMarginRateAdjust)
 	{
-		LOG("\tBrokerID [%s]\n", pQryExchangeMarginRateAdjust->BrokerID);
-		LOG("\treserve1 [%s]\n", pQryExchangeMarginRateAdjust->reserve1);
-		LOG("\tInstrumentID [%s]\n", pQryExchangeMarginRateAdjust->InstrumentID);
-		LOG("\tHedgeFlag [%c]\n", pQryExchangeMarginRateAdjust->HedgeFlag);
+		LOG("BrokerID [%s]", pQryExchangeMarginRateAdjust->BrokerID);
+		LOG("reserve1 [%s]", pQryExchangeMarginRateAdjust->reserve1);
+		LOG("InstrumentID [%s]", pQryExchangeMarginRateAdjust->InstrumentID);
+		LOG("HedgeFlag [%c]", pQryExchangeMarginRateAdjust->HedgeFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryExchangeMarginRateAdjust>\n");
 
 	return m_pApi->ReqQryExchangeMarginRateAdjust(pQryExchangeMarginRateAdjust, nRequestID);
@@ -1320,11 +1306,11 @@ int CTraderApi::ReqQryExchangeRate(CThostFtdcQryExchangeRateField* pQryExchangeR
 	LOG("<ReqQryExchangeRate>\n");
 	if (pQryExchangeRate)
 	{
-		LOG("\tBrokerID [%s]\n", pQryExchangeRate->BrokerID);
-		LOG("\tFromCurrencyID [%s]\n", pQryExchangeRate->FromCurrencyID);
-		LOG("\tToCurrencyID [%s]\n", pQryExchangeRate->ToCurrencyID);
+		LOG("BrokerID [%s]", pQryExchangeRate->BrokerID);
+		LOG("FromCurrencyID [%s]", pQryExchangeRate->FromCurrencyID);
+		LOG("ToCurrencyID [%s]", pQryExchangeRate->ToCurrencyID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryExchangeRate>\n");
 
 	return m_pApi->ReqQryExchangeRate(pQryExchangeRate, nRequestID);
@@ -1336,12 +1322,12 @@ int CTraderApi::ReqQrySecAgentACIDMap(CThostFtdcQrySecAgentACIDMapField* pQrySec
 	LOG("<ReqQrySecAgentACIDMap>\n");
 	if (pQrySecAgentACIDMap)
 	{
-		LOG("\tBrokerID [%s]\n", pQrySecAgentACIDMap->BrokerID);
-		LOG("\tUserID [%s]\n", pQrySecAgentACIDMap->UserID);
-		LOG("\tAccountID [%s]\n", pQrySecAgentACIDMap->AccountID);
-		LOG("\tCurrencyID [%s]\n", pQrySecAgentACIDMap->CurrencyID);
+		LOG("BrokerID [%s]", pQrySecAgentACIDMap->BrokerID);
+		LOG("UserID [%s]", pQrySecAgentACIDMap->UserID);
+		LOG("AccountID [%s]", pQrySecAgentACIDMap->AccountID);
+		LOG("CurrencyID [%s]", pQrySecAgentACIDMap->CurrencyID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQrySecAgentACIDMap>\n");
 
 	return m_pApi->ReqQrySecAgentACIDMap(pQrySecAgentACIDMap, nRequestID);
@@ -1353,11 +1339,11 @@ int CTraderApi::ReqQryProductExchRate(CThostFtdcQryProductExchRateField* pQryPro
 	LOG("<ReqQryProductExchRate>\n");
 	if (pQryProductExchRate)
 	{
-		LOG("\treserve1 [%s]\n", pQryProductExchRate->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryProductExchRate->ExchangeID);
-		LOG("\tProductID [%s]\n", pQryProductExchRate->ProductID);
+		LOG("reserve1 [%s]", pQryProductExchRate->reserve1);
+		LOG("ExchangeID [%s]", pQryProductExchRate->ExchangeID);
+		LOG("ProductID [%s]", pQryProductExchRate->ProductID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryProductExchRate>\n");
 
 	return m_pApi->ReqQryProductExchRate(pQryProductExchRate, nRequestID);
@@ -1369,11 +1355,11 @@ int CTraderApi::ReqQryProductGroup(CThostFtdcQryProductGroupField* pQryProductGr
 	LOG("<ReqQryProductGroup>\n");
 	if (pQryProductGroup)
 	{
-		LOG("\treserve1 [%s]\n", pQryProductGroup->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryProductGroup->ExchangeID);
-		LOG("\tProductID [%s]\n", pQryProductGroup->ProductID);
+		LOG("reserve1 [%s]", pQryProductGroup->reserve1);
+		LOG("ExchangeID [%s]", pQryProductGroup->ExchangeID);
+		LOG("ProductID [%s]", pQryProductGroup->ProductID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryProductGroup>\n");
 
 	return m_pApi->ReqQryProductGroup(pQryProductGroup, nRequestID);
@@ -1385,12 +1371,12 @@ int CTraderApi::ReqQryMMInstrumentCommissionRate(CThostFtdcQryMMInstrumentCommis
 	LOG("<ReqQryMMInstrumentCommissionRate>\n");
 	if (pQryMMInstrumentCommissionRate)
 	{
-		LOG("\tBrokerID [%s]\n", pQryMMInstrumentCommissionRate->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryMMInstrumentCommissionRate->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryMMInstrumentCommissionRate->reserve1);
-		LOG("\tInstrumentID [%s]\n", pQryMMInstrumentCommissionRate->InstrumentID);
+		LOG("BrokerID [%s]", pQryMMInstrumentCommissionRate->BrokerID);
+		LOG("InvestorID [%s]", pQryMMInstrumentCommissionRate->InvestorID);
+		LOG("reserve1 [%s]", pQryMMInstrumentCommissionRate->reserve1);
+		LOG("InstrumentID [%s]", pQryMMInstrumentCommissionRate->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryMMInstrumentCommissionRate>\n");
 
 	return m_pApi->ReqQryMMInstrumentCommissionRate(pQryMMInstrumentCommissionRate, nRequestID);
@@ -1402,12 +1388,12 @@ int CTraderApi::ReqQryMMOptionInstrCommRate(CThostFtdcQryMMOptionInstrCommRateFi
 	LOG("<ReqQryMMOptionInstrCommRate>\n");
 	if (pQryMMOptionInstrCommRate)
 	{
-		LOG("\tBrokerID [%s]\n", pQryMMOptionInstrCommRate->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryMMOptionInstrCommRate->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryMMOptionInstrCommRate->reserve1);
-		LOG("\tInstrumentID [%s]\n", pQryMMOptionInstrCommRate->InstrumentID);
+		LOG("BrokerID [%s]", pQryMMOptionInstrCommRate->BrokerID);
+		LOG("InvestorID [%s]", pQryMMOptionInstrCommRate->InvestorID);
+		LOG("reserve1 [%s]", pQryMMOptionInstrCommRate->reserve1);
+		LOG("InstrumentID [%s]", pQryMMOptionInstrCommRate->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryMMOptionInstrCommRate>\n");
 
 	return m_pApi->ReqQryMMOptionInstrCommRate(pQryMMOptionInstrCommRate, nRequestID);
@@ -1419,12 +1405,12 @@ int CTraderApi::ReqQryInstrumentOrderCommRate(CThostFtdcQryInstrumentOrderCommRa
 	LOG("<ReqQryInstrumentOrderCommRate>\n");
 	if (pQryInstrumentOrderCommRate)
 	{
-		LOG("\tBrokerID [%s]\n", pQryInstrumentOrderCommRate->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryInstrumentOrderCommRate->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryInstrumentOrderCommRate->reserve1);
-		LOG("\tInstrumentID [%s]\n", pQryInstrumentOrderCommRate->InstrumentID);
+		LOG("BrokerID [%s]", pQryInstrumentOrderCommRate->BrokerID);
+		LOG("InvestorID [%s]", pQryInstrumentOrderCommRate->InvestorID);
+		LOG("reserve1 [%s]", pQryInstrumentOrderCommRate->reserve1);
+		LOG("InstrumentID [%s]", pQryInstrumentOrderCommRate->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInstrumentOrderCommRate>\n");
 
 	return m_pApi->ReqQryInstrumentOrderCommRate(pQryInstrumentOrderCommRate, nRequestID);
@@ -1436,13 +1422,13 @@ int CTraderApi::ReqQrySecAgentTradingAccount(CThostFtdcQryTradingAccountField* p
 	LOG("<ReqQrySecAgentTradingAccount>\n");
 	if (pQryTradingAccount)
 	{
-		LOG("\tBrokerID [%s]\n", pQryTradingAccount->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryTradingAccount->InvestorID);
-		LOG("\tCurrencyID [%s]\n", pQryTradingAccount->CurrencyID);
-		LOG("\tAccountID [%s]\n", pQryTradingAccount->AccountID);
-		LOG("\tBizType [%c]\n", pQryTradingAccount->BizType);
+		LOG("BrokerID [%s]", pQryTradingAccount->BrokerID);
+		LOG("InvestorID [%s]", pQryTradingAccount->InvestorID);
+		LOG("CurrencyID [%s]", pQryTradingAccount->CurrencyID);
+		LOG("AccountID [%s]", pQryTradingAccount->AccountID);
+		LOG("BizType [%c]", pQryTradingAccount->BizType);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQrySecAgentTradingAccount>\n");
 
 	return m_pApi->ReqQrySecAgentTradingAccount(pQryTradingAccount, nRequestID);
@@ -1454,10 +1440,10 @@ int CTraderApi::ReqQrySecAgentCheckMode(CThostFtdcQrySecAgentCheckModeField* pQr
 	LOG("<ReqQrySecAgentCheckMode>\n");
 	if (pQrySecAgentCheckMode)
 	{
-		LOG("\tBrokerID [%s]\n", pQrySecAgentCheckMode->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQrySecAgentCheckMode->InvestorID);
+		LOG("BrokerID [%s]", pQrySecAgentCheckMode->BrokerID);
+		LOG("InvestorID [%s]", pQrySecAgentCheckMode->InvestorID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQrySecAgentCheckMode>\n");
 
 	return m_pApi->ReqQrySecAgentCheckMode(pQrySecAgentCheckMode, nRequestID);
@@ -1469,10 +1455,10 @@ int CTraderApi::ReqQrySecAgentTradeInfo(CThostFtdcQrySecAgentTradeInfoField* pQr
 	LOG("<ReqQrySecAgentTradeInfo>\n");
 	if (pQrySecAgentTradeInfo)
 	{
-		LOG("\tBrokerID [%s]\n", pQrySecAgentTradeInfo->BrokerID);
-		LOG("\tBrokerSecAgentID [%s]\n", pQrySecAgentTradeInfo->BrokerSecAgentID);
+		LOG("BrokerID [%s]", pQrySecAgentTradeInfo->BrokerID);
+		LOG("BrokerSecAgentID [%s]", pQrySecAgentTradeInfo->BrokerSecAgentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQrySecAgentTradeInfo>\n");
 
 	return m_pApi->ReqQrySecAgentTradeInfo(pQrySecAgentTradeInfo, nRequestID);
@@ -1484,17 +1470,17 @@ int CTraderApi::ReqQryOptionInstrTradeCost(CThostFtdcQryOptionInstrTradeCostFiel
 	LOG("<ReqQryOptionInstrTradeCost>\n");
 	if (pQryOptionInstrTradeCost)
 	{
-		LOG("\tBrokerID [%s]\n", pQryOptionInstrTradeCost->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryOptionInstrTradeCost->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryOptionInstrTradeCost->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryOptionInstrTradeCost->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryOptionInstrTradeCost->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryOptionInstrTradeCost->InstrumentID);
-		LOG("\tHedgeFlag [%c]\n", pQryOptionInstrTradeCost->HedgeFlag);
-		LOG("\tInputPrice [%.8lf]\n", pQryOptionInstrTradeCost->InputPrice);
-		LOG("\tUnderlyingPrice [%.8lf]\n", pQryOptionInstrTradeCost->UnderlyingPrice);
+		LOG("BrokerID [%s]", pQryOptionInstrTradeCost->BrokerID);
+		LOG("InvestorID [%s]", pQryOptionInstrTradeCost->InvestorID);
+		LOG("reserve1 [%s]", pQryOptionInstrTradeCost->reserve1);
+		LOG("ExchangeID [%s]", pQryOptionInstrTradeCost->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryOptionInstrTradeCost->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryOptionInstrTradeCost->InstrumentID);
+		LOG("HedgeFlag [%c]", pQryOptionInstrTradeCost->HedgeFlag);
+		LOG("InputPrice [%.8lf]", pQryOptionInstrTradeCost->InputPrice);
+		LOG("UnderlyingPrice [%.8lf]", pQryOptionInstrTradeCost->UnderlyingPrice);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryOptionInstrTradeCost>\n");
 
 	return m_pApi->ReqQryOptionInstrTradeCost(pQryOptionInstrTradeCost, nRequestID);
@@ -1506,14 +1492,14 @@ int CTraderApi::ReqQryOptionInstrCommRate(CThostFtdcQryOptionInstrCommRateField*
 	LOG("<ReqQryOptionInstrCommRate>\n");
 	if (pQryOptionInstrCommRate)
 	{
-		LOG("\tBrokerID [%s]\n", pQryOptionInstrCommRate->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryOptionInstrCommRate->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryOptionInstrCommRate->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryOptionInstrCommRate->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryOptionInstrCommRate->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryOptionInstrCommRate->InstrumentID);
+		LOG("BrokerID [%s]", pQryOptionInstrCommRate->BrokerID);
+		LOG("InvestorID [%s]", pQryOptionInstrCommRate->InvestorID);
+		LOG("reserve1 [%s]", pQryOptionInstrCommRate->reserve1);
+		LOG("ExchangeID [%s]", pQryOptionInstrCommRate->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryOptionInstrCommRate->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryOptionInstrCommRate->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryOptionInstrCommRate>\n");
 
 	return m_pApi->ReqQryOptionInstrCommRate(pQryOptionInstrCommRate, nRequestID);
@@ -1525,16 +1511,16 @@ int CTraderApi::ReqQryExecOrder(CThostFtdcQryExecOrderField* pQryExecOrder, int 
 	LOG("<ReqQryExecOrder>\n");
 	if (pQryExecOrder)
 	{
-		LOG("\tBrokerID [%s]\n", pQryExecOrder->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryExecOrder->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryExecOrder->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryExecOrder->ExchangeID);
-		LOG("\tExecOrderSysID [%s]\n", pQryExecOrder->ExecOrderSysID);
-		LOG("\tInsertTimeStart [%s]\n", pQryExecOrder->InsertTimeStart);
-		LOG("\tInsertTimeEnd [%s]\n", pQryExecOrder->InsertTimeEnd);
-		LOG("\tInstrumentID [%s]\n", pQryExecOrder->InstrumentID);
+		LOG("BrokerID [%s]", pQryExecOrder->BrokerID);
+		LOG("InvestorID [%s]", pQryExecOrder->InvestorID);
+		LOG("reserve1 [%s]", pQryExecOrder->reserve1);
+		LOG("ExchangeID [%s]", pQryExecOrder->ExchangeID);
+		LOG("ExecOrderSysID [%s]", pQryExecOrder->ExecOrderSysID);
+		LOG("InsertTimeStart [%s]", pQryExecOrder->InsertTimeStart);
+		LOG("InsertTimeEnd [%s]", pQryExecOrder->InsertTimeEnd);
+		LOG("InstrumentID [%s]", pQryExecOrder->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryExecOrder>\n");
 
 	return m_pApi->ReqQryExecOrder(pQryExecOrder, nRequestID);
@@ -1546,16 +1532,16 @@ int CTraderApi::ReqQryForQuote(CThostFtdcQryForQuoteField* pQryForQuote, int nRe
 	LOG("<ReqQryForQuote>\n");
 	if (pQryForQuote)
 	{
-		LOG("\tBrokerID [%s]\n", pQryForQuote->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryForQuote->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryForQuote->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryForQuote->ExchangeID);
-		LOG("\tInsertTimeStart [%s]\n", pQryForQuote->InsertTimeStart);
-		LOG("\tInsertTimeEnd [%s]\n", pQryForQuote->InsertTimeEnd);
-		LOG("\tInvestUnitID [%s]\n", pQryForQuote->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryForQuote->InstrumentID);
+		LOG("BrokerID [%s]", pQryForQuote->BrokerID);
+		LOG("InvestorID [%s]", pQryForQuote->InvestorID);
+		LOG("reserve1 [%s]", pQryForQuote->reserve1);
+		LOG("ExchangeID [%s]", pQryForQuote->ExchangeID);
+		LOG("InsertTimeStart [%s]", pQryForQuote->InsertTimeStart);
+		LOG("InsertTimeEnd [%s]", pQryForQuote->InsertTimeEnd);
+		LOG("InvestUnitID [%s]", pQryForQuote->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryForQuote->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryForQuote>\n");
 
 	return m_pApi->ReqQryForQuote(pQryForQuote, nRequestID);
@@ -1567,17 +1553,17 @@ int CTraderApi::ReqQryQuote(CThostFtdcQryQuoteField* pQryQuote, int nRequestID)
 	LOG("<ReqQryQuote>\n");
 	if (pQryQuote)
 	{
-		LOG("\tBrokerID [%s]\n", pQryQuote->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryQuote->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryQuote->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryQuote->ExchangeID);
-		LOG("\tQuoteSysID [%s]\n", pQryQuote->QuoteSysID);
-		LOG("\tInsertTimeStart [%s]\n", pQryQuote->InsertTimeStart);
-		LOG("\tInsertTimeEnd [%s]\n", pQryQuote->InsertTimeEnd);
-		LOG("\tInvestUnitID [%s]\n", pQryQuote->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryQuote->InstrumentID);
+		LOG("BrokerID [%s]", pQryQuote->BrokerID);
+		LOG("InvestorID [%s]", pQryQuote->InvestorID);
+		LOG("reserve1 [%s]", pQryQuote->reserve1);
+		LOG("ExchangeID [%s]", pQryQuote->ExchangeID);
+		LOG("QuoteSysID [%s]", pQryQuote->QuoteSysID);
+		LOG("InsertTimeStart [%s]", pQryQuote->InsertTimeStart);
+		LOG("InsertTimeEnd [%s]", pQryQuote->InsertTimeEnd);
+		LOG("InvestUnitID [%s]", pQryQuote->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryQuote->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryQuote>\n");
 
 	return m_pApi->ReqQryQuote(pQryQuote, nRequestID);
@@ -1589,16 +1575,16 @@ int CTraderApi::ReqQryOptionSelfClose(CThostFtdcQryOptionSelfCloseField* pQryOpt
 	LOG("<ReqQryOptionSelfClose>\n");
 	if (pQryOptionSelfClose)
 	{
-		LOG("\tBrokerID [%s]\n", pQryOptionSelfClose->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryOptionSelfClose->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryOptionSelfClose->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryOptionSelfClose->ExchangeID);
-		LOG("\tOptionSelfCloseSysID [%s]\n", pQryOptionSelfClose->OptionSelfCloseSysID);
-		LOG("\tInsertTimeStart [%s]\n", pQryOptionSelfClose->InsertTimeStart);
-		LOG("\tInsertTimeEnd [%s]\n", pQryOptionSelfClose->InsertTimeEnd);
-		LOG("\tInstrumentID [%s]\n", pQryOptionSelfClose->InstrumentID);
+		LOG("BrokerID [%s]", pQryOptionSelfClose->BrokerID);
+		LOG("InvestorID [%s]", pQryOptionSelfClose->InvestorID);
+		LOG("reserve1 [%s]", pQryOptionSelfClose->reserve1);
+		LOG("ExchangeID [%s]", pQryOptionSelfClose->ExchangeID);
+		LOG("OptionSelfCloseSysID [%s]", pQryOptionSelfClose->OptionSelfCloseSysID);
+		LOG("InsertTimeStart [%s]", pQryOptionSelfClose->InsertTimeStart);
+		LOG("InsertTimeEnd [%s]", pQryOptionSelfClose->InsertTimeEnd);
+		LOG("InstrumentID [%s]", pQryOptionSelfClose->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryOptionSelfClose>\n");
 
 	return m_pApi->ReqQryOptionSelfClose(pQryOptionSelfClose, nRequestID);
@@ -1610,11 +1596,11 @@ int CTraderApi::ReqQryInvestUnit(CThostFtdcQryInvestUnitField* pQryInvestUnit, i
 	LOG("<ReqQryInvestUnit>\n");
 	if (pQryInvestUnit)
 	{
-		LOG("\tBrokerID [%s]\n", pQryInvestUnit->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryInvestUnit->InvestorID);
-		LOG("\tInvestUnitID [%s]\n", pQryInvestUnit->InvestUnitID);
+		LOG("BrokerID [%s]", pQryInvestUnit->BrokerID);
+		LOG("InvestorID [%s]", pQryInvestUnit->InvestorID);
+		LOG("InvestUnitID [%s]", pQryInvestUnit->InvestUnitID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryInvestUnit>\n");
 
 	return m_pApi->ReqQryInvestUnit(pQryInvestUnit, nRequestID);
@@ -1626,12 +1612,12 @@ int CTraderApi::ReqQryCombInstrumentGuard(CThostFtdcQryCombInstrumentGuardField*
 	LOG("<ReqQryCombInstrumentGuard>\n");
 	if (pQryCombInstrumentGuard)
 	{
-		LOG("\tBrokerID [%s]\n", pQryCombInstrumentGuard->BrokerID);
-		LOG("\treserve1 [%s]\n", pQryCombInstrumentGuard->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryCombInstrumentGuard->ExchangeID);
-		LOG("\tInstrumentID [%s]\n", pQryCombInstrumentGuard->InstrumentID);
+		LOG("BrokerID [%s]", pQryCombInstrumentGuard->BrokerID);
+		LOG("reserve1 [%s]", pQryCombInstrumentGuard->reserve1);
+		LOG("ExchangeID [%s]", pQryCombInstrumentGuard->ExchangeID);
+		LOG("InstrumentID [%s]", pQryCombInstrumentGuard->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryCombInstrumentGuard>\n");
 
 	return m_pApi->ReqQryCombInstrumentGuard(pQryCombInstrumentGuard, nRequestID);
@@ -1643,14 +1629,14 @@ int CTraderApi::ReqQryCombAction(CThostFtdcQryCombActionField* pQryCombAction, i
 	LOG("<ReqQryCombAction>\n");
 	if (pQryCombAction)
 	{
-		LOG("\tBrokerID [%s]\n", pQryCombAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryCombAction->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryCombAction->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryCombAction->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryCombAction->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryCombAction->InstrumentID);
+		LOG("BrokerID [%s]", pQryCombAction->BrokerID);
+		LOG("InvestorID [%s]", pQryCombAction->InvestorID);
+		LOG("reserve1 [%s]", pQryCombAction->reserve1);
+		LOG("ExchangeID [%s]", pQryCombAction->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryCombAction->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryCombAction->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryCombAction>\n");
 
 	return m_pApi->ReqQryCombAction(pQryCombAction, nRequestID);
@@ -1662,12 +1648,12 @@ int CTraderApi::ReqQryTransferSerial(CThostFtdcQryTransferSerialField* pQryTrans
 	LOG("<ReqQryTransferSerial>\n");
 	if (pQryTransferSerial)
 	{
-		LOG("\tBrokerID [%s]\n", pQryTransferSerial->BrokerID);
-		LOG("\tAccountID [%s]\n", pQryTransferSerial->AccountID);
-		LOG("\tBankID [%s]\n", pQryTransferSerial->BankID);
-		LOG("\tCurrencyID [%s]\n", pQryTransferSerial->CurrencyID);
+		LOG("BrokerID [%s]", pQryTransferSerial->BrokerID);
+		LOG("AccountID [%s]", pQryTransferSerial->AccountID);
+		LOG("BankID [%s]", pQryTransferSerial->BankID);
+		LOG("CurrencyID [%s]", pQryTransferSerial->CurrencyID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryTransferSerial>\n");
 
 	return m_pApi->ReqQryTransferSerial(pQryTransferSerial, nRequestID);
@@ -1679,13 +1665,13 @@ int CTraderApi::ReqQryAccountregister(CThostFtdcQryAccountregisterField* pQryAcc
 	LOG("<ReqQryAccountregister>\n");
 	if (pQryAccountregister)
 	{
-		LOG("\tBrokerID [%s]\n", pQryAccountregister->BrokerID);
-		LOG("\tAccountID [%s]\n", pQryAccountregister->AccountID);
-		LOG("\tBankID [%s]\n", pQryAccountregister->BankID);
-		LOG("\tBankBranchID [%s]\n", pQryAccountregister->BankBranchID);
-		LOG("\tCurrencyID [%s]\n", pQryAccountregister->CurrencyID);
+		LOG("BrokerID [%s]", pQryAccountregister->BrokerID);
+		LOG("AccountID [%s]", pQryAccountregister->AccountID);
+		LOG("BankID [%s]", pQryAccountregister->BankID);
+		LOG("BankBranchID [%s]", pQryAccountregister->BankBranchID);
+		LOG("CurrencyID [%s]", pQryAccountregister->CurrencyID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryAccountregister>\n");
 
 	return m_pApi->ReqQryAccountregister(pQryAccountregister, nRequestID);
@@ -1697,11 +1683,11 @@ int CTraderApi::ReqQryContractBank(CThostFtdcQryContractBankField* pQryContractB
 	LOG("<ReqQryContractBank>\n");
 	if (pQryContractBank)
 	{
-		LOG("\tBrokerID [%s]\n", pQryContractBank->BrokerID);
-		LOG("\tBankID [%s]\n", pQryContractBank->BankID);
-		LOG("\tBankBrchID [%s]\n", pQryContractBank->BankBrchID);
+		LOG("BrokerID [%s]", pQryContractBank->BrokerID);
+		LOG("BankID [%s]", pQryContractBank->BankID);
+		LOG("BankBrchID [%s]", pQryContractBank->BankBrchID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryContractBank>\n");
 
 	return m_pApi->ReqQryContractBank(pQryContractBank, nRequestID);
@@ -1713,14 +1699,14 @@ int CTraderApi::ReqQryParkedOrder(CThostFtdcQryParkedOrderField* pQryParkedOrder
 	LOG("<ReqQryParkedOrder>\n");
 	if (pQryParkedOrder)
 	{
-		LOG("\tBrokerID [%s]\n", pQryParkedOrder->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryParkedOrder->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryParkedOrder->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryParkedOrder->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryParkedOrder->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryParkedOrder->InstrumentID);
+		LOG("BrokerID [%s]", pQryParkedOrder->BrokerID);
+		LOG("InvestorID [%s]", pQryParkedOrder->InvestorID);
+		LOG("reserve1 [%s]", pQryParkedOrder->reserve1);
+		LOG("ExchangeID [%s]", pQryParkedOrder->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryParkedOrder->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryParkedOrder->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryParkedOrder>\n");
 
 	return m_pApi->ReqQryParkedOrder(pQryParkedOrder, nRequestID);
@@ -1732,14 +1718,14 @@ int CTraderApi::ReqQryParkedOrderAction(CThostFtdcQryParkedOrderActionField* pQr
 	LOG("<ReqQryParkedOrderAction>\n");
 	if (pQryParkedOrderAction)
 	{
-		LOG("\tBrokerID [%s]\n", pQryParkedOrderAction->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryParkedOrderAction->InvestorID);
-		LOG("\treserve1 [%s]\n", pQryParkedOrderAction->reserve1);
-		LOG("\tExchangeID [%s]\n", pQryParkedOrderAction->ExchangeID);
-		LOG("\tInvestUnitID [%s]\n", pQryParkedOrderAction->InvestUnitID);
-		LOG("\tInstrumentID [%s]\n", pQryParkedOrderAction->InstrumentID);
+		LOG("BrokerID [%s]", pQryParkedOrderAction->BrokerID);
+		LOG("InvestorID [%s]", pQryParkedOrderAction->InvestorID);
+		LOG("reserve1 [%s]", pQryParkedOrderAction->reserve1);
+		LOG("ExchangeID [%s]", pQryParkedOrderAction->ExchangeID);
+		LOG("InvestUnitID [%s]", pQryParkedOrderAction->InvestUnitID);
+		LOG("InstrumentID [%s]", pQryParkedOrderAction->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryParkedOrderAction>\n");
 
 	return m_pApi->ReqQryParkedOrderAction(pQryParkedOrderAction, nRequestID);
@@ -1751,11 +1737,11 @@ int CTraderApi::ReqQryTradingNotice(CThostFtdcQryTradingNoticeField* pQryTrading
 	LOG("<ReqQryTradingNotice>\n");
 	if (pQryTradingNotice)
 	{
-		LOG("\tBrokerID [%s]\n", pQryTradingNotice->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryTradingNotice->InvestorID);
-		LOG("\tInvestUnitID [%s]\n", pQryTradingNotice->InvestUnitID);
+		LOG("BrokerID [%s]", pQryTradingNotice->BrokerID);
+		LOG("InvestorID [%s]", pQryTradingNotice->InvestorID);
+		LOG("InvestUnitID [%s]", pQryTradingNotice->InvestUnitID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryTradingNotice>\n");
 
 	return m_pApi->ReqQryTradingNotice(pQryTradingNotice, nRequestID);
@@ -1767,12 +1753,12 @@ int CTraderApi::ReqQryBrokerTradingParams(CThostFtdcQryBrokerTradingParamsField*
 	LOG("<ReqQryBrokerTradingParams>\n");
 	if (pQryBrokerTradingParams)
 	{
-		LOG("\tBrokerID [%s]\n", pQryBrokerTradingParams->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryBrokerTradingParams->InvestorID);
-		LOG("\tCurrencyID [%s]\n", pQryBrokerTradingParams->CurrencyID);
-		LOG("\tAccountID [%s]\n", pQryBrokerTradingParams->AccountID);
+		LOG("BrokerID [%s]", pQryBrokerTradingParams->BrokerID);
+		LOG("InvestorID [%s]", pQryBrokerTradingParams->InvestorID);
+		LOG("CurrencyID [%s]", pQryBrokerTradingParams->CurrencyID);
+		LOG("AccountID [%s]", pQryBrokerTradingParams->AccountID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryBrokerTradingParams>\n");
 
 	return m_pApi->ReqQryBrokerTradingParams(pQryBrokerTradingParams, nRequestID);
@@ -1784,12 +1770,12 @@ int CTraderApi::ReqQryBrokerTradingAlgos(CThostFtdcQryBrokerTradingAlgosField* p
 	LOG("<ReqQryBrokerTradingAlgos>\n");
 	if (pQryBrokerTradingAlgos)
 	{
-		LOG("\tBrokerID [%s]\n", pQryBrokerTradingAlgos->BrokerID);
-		LOG("\tExchangeID [%s]\n", pQryBrokerTradingAlgos->ExchangeID);
-		LOG("\treserve1 [%s]\n", pQryBrokerTradingAlgos->reserve1);
-		LOG("\tInstrumentID [%s]\n", pQryBrokerTradingAlgos->InstrumentID);
+		LOG("BrokerID [%s]", pQryBrokerTradingAlgos->BrokerID);
+		LOG("ExchangeID [%s]", pQryBrokerTradingAlgos->ExchangeID);
+		LOG("reserve1 [%s]", pQryBrokerTradingAlgos->reserve1);
+		LOG("InstrumentID [%s]", pQryBrokerTradingAlgos->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryBrokerTradingAlgos>\n");
 
 	return m_pApi->ReqQryBrokerTradingAlgos(pQryBrokerTradingAlgos, nRequestID);
@@ -1801,11 +1787,11 @@ int CTraderApi::ReqQueryCFMMCTradingAccountToken(CThostFtdcQueryCFMMCTradingAcco
 	LOG("<ReqQueryCFMMCTradingAccountToken>\n");
 	if (pQueryCFMMCTradingAccountToken)
 	{
-		LOG("\tBrokerID [%s]\n", pQueryCFMMCTradingAccountToken->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQueryCFMMCTradingAccountToken->InvestorID);
-		LOG("\tInvestUnitID [%s]\n", pQueryCFMMCTradingAccountToken->InvestUnitID);
+		LOG("BrokerID [%s]", pQueryCFMMCTradingAccountToken->BrokerID);
+		LOG("InvestorID [%s]", pQueryCFMMCTradingAccountToken->InvestorID);
+		LOG("InvestUnitID [%s]", pQueryCFMMCTradingAccountToken->InvestUnitID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQueryCFMMCTradingAccountToken>\n");
 
 	return m_pApi->ReqQueryCFMMCTradingAccountToken(pQueryCFMMCTradingAccountToken, nRequestID);
@@ -1817,52 +1803,52 @@ int CTraderApi::ReqFromBankToFutureByFuture(CThostFtdcReqTransferField* pReqTran
 	LOG("<ReqFromBankToFutureByFuture>\n");
 	if (pReqTransfer)
 	{
-		LOG("\tTradeCode [%s]\n", pReqTransfer->TradeCode);
-		LOG("\tBankID [%s]\n", pReqTransfer->BankID);
-		LOG("\tBankBranchID [%s]\n", pReqTransfer->BankBranchID);
-		LOG("\tBrokerID [%s]\n", pReqTransfer->BrokerID);
-		LOG("\tBrokerBranchID [%s]\n", pReqTransfer->BrokerBranchID);
-		LOG("\tTradeDate [%s]\n", pReqTransfer->TradeDate);
-		LOG("\tTradeTime [%s]\n", pReqTransfer->TradeTime);
-		LOG("\tBankSerial [%s]\n", pReqTransfer->BankSerial);
-		LOG("\tTradingDay [%s]\n", pReqTransfer->TradingDay);
-		LOG("\tCustomerName [%s]\n", pReqTransfer->CustomerName);
-		LOG("\tIdentifiedCardNo [%s]\n", pReqTransfer->IdentifiedCardNo);
-		LOG("\tBankAccount [%s]\n", pReqTransfer->BankAccount);
-		LOG("\tBankPassWord [%s]\n", pReqTransfer->BankPassWord);
-		LOG("\tAccountID [%s]\n", pReqTransfer->AccountID);
-		LOG("\tPassword [%s]\n", pReqTransfer->Password);
-		LOG("\tUserID [%s]\n", pReqTransfer->UserID);
-		LOG("\tCurrencyID [%s]\n", pReqTransfer->CurrencyID);
-		LOG("\tMessage [%s]\n", pReqTransfer->Message);
-		LOG("\tDigest [%s]\n", pReqTransfer->Digest);
-		LOG("\tDeviceID [%s]\n", pReqTransfer->DeviceID);
-		LOG("\tBrokerIDByBank [%s]\n", pReqTransfer->BrokerIDByBank);
-		LOG("\tBankSecuAcc [%s]\n", pReqTransfer->BankSecuAcc);
-		LOG("\tOperNo [%s]\n", pReqTransfer->OperNo);
-		LOG("\tLongCustomerName [%s]\n", pReqTransfer->LongCustomerName);
-		LOG("\tPlateSerial [%d]\n", pReqTransfer->PlateSerial);
-		LOG("\tSessionID [%d]\n", pReqTransfer->SessionID);
-		LOG("\tInstallID [%d]\n", pReqTransfer->InstallID);
-		LOG("\tFutureSerial [%d]\n", pReqTransfer->FutureSerial);
-		LOG("\tRequestID [%d]\n", pReqTransfer->RequestID);
-		LOG("\tTID [%d]\n", pReqTransfer->TID);
-		LOG("\tLastFragment [%c]\n", pReqTransfer->LastFragment);
-		LOG("\tIdCardType [%c]\n", pReqTransfer->IdCardType);
-		LOG("\tCustType [%c]\n", pReqTransfer->CustType);
-		LOG("\tVerifyCertNoFlag [%c]\n", pReqTransfer->VerifyCertNoFlag);
-		LOG("\tFeePayFlag [%c]\n", pReqTransfer->FeePayFlag);
-		LOG("\tBankAccType [%c]\n", pReqTransfer->BankAccType);
-		LOG("\tBankSecuAccType [%c]\n", pReqTransfer->BankSecuAccType);
-		LOG("\tBankPwdFlag [%c]\n", pReqTransfer->BankPwdFlag);
-		LOG("\tSecuPwdFlag [%c]\n", pReqTransfer->SecuPwdFlag);
-		LOG("\tTransferStatus [%c]\n", pReqTransfer->TransferStatus);
-		LOG("\tTradeAmount [%.8lf]\n", pReqTransfer->TradeAmount);
-		LOG("\tFutureFetchAmount [%.8lf]\n", pReqTransfer->FutureFetchAmount);
-		LOG("\tCustFee [%.8lf]\n", pReqTransfer->CustFee);
-		LOG("\tBrokerFee [%.8lf]\n", pReqTransfer->BrokerFee);
+		LOG("TradeCode [%s]", pReqTransfer->TradeCode);
+		LOG("BankID [%s]", pReqTransfer->BankID);
+		LOG("BankBranchID [%s]", pReqTransfer->BankBranchID);
+		LOG("BrokerID [%s]", pReqTransfer->BrokerID);
+		LOG("BrokerBranchID [%s]", pReqTransfer->BrokerBranchID);
+		LOG("TradeDate [%s]", pReqTransfer->TradeDate);
+		LOG("TradeTime [%s]", pReqTransfer->TradeTime);
+		LOG("BankSerial [%s]", pReqTransfer->BankSerial);
+		LOG("TradingDay [%s]", pReqTransfer->TradingDay);
+		LOG("CustomerName [%s]", pReqTransfer->CustomerName);
+		LOG("IdentifiedCardNo [%s]", pReqTransfer->IdentifiedCardNo);
+		LOG("BankAccount [%s]", pReqTransfer->BankAccount);
+		LOG("BankPassWord [%s]", pReqTransfer->BankPassWord);
+		LOG("AccountID [%s]", pReqTransfer->AccountID);
+		LOG("Password [%s]", pReqTransfer->Password);
+		LOG("UserID [%s]", pReqTransfer->UserID);
+		LOG("CurrencyID [%s]", pReqTransfer->CurrencyID);
+		LOG("Message [%s]", pReqTransfer->Message);
+		LOG("Digest [%s]", pReqTransfer->Digest);
+		LOG("DeviceID [%s]", pReqTransfer->DeviceID);
+		LOG("BrokerIDByBank [%s]", pReqTransfer->BrokerIDByBank);
+		LOG("BankSecuAcc [%s]", pReqTransfer->BankSecuAcc);
+		LOG("OperNo [%s]", pReqTransfer->OperNo);
+		LOG("LongCustomerName [%s]", pReqTransfer->LongCustomerName);
+		LOG("PlateSerial [%d]", pReqTransfer->PlateSerial);
+		LOG("SessionID [%d]", pReqTransfer->SessionID);
+		LOG("InstallID [%d]", pReqTransfer->InstallID);
+		LOG("FutureSerial [%d]", pReqTransfer->FutureSerial);
+		LOG("RequestID [%d]", pReqTransfer->RequestID);
+		LOG("TID [%d]", pReqTransfer->TID);
+		LOG("LastFragment [%c]", pReqTransfer->LastFragment);
+		LOG("IdCardType [%c]", pReqTransfer->IdCardType);
+		LOG("CustType [%c]", pReqTransfer->CustType);
+		LOG("VerifyCertNoFlag [%c]", pReqTransfer->VerifyCertNoFlag);
+		LOG("FeePayFlag [%c]", pReqTransfer->FeePayFlag);
+		LOG("BankAccType [%c]", pReqTransfer->BankAccType);
+		LOG("BankSecuAccType [%c]", pReqTransfer->BankSecuAccType);
+		LOG("BankPwdFlag [%c]", pReqTransfer->BankPwdFlag);
+		LOG("SecuPwdFlag [%c]", pReqTransfer->SecuPwdFlag);
+		LOG("TransferStatus [%c]", pReqTransfer->TransferStatus);
+		LOG("TradeAmount [%.8lf]", pReqTransfer->TradeAmount);
+		LOG("FutureFetchAmount [%.8lf]", pReqTransfer->FutureFetchAmount);
+		LOG("CustFee [%.8lf]", pReqTransfer->CustFee);
+		LOG("BrokerFee [%.8lf]", pReqTransfer->BrokerFee);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqFromBankToFutureByFuture>\n");
 
 	return m_pApi->ReqFromBankToFutureByFuture(pReqTransfer, nRequestID);
@@ -1874,52 +1860,52 @@ int CTraderApi::ReqFromFutureToBankByFuture(CThostFtdcReqTransferField* pReqTran
 	LOG("<ReqFromFutureToBankByFuture>\n");
 	if (pReqTransfer)
 	{
-		LOG("\tTradeCode [%s]\n", pReqTransfer->TradeCode);
-		LOG("\tBankID [%s]\n", pReqTransfer->BankID);
-		LOG("\tBankBranchID [%s]\n", pReqTransfer->BankBranchID);
-		LOG("\tBrokerID [%s]\n", pReqTransfer->BrokerID);
-		LOG("\tBrokerBranchID [%s]\n", pReqTransfer->BrokerBranchID);
-		LOG("\tTradeDate [%s]\n", pReqTransfer->TradeDate);
-		LOG("\tTradeTime [%s]\n", pReqTransfer->TradeTime);
-		LOG("\tBankSerial [%s]\n", pReqTransfer->BankSerial);
-		LOG("\tTradingDay [%s]\n", pReqTransfer->TradingDay);
-		LOG("\tCustomerName [%s]\n", pReqTransfer->CustomerName);
-		LOG("\tIdentifiedCardNo [%s]\n", pReqTransfer->IdentifiedCardNo);
-		LOG("\tBankAccount [%s]\n", pReqTransfer->BankAccount);
-		LOG("\tBankPassWord [%s]\n", pReqTransfer->BankPassWord);
-		LOG("\tAccountID [%s]\n", pReqTransfer->AccountID);
-		LOG("\tPassword [%s]\n", pReqTransfer->Password);
-		LOG("\tUserID [%s]\n", pReqTransfer->UserID);
-		LOG("\tCurrencyID [%s]\n", pReqTransfer->CurrencyID);
-		LOG("\tMessage [%s]\n", pReqTransfer->Message);
-		LOG("\tDigest [%s]\n", pReqTransfer->Digest);
-		LOG("\tDeviceID [%s]\n", pReqTransfer->DeviceID);
-		LOG("\tBrokerIDByBank [%s]\n", pReqTransfer->BrokerIDByBank);
-		LOG("\tBankSecuAcc [%s]\n", pReqTransfer->BankSecuAcc);
-		LOG("\tOperNo [%s]\n", pReqTransfer->OperNo);
-		LOG("\tLongCustomerName [%s]\n", pReqTransfer->LongCustomerName);
-		LOG("\tPlateSerial [%d]\n", pReqTransfer->PlateSerial);
-		LOG("\tSessionID [%d]\n", pReqTransfer->SessionID);
-		LOG("\tInstallID [%d]\n", pReqTransfer->InstallID);
-		LOG("\tFutureSerial [%d]\n", pReqTransfer->FutureSerial);
-		LOG("\tRequestID [%d]\n", pReqTransfer->RequestID);
-		LOG("\tTID [%d]\n", pReqTransfer->TID);
-		LOG("\tLastFragment [%c]\n", pReqTransfer->LastFragment);
-		LOG("\tIdCardType [%c]\n", pReqTransfer->IdCardType);
-		LOG("\tCustType [%c]\n", pReqTransfer->CustType);
-		LOG("\tVerifyCertNoFlag [%c]\n", pReqTransfer->VerifyCertNoFlag);
-		LOG("\tFeePayFlag [%c]\n", pReqTransfer->FeePayFlag);
-		LOG("\tBankAccType [%c]\n", pReqTransfer->BankAccType);
-		LOG("\tBankSecuAccType [%c]\n", pReqTransfer->BankSecuAccType);
-		LOG("\tBankPwdFlag [%c]\n", pReqTransfer->BankPwdFlag);
-		LOG("\tSecuPwdFlag [%c]\n", pReqTransfer->SecuPwdFlag);
-		LOG("\tTransferStatus [%c]\n", pReqTransfer->TransferStatus);
-		LOG("\tTradeAmount [%.8lf]\n", pReqTransfer->TradeAmount);
-		LOG("\tFutureFetchAmount [%.8lf]\n", pReqTransfer->FutureFetchAmount);
-		LOG("\tCustFee [%.8lf]\n", pReqTransfer->CustFee);
-		LOG("\tBrokerFee [%.8lf]\n", pReqTransfer->BrokerFee);
+		LOG("TradeCode [%s]", pReqTransfer->TradeCode);
+		LOG("BankID [%s]", pReqTransfer->BankID);
+		LOG("BankBranchID [%s]", pReqTransfer->BankBranchID);
+		LOG("BrokerID [%s]", pReqTransfer->BrokerID);
+		LOG("BrokerBranchID [%s]", pReqTransfer->BrokerBranchID);
+		LOG("TradeDate [%s]", pReqTransfer->TradeDate);
+		LOG("TradeTime [%s]", pReqTransfer->TradeTime);
+		LOG("BankSerial [%s]", pReqTransfer->BankSerial);
+		LOG("TradingDay [%s]", pReqTransfer->TradingDay);
+		LOG("CustomerName [%s]", pReqTransfer->CustomerName);
+		LOG("IdentifiedCardNo [%s]", pReqTransfer->IdentifiedCardNo);
+		LOG("BankAccount [%s]", pReqTransfer->BankAccount);
+		LOG("BankPassWord [%s]", pReqTransfer->BankPassWord);
+		LOG("AccountID [%s]", pReqTransfer->AccountID);
+		LOG("Password [%s]", pReqTransfer->Password);
+		LOG("UserID [%s]", pReqTransfer->UserID);
+		LOG("CurrencyID [%s]", pReqTransfer->CurrencyID);
+		LOG("Message [%s]", pReqTransfer->Message);
+		LOG("Digest [%s]", pReqTransfer->Digest);
+		LOG("DeviceID [%s]", pReqTransfer->DeviceID);
+		LOG("BrokerIDByBank [%s]", pReqTransfer->BrokerIDByBank);
+		LOG("BankSecuAcc [%s]", pReqTransfer->BankSecuAcc);
+		LOG("OperNo [%s]", pReqTransfer->OperNo);
+		LOG("LongCustomerName [%s]", pReqTransfer->LongCustomerName);
+		LOG("PlateSerial [%d]", pReqTransfer->PlateSerial);
+		LOG("SessionID [%d]", pReqTransfer->SessionID);
+		LOG("InstallID [%d]", pReqTransfer->InstallID);
+		LOG("FutureSerial [%d]", pReqTransfer->FutureSerial);
+		LOG("RequestID [%d]", pReqTransfer->RequestID);
+		LOG("TID [%d]", pReqTransfer->TID);
+		LOG("LastFragment [%c]", pReqTransfer->LastFragment);
+		LOG("IdCardType [%c]", pReqTransfer->IdCardType);
+		LOG("CustType [%c]", pReqTransfer->CustType);
+		LOG("VerifyCertNoFlag [%c]", pReqTransfer->VerifyCertNoFlag);
+		LOG("FeePayFlag [%c]", pReqTransfer->FeePayFlag);
+		LOG("BankAccType [%c]", pReqTransfer->BankAccType);
+		LOG("BankSecuAccType [%c]", pReqTransfer->BankSecuAccType);
+		LOG("BankPwdFlag [%c]", pReqTransfer->BankPwdFlag);
+		LOG("SecuPwdFlag [%c]", pReqTransfer->SecuPwdFlag);
+		LOG("TransferStatus [%c]", pReqTransfer->TransferStatus);
+		LOG("TradeAmount [%.8lf]", pReqTransfer->TradeAmount);
+		LOG("FutureFetchAmount [%.8lf]", pReqTransfer->FutureFetchAmount);
+		LOG("CustFee [%.8lf]", pReqTransfer->CustFee);
+		LOG("BrokerFee [%.8lf]", pReqTransfer->BrokerFee);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqFromFutureToBankByFuture>\n");
 
 	return m_pApi->ReqFromFutureToBankByFuture(pReqTransfer, nRequestID);
@@ -1931,45 +1917,45 @@ int CTraderApi::ReqQueryBankAccountMoneyByFuture(CThostFtdcReqQueryAccountField*
 	LOG("<ReqQueryBankAccountMoneyByFuture>\n");
 	if (pReqQueryAccount)
 	{
-		LOG("\tTradeCode [%s]\n", pReqQueryAccount->TradeCode);
-		LOG("\tBankID [%s]\n", pReqQueryAccount->BankID);
-		LOG("\tBankBranchID [%s]\n", pReqQueryAccount->BankBranchID);
-		LOG("\tBrokerID [%s]\n", pReqQueryAccount->BrokerID);
-		LOG("\tBrokerBranchID [%s]\n", pReqQueryAccount->BrokerBranchID);
-		LOG("\tTradeDate [%s]\n", pReqQueryAccount->TradeDate);
-		LOG("\tTradeTime [%s]\n", pReqQueryAccount->TradeTime);
-		LOG("\tBankSerial [%s]\n", pReqQueryAccount->BankSerial);
-		LOG("\tTradingDay [%s]\n", pReqQueryAccount->TradingDay);
-		LOG("\tCustomerName [%s]\n", pReqQueryAccount->CustomerName);
-		LOG("\tIdentifiedCardNo [%s]\n", pReqQueryAccount->IdentifiedCardNo);
-		LOG("\tBankAccount [%s]\n", pReqQueryAccount->BankAccount);
-		LOG("\tBankPassWord [%s]\n", pReqQueryAccount->BankPassWord);
-		LOG("\tAccountID [%s]\n", pReqQueryAccount->AccountID);
-		LOG("\tPassword [%s]\n", pReqQueryAccount->Password);
-		LOG("\tUserID [%s]\n", pReqQueryAccount->UserID);
-		LOG("\tCurrencyID [%s]\n", pReqQueryAccount->CurrencyID);
-		LOG("\tDigest [%s]\n", pReqQueryAccount->Digest);
-		LOG("\tDeviceID [%s]\n", pReqQueryAccount->DeviceID);
-		LOG("\tBrokerIDByBank [%s]\n", pReqQueryAccount->BrokerIDByBank);
-		LOG("\tBankSecuAcc [%s]\n", pReqQueryAccount->BankSecuAcc);
-		LOG("\tOperNo [%s]\n", pReqQueryAccount->OperNo);
-		LOG("\tLongCustomerName [%s]\n", pReqQueryAccount->LongCustomerName);
-		LOG("\tPlateSerial [%d]\n", pReqQueryAccount->PlateSerial);
-		LOG("\tSessionID [%d]\n", pReqQueryAccount->SessionID);
-		LOG("\tFutureSerial [%d]\n", pReqQueryAccount->FutureSerial);
-		LOG("\tInstallID [%d]\n", pReqQueryAccount->InstallID);
-		LOG("\tRequestID [%d]\n", pReqQueryAccount->RequestID);
-		LOG("\tTID [%d]\n", pReqQueryAccount->TID);
-		LOG("\tLastFragment [%c]\n", pReqQueryAccount->LastFragment);
-		LOG("\tIdCardType [%c]\n", pReqQueryAccount->IdCardType);
-		LOG("\tCustType [%c]\n", pReqQueryAccount->CustType);
-		LOG("\tVerifyCertNoFlag [%c]\n", pReqQueryAccount->VerifyCertNoFlag);
-		LOG("\tBankAccType [%c]\n", pReqQueryAccount->BankAccType);
-		LOG("\tBankSecuAccType [%c]\n", pReqQueryAccount->BankSecuAccType);
-		LOG("\tBankPwdFlag [%c]\n", pReqQueryAccount->BankPwdFlag);
-		LOG("\tSecuPwdFlag [%c]\n", pReqQueryAccount->SecuPwdFlag);
+		LOG("TradeCode [%s]", pReqQueryAccount->TradeCode);
+		LOG("BankID [%s]", pReqQueryAccount->BankID);
+		LOG("BankBranchID [%s]", pReqQueryAccount->BankBranchID);
+		LOG("BrokerID [%s]", pReqQueryAccount->BrokerID);
+		LOG("BrokerBranchID [%s]", pReqQueryAccount->BrokerBranchID);
+		LOG("TradeDate [%s]", pReqQueryAccount->TradeDate);
+		LOG("TradeTime [%s]", pReqQueryAccount->TradeTime);
+		LOG("BankSerial [%s]", pReqQueryAccount->BankSerial);
+		LOG("TradingDay [%s]", pReqQueryAccount->TradingDay);
+		LOG("CustomerName [%s]", pReqQueryAccount->CustomerName);
+		LOG("IdentifiedCardNo [%s]", pReqQueryAccount->IdentifiedCardNo);
+		LOG("BankAccount [%s]", pReqQueryAccount->BankAccount);
+		LOG("BankPassWord [%s]", pReqQueryAccount->BankPassWord);
+		LOG("AccountID [%s]", pReqQueryAccount->AccountID);
+		LOG("Password [%s]", pReqQueryAccount->Password);
+		LOG("UserID [%s]", pReqQueryAccount->UserID);
+		LOG("CurrencyID [%s]", pReqQueryAccount->CurrencyID);
+		LOG("Digest [%s]", pReqQueryAccount->Digest);
+		LOG("DeviceID [%s]", pReqQueryAccount->DeviceID);
+		LOG("BrokerIDByBank [%s]", pReqQueryAccount->BrokerIDByBank);
+		LOG("BankSecuAcc [%s]", pReqQueryAccount->BankSecuAcc);
+		LOG("OperNo [%s]", pReqQueryAccount->OperNo);
+		LOG("LongCustomerName [%s]", pReqQueryAccount->LongCustomerName);
+		LOG("PlateSerial [%d]", pReqQueryAccount->PlateSerial);
+		LOG("SessionID [%d]", pReqQueryAccount->SessionID);
+		LOG("FutureSerial [%d]", pReqQueryAccount->FutureSerial);
+		LOG("InstallID [%d]", pReqQueryAccount->InstallID);
+		LOG("RequestID [%d]", pReqQueryAccount->RequestID);
+		LOG("TID [%d]", pReqQueryAccount->TID);
+		LOG("LastFragment [%c]", pReqQueryAccount->LastFragment);
+		LOG("IdCardType [%c]", pReqQueryAccount->IdCardType);
+		LOG("CustType [%c]", pReqQueryAccount->CustType);
+		LOG("VerifyCertNoFlag [%c]", pReqQueryAccount->VerifyCertNoFlag);
+		LOG("BankAccType [%c]", pReqQueryAccount->BankAccType);
+		LOG("BankSecuAccType [%c]", pReqQueryAccount->BankSecuAccType);
+		LOG("BankPwdFlag [%c]", pReqQueryAccount->BankPwdFlag);
+		LOG("SecuPwdFlag [%c]", pReqQueryAccount->SecuPwdFlag);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQueryBankAccountMoneyByFuture>\n");
 
 	return m_pApi->ReqQueryBankAccountMoneyByFuture(pReqQueryAccount, nRequestID);
@@ -1981,14 +1967,14 @@ int CTraderApi::ReqQryClassifiedInstrument(CThostFtdcQryClassifiedInstrumentFiel
 	LOG("<ReqQryClassifiedInstrument>\n");
 	if (pQryClassifiedInstrument)
 	{
-		LOG("\tInstrumentID [%s]\n", pQryClassifiedInstrument->InstrumentID);
-		LOG("\tExchangeID [%s]\n", pQryClassifiedInstrument->ExchangeID);
-		LOG("\tExchangeInstID [%s]\n", pQryClassifiedInstrument->ExchangeInstID);
-		LOG("\tProductID [%s]\n", pQryClassifiedInstrument->ProductID);
-		LOG("\tTradingType [%c]\n", pQryClassifiedInstrument->TradingType);
-		LOG("\tClassType [%c]\n", pQryClassifiedInstrument->ClassType);
+		LOG("InstrumentID [%s]", pQryClassifiedInstrument->InstrumentID);
+		LOG("ExchangeID [%s]", pQryClassifiedInstrument->ExchangeID);
+		LOG("ExchangeInstID [%s]", pQryClassifiedInstrument->ExchangeInstID);
+		LOG("ProductID [%s]", pQryClassifiedInstrument->ProductID);
+		LOG("TradingType [%c]", pQryClassifiedInstrument->TradingType);
+		LOG("ClassType [%c]", pQryClassifiedInstrument->ClassType);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryClassifiedInstrument>\n");
 
 	return m_pApi->ReqQryClassifiedInstrument(pQryClassifiedInstrument, nRequestID);
@@ -2000,10 +1986,10 @@ int CTraderApi::ReqQryCombPromotionParam(CThostFtdcQryCombPromotionParamField* p
 	LOG("<ReqQryCombPromotionParam>\n");
 	if (pQryCombPromotionParam)
 	{
-		LOG("\tExchangeID [%s]\n", pQryCombPromotionParam->ExchangeID);
-		LOG("\tInstrumentID [%s]\n", pQryCombPromotionParam->InstrumentID);
+		LOG("ExchangeID [%s]", pQryCombPromotionParam->ExchangeID);
+		LOG("InstrumentID [%s]", pQryCombPromotionParam->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryCombPromotionParam>\n");
 
 	return m_pApi->ReqQryCombPromotionParam(pQryCombPromotionParam, nRequestID);
@@ -2015,11 +2001,11 @@ int CTraderApi::ReqQryRiskSettleInvstPosition(CThostFtdcQryRiskSettleInvstPositi
 	LOG("<ReqQryRiskSettleInvstPosition>\n");
 	if (pQryRiskSettleInvstPosition)
 	{
-		LOG("\tBrokerID [%s]\n", pQryRiskSettleInvstPosition->BrokerID);
-		LOG("\tInvestorID [%s]\n", pQryRiskSettleInvstPosition->InvestorID);
-		LOG("\tInstrumentID [%s]\n", pQryRiskSettleInvstPosition->InstrumentID);
+		LOG("BrokerID [%s]", pQryRiskSettleInvstPosition->BrokerID);
+		LOG("InvestorID [%s]", pQryRiskSettleInvstPosition->InvestorID);
+		LOG("InstrumentID [%s]", pQryRiskSettleInvstPosition->InstrumentID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryRiskSettleInvstPosition>\n");
 
 	return m_pApi->ReqQryRiskSettleInvstPosition(pQryRiskSettleInvstPosition, nRequestID);
@@ -2031,9 +2017,9 @@ int CTraderApi::ReqQryRiskSettleProductStatus(CThostFtdcQryRiskSettleProductStat
 	LOG("<ReqQryRiskSettleProductStatus>\n");
 	if (pQryRiskSettleProductStatus)
 	{
-		LOG("\tProductID [%s]\n", pQryRiskSettleProductStatus->ProductID);
+		LOG("ProductID [%s]", pQryRiskSettleProductStatus->ProductID);
 	}
-	LOG("\tnRequestID [%d]\n", nRequestID);
+	LOG("nRequestID [%d]", nRequestID);
 	LOG("</ReqQryRiskSettleProductStatus>\n");
 
 	return m_pApi->ReqQryRiskSettleProductStatus(pQryRiskSettleProductStatus, nRequestID);

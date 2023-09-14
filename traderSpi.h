@@ -40,7 +40,8 @@ private:
 	TThostFtdcAppIDType	g_chAppID;
 	int FrontID = 0;
 	int SessionID = 0;
-	int Limitprice = 0;
+	double limitprice = 0;
+	double step = 0;
 	int nRequestID = 0;
 	int chioce_action = 0;
 	int OrderRef_num = 0;
@@ -51,7 +52,7 @@ public:
 	void ReqUserLogout();
 	void ReqSettlementInfoConfirm();
 	void ReqQrySettlementInfo();
-	void ReqOrderInsert_Ordinary();
+	void ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char combOffsetFlag, int price);
 	void ReqOrderAction_Ordinary();
 	void ReqQryTradingAccount();
 	void ReqQryInvestorPosition();
@@ -73,6 +74,8 @@ public:
 				strcpy(g_NewExecOrderSysID, "");
 				g_NewFrontID = 0;
 				g_NewSessionID = 0;
+				limitprice = atof(getConfig("config", "Limitprice").c_str());
+				step = atof(getConfig("config", "Step").c_str());
 		}
 	~CTraderSpi() {};
 
