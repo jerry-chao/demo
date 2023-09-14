@@ -1,17 +1,20 @@
 #include "stdafx.h"
-#include "main.h"
+#include "traderSpi.h"
+#include "traderApi.h"
+#include "DataCollect.h"
+FILE *logfile;
 
 int main()
 {
-    logfile = fopen("sys.log", "w");
+    logfile = fopen("sys.log", "a");
     string g_chFrontaddr = getConfig("config", "FrontAddr");
     cout << "g_chFrontaddr = " << g_chFrontaddr << "\n" << endl;
-    CTraderApi *pUserApi = new CTraderApi;
+    CTraderApi *pUserApi = new CTraderApi();
     pUserApi->CreateFtdcTraderApi(".\\flow\\");
-    LOG("\napi版本: \n%s",pUserApi->GetApiVersion());
-    LOG("\n采集库版本：\n%s",CTP_GetDataCollectApiVersion());
+    LOG("api Version: %s\n",pUserApi->GetApiVersion());
+    LOG("DataCollect Version: %s\n",CTP_GetDataCollectApiVersion());
     cout << endl;
-    CSimpleHandler sh(pUserApi);
+    CTraderSpi sh(pUserApi);
     pUserApi->RegisterSpi(&sh);
     pUserApi->SubscribePrivateTopic(THOST_TERT_QUICK);
     pUserApi->SubscribePublicTopic(THOST_TERT_QUICK);
@@ -50,14 +53,14 @@ int main()
     // sh.ReqQryInvestorPositionDetail();
 
     // request order 
-    cout << "request order " << endl;
-    cin.get();
-    sh.ReqOrderInsert_Ordinary();
+    // cout << "request order " << endl;
+    // cin.get();
+    // sh.ReqOrderInsert_Ordinary();
 
-    // cancel request order
-    cout << "cancel order" << endl;
-    cin.get();
-    sh.ReqOrderAction_Ordinary();
+    // // cancel request order
+    // cout << "cancel order" << endl;
+    // cin.get();
+    // sh.ReqOrderAction_Ordinary();
     
     cin.get();
     cout << "finish all test" << endl;

@@ -2,6 +2,7 @@
 #include  "ThostFtdcTraderApi.h"
 #include <vector>
 #include <string>
+#include <cstring>
 #include "define.h"
 #include "getconfig.h"
 #include <map>
@@ -12,8 +13,67 @@ using namespace std;
 
 class CTraderSpi : public CThostFtdcTraderSpi
 {
+private:
+	CThostFtdcTraderApi *m_pUserApi;
+	TThostFtdcBrokerIDType g_chBrokerID;
+	TThostFtdcUserIDType g_chUserID;
+	TThostFtdcPasswordType g_chPassword;
+	TThostFtdcExchangeIDType g_chExchangeID;
+	TThostFtdcInstrumentIDType	g_chInstrumentID;
+	TThostFtdcInvestorIDType g_chInvestorID;
+	TThostFtdcParkedOrderActionIDType	g_chParkedOrderActionID1;
+	TThostFtdcParkedOrderIDType	g_chParkedOrderID1;
+	TThostFtdcOrderRefType	g_chOrderRef;
+	TThostFtdcFrontIDType	g_chFrontID;
+	TThostFtdcSessionIDType	g_chSessionID;
+	TThostFtdcOrderSysIDType	g_chOrderSysID;
+	TThostFtdcPriceType	g_chStopPrice;
+	TThostFtdcOrderRefType	g_chQuoteRef;
+	TThostFtdcOrderRefType	g_NewExecOrderRef;
+	TThostFtdcExecOrderSysIDType	g_NewExecOrderSysID;
+	TThostFtdcFrontIDType	g_NewFrontID;
+	TThostFtdcSessionIDType	g_NewSessionID;
+	TThostFtdcOrderSysIDType	g_chOptionSelfCloseSysID;
+	TThostFtdcOrderRefType	g_chOptionSelfCloseRef;
+	TThostFtdcProductInfoType	g_chUserProductInfo;
+	TThostFtdcAuthCodeType	g_chAuthCode;
+	TThostFtdcAppIDType	g_chAppID;
+	int FrontID = 0;
+	int SessionID = 0;
+	int Limitprice = 0;
+	int nRequestID = 0;
+	int chioce_action = 0;
+	int OrderRef_num = 0;
+
 public:
-	CTraderSpi() {};
+	void ReqAuthenticate();
+	void ReqUserLogin();
+	void ReqUserLogout();
+	void ReqSettlementInfoConfirm();
+	void ReqQrySettlementInfo();
+	void ReqOrderInsert_Ordinary();
+	void ReqOrderAction_Ordinary();
+	void ReqQryTradingAccount();
+	void ReqQryInvestorPosition();
+	void ReqQryInvestorPositionDetail();
+
+public:
+	CTraderSpi(CThostFtdcTraderApi *pUserApi) :
+		m_pUserApi(pUserApi) {
+				strcpy(g_chBrokerID, getConfig("config", "BrokerID").c_str());
+				strcpy(g_chUserID, getConfig("config", "UserID").c_str());
+				strcpy(g_chPassword, getConfig("config", "Password").c_str());
+				strcpy(g_chInvestorID, getConfig("config", "InvestorID").c_str());
+				strcpy(g_chAuthCode, getConfig("config", "AuthCode").c_str());
+				strcpy(g_chAppID, getConfig("config", "AppID").c_str());
+				strcpy(g_chInstrumentID, getConfig("config", "InstrumentID").c_str());
+				strcpy(g_chExchangeID, getConfig("config", "ExchangeID").c_str());
+
+				strcpy(g_NewExecOrderRef, "");
+				strcpy(g_NewExecOrderSysID, "");
+				g_NewFrontID = 0;
+				g_NewSessionID = 0;
+		}
 	~CTraderSpi() {};
 
 public:

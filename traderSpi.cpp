@@ -1,17 +1,16 @@
 #include "stdafx.h"
 #include "traderSpi.h"
 #include <stdio.h>
+#include <cstring>
+
 void CTraderSpi::OnFrontConnected()
 {
-	LOG("<OnFrontConnected>\n");
-	LOG("</OnFrontConnected>\n");
+	LOG("<OnFrontConnected>\n");	
 };
 
 void CTraderSpi::OnFrontDisconnected(int nReason)
 {
-	LOG("<OnFrontDisconnected>\n");
-	LOG("\tnReason [%d]\n", nReason);
-	LOG("</OnFrontDisconnected>\n");
+	LOG("<OnFrontDisconnected> nReason [%d]\n", nReason);
 }
 
 void CTraderSpi::OnHeartBeatWarning(int nTimeLapse)
