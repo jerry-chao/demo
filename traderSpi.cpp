@@ -5,7 +5,7 @@
 
 void CTraderSpi::OnFrontConnected()
 {
-	LOG("[%s] <OnFrontConnected>\n", time_str);	
+	LOG("[%s] <OnFrontConnected>\n", time_str);
 	this->ReqAuthenticate();
 };
 
@@ -21,7 +21,7 @@ void CTraderSpi::OnHeartBeatWarning(int nTimeLapse)
 	LOG("</OnHeartBeatWarning> \n");
 }
 
-void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField* pRspAuthenticateField, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthenticateField, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("[%s] <OnRspAuthenticate> ", time_str);
 	if (pRspAuthenticateField)
@@ -43,7 +43,7 @@ void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField* pRspAuthentic
 	this->ReqUserLogin();
 };
 
-void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField* pRspUserLogin, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("[%s] <OnRspUserLogin> ", time_str);
 	if (pRspUserLogin)
@@ -72,10 +72,10 @@ void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField* pRspUserLogin, CTho
 	LOG("nRequestID [%d] ", nRequestID);
 	LOG("bIsLast [%d] ", bIsLast);
 	LOG("</OnRspUserLogin>\n");
-	this->ReqSettlementInfoConfirm();	
+	this->ReqSettlementInfoConfirm();
 };
 
-void CTraderSpi::OnRspUserLogout(CThostFtdcUserLogoutField* pUserLogout, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspUserLogout(CThostFtdcUserLogoutField *pUserLogout, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspUserLogout> ");
 	if (pUserLogout)
@@ -93,7 +93,7 @@ void CTraderSpi::OnRspUserLogout(CThostFtdcUserLogoutField* pUserLogout, CThostF
 	LOG("</OnRspUserLogout>\n");
 };
 
-void CTraderSpi::OnRspUserPasswordUpdate(CThostFtdcUserPasswordUpdateField* pUserPasswordUpdate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspUserPasswordUpdate(CThostFtdcUserPasswordUpdateField *pUserPasswordUpdate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspUserPasswordUpdate> ");
 	if (pUserPasswordUpdate)
@@ -113,7 +113,7 @@ void CTraderSpi::OnRspUserPasswordUpdate(CThostFtdcUserPasswordUpdateField* pUse
 	LOG("</OnRspUserPasswordUpdate>\n");
 };
 
-void CTraderSpi::OnRspTradingAccountPasswordUpdate(CThostFtdcTradingAccountPasswordUpdateField* pTradingAccountPasswordUpdate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspTradingAccountPasswordUpdate(CThostFtdcTradingAccountPasswordUpdateField *pTradingAccountPasswordUpdate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspTradingAccountPasswordUpdate> ");
 	if (pTradingAccountPasswordUpdate)
@@ -134,7 +134,7 @@ void CTraderSpi::OnRspTradingAccountPasswordUpdate(CThostFtdcTradingAccountPassw
 	LOG("</OnRspTradingAccountPasswordUpdate>\n");
 };
 
-void CTraderSpi::OnRspUserAuthMethod(CThostFtdcRspUserAuthMethodField* pRspUserAuthMethod, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspUserAuthMethod(CThostFtdcRspUserAuthMethodField *pRspUserAuthMethod, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspUserAuthMethod> ");
 	if (pRspUserAuthMethod)
@@ -151,7 +151,7 @@ void CTraderSpi::OnRspUserAuthMethod(CThostFtdcRspUserAuthMethodField* pRspUserA
 	LOG("</OnRspUserAuthMethod>\n");
 };
 
-void CTraderSpi::OnRspGenUserCaptcha(CThostFtdcRspGenUserCaptchaField* pRspGenUserCaptcha, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspGenUserCaptcha(CThostFtdcRspGenUserCaptchaField *pRspGenUserCaptcha, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspGenUserCaptcha> ");
 	if (pRspGenUserCaptcha)
@@ -171,7 +171,7 @@ void CTraderSpi::OnRspGenUserCaptcha(CThostFtdcRspGenUserCaptchaField* pRspGenUs
 	LOG("</OnRspGenUserCaptcha>\n");
 };
 
-void CTraderSpi::OnRspGenUserText(CThostFtdcRspGenUserTextField* pRspGenUserText, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspGenUserText(CThostFtdcRspGenUserTextField *pRspGenUserText, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspGenUserText> ");
 	if (pRspGenUserText)
@@ -188,7 +188,7 @@ void CTraderSpi::OnRspGenUserText(CThostFtdcRspGenUserTextField* pRspGenUserText
 	LOG("</OnRspGenUserText>\n");
 };
 
-void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField* pInputOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("[%s] <OnRspOrderInsert> ", time_str);
 	if (pInputOrder)
@@ -230,19 +230,22 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField* pInputOrder, CThost
 	{
 		LOG("ErrorMsg [%s] ", pRspInfo->ErrorMsg);
 		LOG("ErrorID [%d] ", pRspInfo->ErrorID);
-		if (pRspInfo->ErrorID == 50) {
+		if (pRspInfo->ErrorID == 50)
+		{
 			// sell again with old
 			auto it = strategys.find(nRequestID);
-			if (it != strategys.end()) {
+			if (it != strategys.end())
+			{
 				Strategy strategy = it->second;
-				if (strategy.today == true) {
+				if (strategy.today == true)
+				{
 					strategy.today = false;
 					int reqID = this->nRequestID++;
 					this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_Close, strategy.price, reqID);
 					strategys.erase(nRequestID);
 					strategys.insert(std::make_pair(reqID, strategy));
 				}
-			} 			
+			}
 		}
 	}
 	LOG("nRequestID [%d] ", nRequestID);
@@ -250,7 +253,7 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField* pInputOrder, CThost
 	LOG("</OnRspOrderInsert>\n");
 };
 
-void CTraderSpi::OnRspParkedOrderInsert(CThostFtdcParkedOrderField* pParkedOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspParkedOrderInsert(CThostFtdcParkedOrderField *pParkedOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspParkedOrderInsert> ");
 	if (pParkedOrder)
@@ -303,7 +306,7 @@ void CTraderSpi::OnRspParkedOrderInsert(CThostFtdcParkedOrderField* pParkedOrder
 	LOG("</OnRspParkedOrderInsert>\n");
 };
 
-void CTraderSpi::OnRspParkedOrderAction(CThostFtdcParkedOrderActionField* pParkedOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspParkedOrderAction(CThostFtdcParkedOrderActionField *pParkedOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspParkedOrderAction> ");
 	if (pParkedOrderAction)
@@ -343,7 +346,7 @@ void CTraderSpi::OnRspParkedOrderAction(CThostFtdcParkedOrderActionField* pParke
 	LOG("</OnRspParkedOrderAction>\n");
 };
 
-void CTraderSpi::OnRspOrderAction(CThostFtdcInputOrderActionField* pInputOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspOrderAction(CThostFtdcInputOrderActionField *pInputOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspOrderAction> ");
 	if (pInputOrderAction)
@@ -378,7 +381,7 @@ void CTraderSpi::OnRspOrderAction(CThostFtdcInputOrderActionField* pInputOrderAc
 	LOG("</OnRspOrderAction>\n");
 };
 
-void CTraderSpi::OnRspQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField* pQryMaxOrderVolume, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField *pQryMaxOrderVolume, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryMaxOrderVolume> ");
 	if (pQryMaxOrderVolume)
@@ -404,7 +407,7 @@ void CTraderSpi::OnRspQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField* pQryMa
 	LOG("</OnRspQryMaxOrderVolume>\n");
 };
 
-void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField* pSettlementInfoConfirm, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField *pSettlementInfoConfirm, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("[%s] <OnRspSettlementInfoConfirm> ", time_str);
 	if (pSettlementInfoConfirm)
@@ -426,21 +429,25 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
 	LOG("bIsLast [%d] ", bIsLast);
 	LOG("</OnRspSettlementInfoConfirm>\n");
 
-    // this->ReqQryInvestorPosition();
-    // this->ReqQryTradingAccount();
-    // this->ReqQryInvestorPositionDetail();
+	// this->ReqQryInvestorPosition();
+	// this->ReqQryTradingAccount();
+	// this->ReqQryInvestorPositionDetail();
 
 	// request sell
-	for (auto it = strategys.begin(); it != strategys.end(); ++it) {
-		if (it->second.isSell) {
+	for (auto it = strategys.begin(); it != strategys.end(); ++it)
+	{
+		if (it->second.isSell)
+		{
 			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
-		} else {
+		}
+		else
+		{
 			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
 		}
-    }
+	}
 };
 
-void CTraderSpi::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField* pRemoveParkedOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField *pRemoveParkedOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspRemoveParkedOrder> ");
 	if (pRemoveParkedOrder)
@@ -460,7 +467,7 @@ void CTraderSpi::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField* pRemov
 	LOG("</OnRspRemoveParkedOrder>\n");
 };
 
-void CTraderSpi::OnRspRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionField* pRemoveParkedOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionField *pRemoveParkedOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspRemoveParkedOrderAction> ");
 	if (pRemoveParkedOrderAction)
@@ -480,7 +487,7 @@ void CTraderSpi::OnRspRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionF
 	LOG("</OnRspRemoveParkedOrderAction>\n");
 };
 
-void CTraderSpi::OnRspExecOrderInsert(CThostFtdcInputExecOrderField* pInputExecOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspExecOrderInsert(CThostFtdcInputExecOrderField *pInputExecOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspExecOrderInsert> ");
 	if (pInputExecOrder)
@@ -519,7 +526,7 @@ void CTraderSpi::OnRspExecOrderInsert(CThostFtdcInputExecOrderField* pInputExecO
 	LOG("</OnRspExecOrderInsert>\n");
 };
 
-void CTraderSpi::OnRspExecOrderAction(CThostFtdcInputExecOrderActionField* pInputExecOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspExecOrderAction(CThostFtdcInputExecOrderActionField *pInputExecOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspExecOrderAction> ");
 	if (pInputExecOrderAction)
@@ -552,7 +559,7 @@ void CTraderSpi::OnRspExecOrderAction(CThostFtdcInputExecOrderActionField* pInpu
 	LOG("</OnRspExecOrderAction>\n");
 };
 
-void CTraderSpi::OnRspForQuoteInsert(CThostFtdcInputForQuoteField* pInputForQuote, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspForQuoteInsert(CThostFtdcInputForQuoteField *pInputForQuote, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspForQuoteInsert> ");
 	if (pInputForQuote)
@@ -579,7 +586,7 @@ void CTraderSpi::OnRspForQuoteInsert(CThostFtdcInputForQuoteField* pInputForQuot
 	LOG("</OnRspForQuoteInsert>\n");
 };
 
-void CTraderSpi::OnRspQuoteInsert(CThostFtdcInputQuoteField* pInputQuote, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQuoteInsert(CThostFtdcInputQuoteField *pInputQuote, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQuoteInsert> ");
 	if (pInputQuote)
@@ -621,7 +628,7 @@ void CTraderSpi::OnRspQuoteInsert(CThostFtdcInputQuoteField* pInputQuote, CThost
 	LOG("</OnRspQuoteInsert>\n");
 };
 
-void CTraderSpi::OnRspQuoteAction(CThostFtdcInputQuoteActionField* pInputQuoteAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQuoteAction(CThostFtdcInputQuoteActionField *pInputQuoteAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQuoteAction> ");
 	if (pInputQuoteAction)
@@ -655,7 +662,7 @@ void CTraderSpi::OnRspQuoteAction(CThostFtdcInputQuoteActionField* pInputQuoteAc
 	LOG("</OnRspQuoteAction>\n");
 };
 
-void CTraderSpi::OnRspBatchOrderAction(CThostFtdcInputBatchOrderActionField* pInputBatchOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspBatchOrderAction(CThostFtdcInputBatchOrderActionField *pInputBatchOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspBatchOrderAction> ");
 	if (pInputBatchOrderAction)
@@ -683,7 +690,7 @@ void CTraderSpi::OnRspBatchOrderAction(CThostFtdcInputBatchOrderActionField* pIn
 	LOG("</OnRspBatchOrderAction>\n");
 };
 
-void CTraderSpi::OnRspOptionSelfCloseInsert(CThostFtdcInputOptionSelfCloseField* pInputOptionSelfClose, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspOptionSelfCloseInsert(CThostFtdcInputOptionSelfCloseField *pInputOptionSelfClose, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspOptionSelfCloseInsert> ");
 	if (pInputOptionSelfClose)
@@ -718,7 +725,7 @@ void CTraderSpi::OnRspOptionSelfCloseInsert(CThostFtdcInputOptionSelfCloseField*
 	LOG("</OnRspOptionSelfCloseInsert>\n");
 };
 
-void CTraderSpi::OnRspOptionSelfCloseAction(CThostFtdcInputOptionSelfCloseActionField* pInputOptionSelfCloseAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspOptionSelfCloseAction(CThostFtdcInputOptionSelfCloseActionField *pInputOptionSelfCloseAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspOptionSelfCloseAction> ");
 	if (pInputOptionSelfCloseAction)
@@ -751,7 +758,7 @@ void CTraderSpi::OnRspOptionSelfCloseAction(CThostFtdcInputOptionSelfCloseAction
 	LOG("</OnRspOptionSelfCloseAction>\n");
 };
 
-void CTraderSpi::OnRspCombActionInsert(CThostFtdcInputCombActionField* pInputCombAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspCombActionInsert(CThostFtdcInputCombActionField *pInputCombAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspCombActionInsert> ");
 	if (pInputCombAction)
@@ -784,7 +791,7 @@ void CTraderSpi::OnRspCombActionInsert(CThostFtdcInputCombActionField* pInputCom
 	LOG("</OnRspCombActionInsert>\n");
 };
 
-void CTraderSpi::OnRspQryOrder(CThostFtdcOrderField* pOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryOrder(CThostFtdcOrderField *pOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryOrder> ");
 	if (pOrder)
@@ -866,7 +873,7 @@ void CTraderSpi::OnRspQryOrder(CThostFtdcOrderField* pOrder, CThostFtdcRspInfoFi
 	LOG("</OnRspQryOrder>\n");
 };
 
-void CTraderSpi::OnRspQryTrade(CThostFtdcTradeField* pTrade, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryTrade(CThostFtdcTradeField *pTrade, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryTrade> ");
 	if (pTrade)
@@ -915,7 +922,7 @@ void CTraderSpi::OnRspQryTrade(CThostFtdcTradeField* pTrade, CThostFtdcRspInfoFi
 	LOG("</OnRspQryTrade>\n");
 };
 
-void CTraderSpi::OnRspQryInvestorPosition(CThostFtdcInvestorPositionField* pInvestorPosition, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInvestorPosition(CThostFtdcInvestorPositionField *pInvestorPosition, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInvestorPosition> ");
 	if (pInvestorPosition)
@@ -981,7 +988,7 @@ void CTraderSpi::OnRspQryInvestorPosition(CThostFtdcInvestorPositionField* pInve
 	LOG("</OnRspQryInvestorPosition>\n");
 };
 
-void CTraderSpi::OnRspQryTradingAccount(CThostFtdcTradingAccountField* pTradingAccount, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryTradingAccount(CThostFtdcTradingAccountField *pTradingAccount, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryTradingAccount> ");
 	if (pTradingAccount)
@@ -1046,7 +1053,7 @@ void CTraderSpi::OnRspQryTradingAccount(CThostFtdcTradingAccountField* pTradingA
 	LOG("</OnRspQryTradingAccount>\n");
 };
 
-void CTraderSpi::OnRspQryInvestor(CThostFtdcInvestorField* pInvestor, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInvestor(CThostFtdcInvestorField *pInvestor, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInvestor> ");
 	if (pInvestor)
@@ -1077,7 +1084,7 @@ void CTraderSpi::OnRspQryInvestor(CThostFtdcInvestorField* pInvestor, CThostFtdc
 	LOG("</OnRspQryInvestor>\n");
 };
 
-void CTraderSpi::OnRspQryTradingCode(CThostFtdcTradingCodeField* pTradingCode, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryTradingCode(CThostFtdcTradingCodeField *pTradingCode, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryTradingCode> ");
 	if (pTradingCode)
@@ -1102,7 +1109,7 @@ void CTraderSpi::OnRspQryTradingCode(CThostFtdcTradingCodeField* pTradingCode, C
 	LOG("</OnRspQryTradingCode>\n");
 };
 
-void CTraderSpi::OnRspQryInstrumentMarginRate(CThostFtdcInstrumentMarginRateField* pInstrumentMarginRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInstrumentMarginRate(CThostFtdcInstrumentMarginRateField *pInstrumentMarginRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInstrumentMarginRate> ");
 	if (pInstrumentMarginRate)
@@ -1131,7 +1138,7 @@ void CTraderSpi::OnRspQryInstrumentMarginRate(CThostFtdcInstrumentMarginRateFiel
 	LOG("</OnRspQryInstrumentMarginRate>\n");
 };
 
-void CTraderSpi::OnRspQryInstrumentCommissionRate(CThostFtdcInstrumentCommissionRateField* pInstrumentCommissionRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInstrumentCommissionRate(CThostFtdcInstrumentCommissionRateField *pInstrumentCommissionRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInstrumentCommissionRate> ");
 	if (pInstrumentCommissionRate)
@@ -1161,7 +1168,7 @@ void CTraderSpi::OnRspQryInstrumentCommissionRate(CThostFtdcInstrumentCommission
 	LOG("</OnRspQryInstrumentCommissionRate>\n");
 };
 
-void CTraderSpi::OnRspQryExchange(CThostFtdcExchangeField* pExchange, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryExchange(CThostFtdcExchangeField *pExchange, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryExchange> ");
 	if (pExchange)
@@ -1180,7 +1187,7 @@ void CTraderSpi::OnRspQryExchange(CThostFtdcExchangeField* pExchange, CThostFtdc
 	LOG("</OnRspQryExchange>\n");
 };
 
-void CTraderSpi::OnRspQryProduct(CThostFtdcProductField* pProduct, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryProduct(CThostFtdcProductField *pProduct, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryProduct> ");
 	if (pProduct)
@@ -1217,7 +1224,7 @@ void CTraderSpi::OnRspQryProduct(CThostFtdcProductField* pProduct, CThostFtdcRsp
 	LOG("</OnRspQryProduct>\n");
 };
 
-void CTraderSpi::OnRspQryInstrument(CThostFtdcInstrumentField* pInstrument, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInstrument(CThostFtdcInstrumentField *pInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInstrument> ");
 	if (pInstrument)
@@ -1268,7 +1275,7 @@ void CTraderSpi::OnRspQryInstrument(CThostFtdcInstrumentField* pInstrument, CTho
 	LOG("</OnRspQryInstrument>\n");
 };
 
-void CTraderSpi::OnRspQryDepthMarketData(CThostFtdcDepthMarketDataField* pDepthMarketData, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryDepthMarketData(CThostFtdcDepthMarketDataField *pDepthMarketData, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryDepthMarketData> ");
 	if (pDepthMarketData)
@@ -1332,7 +1339,7 @@ void CTraderSpi::OnRspQryDepthMarketData(CThostFtdcDepthMarketDataField* pDepthM
 	LOG("</OnRspQryDepthMarketData>\n");
 };
 
-void CTraderSpi::OnRspQryTraderOffer(CThostFtdcTraderOfferField* pTraderOffer, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryTraderOffer(CThostFtdcTraderOfferField *pTraderOffer, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryTraderOffer> ");
 	if (pTraderOffer)
@@ -1368,7 +1375,7 @@ void CTraderSpi::OnRspQryTraderOffer(CThostFtdcTraderOfferField* pTraderOffer, C
 	LOG("</OnRspQryTraderOffer>\n");
 };
 
-void CTraderSpi::OnRspQrySettlementInfo(CThostFtdcSettlementInfoField* pSettlementInfo, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQrySettlementInfo(CThostFtdcSettlementInfoField *pSettlementInfo, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQrySettlementInfo> ");
 	if (pSettlementInfo)
@@ -1392,7 +1399,7 @@ void CTraderSpi::OnRspQrySettlementInfo(CThostFtdcSettlementInfoField* pSettleme
 	LOG("</OnRspQrySettlementInfo>\n");
 };
 
-void CTraderSpi::OnRspQryTransferBank(CThostFtdcTransferBankField* pTransferBank, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryTransferBank(CThostFtdcTransferBankField *pTransferBank, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryTransferBank> ");
 	if (pTransferBank)
@@ -1412,7 +1419,7 @@ void CTraderSpi::OnRspQryTransferBank(CThostFtdcTransferBankField* pTransferBank
 	LOG("</OnRspQryTransferBank>\n");
 };
 
-void CTraderSpi::OnRspQryInvestorPositionDetail(CThostFtdcInvestorPositionDetailField* pInvestorPositionDetail, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInvestorPositionDetail(CThostFtdcInvestorPositionDetailField *pInvestorPositionDetail, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInvestorPositionDetail> ");
 	if (pInvestorPositionDetail)
@@ -1459,7 +1466,7 @@ void CTraderSpi::OnRspQryInvestorPositionDetail(CThostFtdcInvestorPositionDetail
 	LOG("</OnRspQryInvestorPositionDetail>\n");
 };
 
-void CTraderSpi::OnRspQryNotice(CThostFtdcNoticeField* pNotice, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryNotice(CThostFtdcNoticeField *pNotice, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryNotice> ");
 	if (pNotice)
@@ -1478,7 +1485,7 @@ void CTraderSpi::OnRspQryNotice(CThostFtdcNoticeField* pNotice, CThostFtdcRspInf
 	LOG("</OnRspQryNotice>\n");
 };
 
-void CTraderSpi::OnRspQrySettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField* pSettlementInfoConfirm, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQrySettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField *pSettlementInfoConfirm, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQrySettlementInfoConfirm> ");
 	if (pSettlementInfoConfirm)
@@ -1501,7 +1508,7 @@ void CTraderSpi::OnRspQrySettlementInfoConfirm(CThostFtdcSettlementInfoConfirmFi
 	LOG("</OnRspQrySettlementInfoConfirm>\n");
 };
 
-void CTraderSpi::OnRspQryInvestorPositionCombineDetail(CThostFtdcInvestorPositionCombineDetailField* pInvestorPositionCombineDetail, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInvestorPositionCombineDetail(CThostFtdcInvestorPositionCombineDetailField *pInvestorPositionCombineDetail, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInvestorPositionCombineDetail> ");
 	if (pInvestorPositionCombineDetail)
@@ -1540,7 +1547,7 @@ void CTraderSpi::OnRspQryInvestorPositionCombineDetail(CThostFtdcInvestorPositio
 	LOG("</OnRspQryInvestorPositionCombineDetail>\n");
 };
 
-void CTraderSpi::OnRspQryCFMMCTradingAccountKey(CThostFtdcCFMMCTradingAccountKeyField* pCFMMCTradingAccountKey, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryCFMMCTradingAccountKey(CThostFtdcCFMMCTradingAccountKeyField *pCFMMCTradingAccountKey, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryCFMMCTradingAccountKey> ");
 	if (pCFMMCTradingAccountKey)
@@ -1561,7 +1568,7 @@ void CTraderSpi::OnRspQryCFMMCTradingAccountKey(CThostFtdcCFMMCTradingAccountKey
 	LOG("</OnRspQryCFMMCTradingAccountKey>\n");
 };
 
-void CTraderSpi::OnRspQryEWarrantOffset(CThostFtdcEWarrantOffsetField* pEWarrantOffset, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryEWarrantOffset(CThostFtdcEWarrantOffsetField *pEWarrantOffset, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryEWarrantOffset> ");
 	if (pEWarrantOffset)
@@ -1587,7 +1594,7 @@ void CTraderSpi::OnRspQryEWarrantOffset(CThostFtdcEWarrantOffsetField* pEWarrant
 	LOG("</OnRspQryEWarrantOffset>\n");
 };
 
-void CTraderSpi::OnRspQryInvestorProductGroupMargin(CThostFtdcInvestorProductGroupMarginField* pInvestorProductGroupMargin, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInvestorProductGroupMargin(CThostFtdcInvestorProductGroupMarginField *pInvestorProductGroupMargin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInvestorProductGroupMargin> ");
 	if (pInvestorProductGroupMargin)
@@ -1633,7 +1640,7 @@ void CTraderSpi::OnRspQryInvestorProductGroupMargin(CThostFtdcInvestorProductGro
 	LOG("</OnRspQryInvestorProductGroupMargin>\n");
 };
 
-void CTraderSpi::OnRspQryExchangeMarginRate(CThostFtdcExchangeMarginRateField* pExchangeMarginRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryExchangeMarginRate(CThostFtdcExchangeMarginRateField *pExchangeMarginRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryExchangeMarginRate> ");
 	if (pExchangeMarginRate)
@@ -1658,7 +1665,7 @@ void CTraderSpi::OnRspQryExchangeMarginRate(CThostFtdcExchangeMarginRateField* p
 	LOG("</OnRspQryExchangeMarginRate>\n");
 };
 
-void CTraderSpi::OnRspQryExchangeMarginRateAdjust(CThostFtdcExchangeMarginRateAdjustField* pExchangeMarginRateAdjust, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryExchangeMarginRateAdjust(CThostFtdcExchangeMarginRateAdjustField *pExchangeMarginRateAdjust, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryExchangeMarginRateAdjust> ");
 	if (pExchangeMarginRateAdjust)
@@ -1690,7 +1697,7 @@ void CTraderSpi::OnRspQryExchangeMarginRateAdjust(CThostFtdcExchangeMarginRateAd
 	LOG("</OnRspQryExchangeMarginRateAdjust>\n");
 };
 
-void CTraderSpi::OnRspQryExchangeRate(CThostFtdcExchangeRateField* pExchangeRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryExchangeRate(CThostFtdcExchangeRateField *pExchangeRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryExchangeRate> ");
 	if (pExchangeRate)
@@ -1711,7 +1718,7 @@ void CTraderSpi::OnRspQryExchangeRate(CThostFtdcExchangeRateField* pExchangeRate
 	LOG("</OnRspQryExchangeRate>\n");
 };
 
-void CTraderSpi::OnRspQrySecAgentACIDMap(CThostFtdcSecAgentACIDMapField* pSecAgentACIDMap, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQrySecAgentACIDMap(CThostFtdcSecAgentACIDMapField *pSecAgentACIDMap, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQrySecAgentACIDMap> ");
 	if (pSecAgentACIDMap)
@@ -1732,7 +1739,7 @@ void CTraderSpi::OnRspQrySecAgentACIDMap(CThostFtdcSecAgentACIDMapField* pSecAge
 	LOG("</OnRspQrySecAgentACIDMap>\n");
 };
 
-void CTraderSpi::OnRspQryProductExchRate(CThostFtdcProductExchRateField* pProductExchRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryProductExchRate(CThostFtdcProductExchRateField *pProductExchRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryProductExchRate> ");
 	if (pProductExchRate)
@@ -1753,7 +1760,7 @@ void CTraderSpi::OnRspQryProductExchRate(CThostFtdcProductExchRateField* pProduc
 	LOG("</OnRspQryProductExchRate>\n");
 };
 
-void CTraderSpi::OnRspQryProductGroup(CThostFtdcProductGroupField* pProductGroup, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryProductGroup(CThostFtdcProductGroupField *pProductGroup, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryProductGroup> ");
 	if (pProductGroup)
@@ -1774,7 +1781,7 @@ void CTraderSpi::OnRspQryProductGroup(CThostFtdcProductGroupField* pProductGroup
 	LOG("</OnRspQryProductGroup>\n");
 };
 
-void CTraderSpi::OnRspQryMMInstrumentCommissionRate(CThostFtdcMMInstrumentCommissionRateField* pMMInstrumentCommissionRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryMMInstrumentCommissionRate(CThostFtdcMMInstrumentCommissionRateField *pMMInstrumentCommissionRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryMMInstrumentCommissionRate> ");
 	if (pMMInstrumentCommissionRate)
@@ -1801,7 +1808,7 @@ void CTraderSpi::OnRspQryMMInstrumentCommissionRate(CThostFtdcMMInstrumentCommis
 	LOG("</OnRspQryMMInstrumentCommissionRate>\n");
 };
 
-void CTraderSpi::OnRspQryMMOptionInstrCommRate(CThostFtdcMMOptionInstrCommRateField* pMMOptionInstrCommRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryMMOptionInstrCommRate(CThostFtdcMMOptionInstrCommRateField *pMMOptionInstrCommRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryMMOptionInstrCommRate> ");
 	if (pMMOptionInstrCommRate)
@@ -1830,7 +1837,7 @@ void CTraderSpi::OnRspQryMMOptionInstrCommRate(CThostFtdcMMOptionInstrCommRateFi
 	LOG("</OnRspQryMMOptionInstrCommRate>\n");
 };
 
-void CTraderSpi::OnRspQryInstrumentOrderCommRate(CThostFtdcInstrumentOrderCommRateField* pInstrumentOrderCommRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInstrumentOrderCommRate(CThostFtdcInstrumentOrderCommRateField *pInstrumentOrderCommRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInstrumentOrderCommRate> ");
 	if (pInstrumentOrderCommRate)
@@ -1858,7 +1865,7 @@ void CTraderSpi::OnRspQryInstrumentOrderCommRate(CThostFtdcInstrumentOrderCommRa
 	LOG("</OnRspQryInstrumentOrderCommRate>\n");
 };
 
-void CTraderSpi::OnRspQrySecAgentTradingAccount(CThostFtdcTradingAccountField* pTradingAccount, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQrySecAgentTradingAccount(CThostFtdcTradingAccountField *pTradingAccount, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQrySecAgentTradingAccount> ");
 	if (pTradingAccount)
@@ -1923,7 +1930,7 @@ void CTraderSpi::OnRspQrySecAgentTradingAccount(CThostFtdcTradingAccountField* p
 	LOG("</OnRspQrySecAgentTradingAccount>\n");
 };
 
-void CTraderSpi::OnRspQrySecAgentCheckMode(CThostFtdcSecAgentCheckModeField* pSecAgentCheckMode, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQrySecAgentCheckMode(CThostFtdcSecAgentCheckModeField *pSecAgentCheckMode, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQrySecAgentCheckMode> ");
 	if (pSecAgentCheckMode)
@@ -1944,7 +1951,7 @@ void CTraderSpi::OnRspQrySecAgentCheckMode(CThostFtdcSecAgentCheckModeField* pSe
 	LOG("</OnRspQrySecAgentCheckMode>\n");
 };
 
-void CTraderSpi::OnRspQrySecAgentTradeInfo(CThostFtdcSecAgentTradeInfoField* pSecAgentTradeInfo, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQrySecAgentTradeInfo(CThostFtdcSecAgentTradeInfoField *pSecAgentTradeInfo, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQrySecAgentTradeInfo> ");
 	if (pSecAgentTradeInfo)
@@ -1964,7 +1971,7 @@ void CTraderSpi::OnRspQrySecAgentTradeInfo(CThostFtdcSecAgentTradeInfoField* pSe
 	LOG("</OnRspQrySecAgentTradeInfo>\n");
 };
 
-void CTraderSpi::OnRspQryOptionInstrTradeCost(CThostFtdcOptionInstrTradeCostField* pOptionInstrTradeCost, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryOptionInstrTradeCost(CThostFtdcOptionInstrTradeCostField *pOptionInstrTradeCost, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryOptionInstrTradeCost> ");
 	if (pOptionInstrTradeCost)
@@ -1992,7 +1999,7 @@ void CTraderSpi::OnRspQryOptionInstrTradeCost(CThostFtdcOptionInstrTradeCostFiel
 	LOG("</OnRspQryOptionInstrTradeCost>\n");
 };
 
-void CTraderSpi::OnRspQryOptionInstrCommRate(CThostFtdcOptionInstrCommRateField* pOptionInstrCommRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryOptionInstrCommRate(CThostFtdcOptionInstrCommRateField *pOptionInstrCommRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryOptionInstrCommRate> ");
 	if (pOptionInstrCommRate)
@@ -2023,7 +2030,7 @@ void CTraderSpi::OnRspQryOptionInstrCommRate(CThostFtdcOptionInstrCommRateField*
 	LOG("</OnRspQryOptionInstrCommRate>\n");
 };
 
-void CTraderSpi::OnRspQryExecOrder(CThostFtdcExecOrderField* pExecOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryExecOrder(CThostFtdcExecOrderField *pExecOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryExecOrder> ");
 	if (pExecOrder)
@@ -2086,7 +2093,7 @@ void CTraderSpi::OnRspQryExecOrder(CThostFtdcExecOrderField* pExecOrder, CThostF
 	LOG("</OnRspQryExecOrder>\n");
 };
 
-void CTraderSpi::OnRspQryForQuote(CThostFtdcForQuoteField* pForQuote, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryForQuote(CThostFtdcForQuoteField *pForQuote, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryForQuote> ");
 	if (pForQuote)
@@ -2128,7 +2135,7 @@ void CTraderSpi::OnRspQryForQuote(CThostFtdcForQuoteField* pForQuote, CThostFtdc
 	LOG("</OnRspQryForQuote>\n");
 };
 
-void CTraderSpi::OnRspQryQuote(CThostFtdcQuoteField* pQuote, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryQuote(CThostFtdcQuoteField *pQuote, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryQuote> ");
 	if (pQuote)
@@ -2198,7 +2205,7 @@ void CTraderSpi::OnRspQryQuote(CThostFtdcQuoteField* pQuote, CThostFtdcRspInfoFi
 	LOG("</OnRspQryQuote>\n");
 };
 
-void CTraderSpi::OnRspQryOptionSelfClose(CThostFtdcOptionSelfCloseField* pOptionSelfClose, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryOptionSelfClose(CThostFtdcOptionSelfCloseField *pOptionSelfClose, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryOptionSelfClose> ");
 	if (pOptionSelfClose)
@@ -2257,7 +2264,7 @@ void CTraderSpi::OnRspQryOptionSelfClose(CThostFtdcOptionSelfCloseField* pOption
 	LOG("</OnRspQryOptionSelfClose>\n");
 };
 
-void CTraderSpi::OnRspQryInvestUnit(CThostFtdcInvestUnitField* pInvestUnit, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryInvestUnit(CThostFtdcInvestUnitField *pInvestUnit, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryInvestUnit> ");
 	if (pInvestUnit)
@@ -2282,7 +2289,7 @@ void CTraderSpi::OnRspQryInvestUnit(CThostFtdcInvestUnitField* pInvestUnit, CTho
 	LOG("</OnRspQryInvestUnit>\n");
 };
 
-void CTraderSpi::OnRspQryCombInstrumentGuard(CThostFtdcCombInstrumentGuardField* pCombInstrumentGuard, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryCombInstrumentGuard(CThostFtdcCombInstrumentGuardField *pCombInstrumentGuard, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryCombInstrumentGuard> ");
 	if (pCombInstrumentGuard)
@@ -2303,7 +2310,7 @@ void CTraderSpi::OnRspQryCombInstrumentGuard(CThostFtdcCombInstrumentGuardField*
 	LOG("</OnRspQryCombInstrumentGuard>\n");
 };
 
-void CTraderSpi::OnRspQryCombAction(CThostFtdcCombActionField* pCombAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryCombAction(CThostFtdcCombActionField *pCombAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryCombAction> ");
 	if (pCombAction)
@@ -2352,7 +2359,7 @@ void CTraderSpi::OnRspQryCombAction(CThostFtdcCombActionField* pCombAction, CTho
 	LOG("</OnRspQryCombAction>\n");
 };
 
-void CTraderSpi::OnRspQryTransferSerial(CThostFtdcTransferSerialField* pTransferSerial, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryTransferSerial(CThostFtdcTransferSerialField *pTransferSerial, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryTransferSerial> ");
 	if (pTransferSerial)
@@ -2396,7 +2403,7 @@ void CTraderSpi::OnRspQryTransferSerial(CThostFtdcTransferSerialField* pTransfer
 	LOG("</OnRspQryTransferSerial>\n");
 };
 
-void CTraderSpi::OnRspQryAccountregister(CThostFtdcAccountregisterField* pAccountregister, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryAccountregister(CThostFtdcAccountregisterField *pAccountregister, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryAccountregister> ");
 	if (pAccountregister)
@@ -2430,7 +2437,7 @@ void CTraderSpi::OnRspQryAccountregister(CThostFtdcAccountregisterField* pAccoun
 	LOG("</OnRspQryAccountregister>\n");
 };
 
-void CTraderSpi::OnRspError(CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspError> ");
 	if (pRspInfo)
@@ -2442,11 +2449,12 @@ void CTraderSpi::OnRspError(CThostFtdcRspInfoField* pRspInfo, int nRequestID, bo
 	LOG("bIsLast [%d] ", bIsLast);
 	LOG("</OnRspError>\n");
 };
-void CTraderSpi::OnRtnOrder(CThostFtdcOrderField* pOrder)
+void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
 	LOG("[%s] <OnRtnOrder> ", time_str);
 	if (pOrder)
 	{
+		LOG("RequestID [%d] ", pOrder->RequestID);
 		LOG("BrokerID [%s] ", pOrder->BrokerID);
 		LOG("InvestorID [%s] ", pOrder->InvestorID);
 		LOG("reserve1 [%s] ", pOrder->reserve1);
@@ -2488,7 +2496,6 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField* pOrder)
 		LOG("VolumeTotalOriginal [%d] ", pOrder->VolumeTotalOriginal);
 		LOG("MinVolume [%d] ", pOrder->MinVolume);
 		LOG("IsAutoSuspend [%d] ", pOrder->IsAutoSuspend);
-		LOG("RequestID [%d] ", pOrder->RequestID);
 		LOG("InstallID [%d] ", pOrder->InstallID);
 		LOG("NotifySequence [%d] ", pOrder->NotifySequence);
 		LOG("SettlementID [%d] ", pOrder->SettlementID);
@@ -2514,12 +2521,25 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField* pOrder)
 		LOG("LimitPrice [%.8lf] ", pOrder->LimitPrice);
 		LOG("StopPrice [%.8lf] ", pOrder->StopPrice);
 	}
-	LOG("</OnRtnOrder>\n");	
+	LOG("</OnRtnOrder>\n");
+
+	if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing)
+	{
+		auto it = strategys.find(pOrder->RequestID);
+		if (it != strategys.end())
+		{
+			Strategy strategy = it->second;
+			auto strategy_id = atoi(pOrder->OrderSysID);
+			strcpy(strategy.orderSysID, pOrder->OrderSysID);
+			strategys.erase(pOrder->RequestID);
+			strategys.insert(std::make_pair(strategy_id, strategy));
+		}
+	}
 };
 
-void CTraderSpi::OnRtnTrade(CThostFtdcTradeField* pTrade)
+void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 {
-	LOG("<OnRtnTrade>");
+	LOG("[%s] <OnRtnTrade> ");
 	if (pTrade)
 	{
 		LOG("OnRtnTrade, BrokerID [%s] ", pTrade->BrokerID);
@@ -2557,8 +2577,29 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField* pTrade)
 		LOG("Price [%.8lf] ", pTrade->Price);
 	}
 	LOG("</OnRtnTrade>\n");
+	auto strategy_id = atoi(pTrade->OrderSysID);
+	auto it = strategys.find(strategy_id);
+	if (it != strategys.end())
+	{
+		Strategy strategy = it->second;
+		auto new_strategy_id = nRequestID++;
+		if (strategy.isSell)
+		{
+			strategy.price = strategy.price - strategy.step;
+			strategy.isSell = false;
+			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, new_strategy_id);
+		}
+		else
+		{
+			strategy.price = strategy.price + strategy.step;
+			strategy.isSell = true;
+			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, new_strategy_id);
+		}
+		strategys.erase(strategy_id);
+		strategys.insert(std::make_pair(new_strategy_id, strategy));
+	}
 };
-void CTraderSpi::OnErrRtnOrderInsert(CThostFtdcInputOrderField* pInputOrder, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("[%s] <OnErrRtnOrderInsert> ", time_str);
 	if (pInputOrder)
@@ -2603,7 +2644,7 @@ void CTraderSpi::OnErrRtnOrderInsert(CThostFtdcInputOrderField* pInputOrder, CTh
 	}
 	LOG("</OnErrRtnOrderInsert>\n");
 };
-void CTraderSpi::OnErrRtnOrderAction(CThostFtdcOrderActionField* pOrderAction, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnOrderAction(CThostFtdcOrderActionField *pOrderAction, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("[%s] <OnErrRtnOrderAction> ", time_str);
 	if (pOrderAction)
@@ -2647,7 +2688,7 @@ void CTraderSpi::OnErrRtnOrderAction(CThostFtdcOrderActionField* pOrderAction, C
 	}
 	LOG("</OnErrRtnOrderAction>\n");
 };
-void CTraderSpi::OnRtnInstrumentStatus(CThostFtdcInstrumentStatusField* pInstrumentStatus)
+void CTraderSpi::OnRtnInstrumentStatus(CThostFtdcInstrumentStatusField *pInstrumentStatus)
 {
 	LOG("[%s] <OnRtnInstrumentStatus> ", time_str);
 	if (pInstrumentStatus)
@@ -2665,7 +2706,7 @@ void CTraderSpi::OnRtnInstrumentStatus(CThostFtdcInstrumentStatusField* pInstrum
 	}
 	LOG("</OnRtnInstrumentStatus>\n");
 };
-void CTraderSpi::OnRtnBulletin(CThostFtdcBulletinField* pBulletin)
+void CTraderSpi::OnRtnBulletin(CThostFtdcBulletinField *pBulletin)
 {
 	LOG("<OnRtnBulletin> ");
 	if (pBulletin)
@@ -2685,7 +2726,7 @@ void CTraderSpi::OnRtnBulletin(CThostFtdcBulletinField* pBulletin)
 	}
 	LOG("</OnRtnBulletin>\n");
 };
-void CTraderSpi::OnRtnTradingNotice(CThostFtdcTradingNoticeInfoField* pTradingNoticeInfo)
+void CTraderSpi::OnRtnTradingNotice(CThostFtdcTradingNoticeInfoField *pTradingNoticeInfo)
 {
 	LOG("<OnRtnTradingNotice> ");
 	if (pTradingNoticeInfo)
@@ -2700,7 +2741,7 @@ void CTraderSpi::OnRtnTradingNotice(CThostFtdcTradingNoticeInfoField* pTradingNo
 	}
 	LOG("</OnRtnTradingNotice>\n");
 };
-void CTraderSpi::OnRtnErrorConditionalOrder(CThostFtdcErrorConditionalOrderField* pErrorConditionalOrder)
+void CTraderSpi::OnRtnErrorConditionalOrder(CThostFtdcErrorConditionalOrderField *pErrorConditionalOrder)
 {
 	LOG("<OnRtnErrorConditionalOrder> ");
 	if (pErrorConditionalOrder)
@@ -2776,7 +2817,7 @@ void CTraderSpi::OnRtnErrorConditionalOrder(CThostFtdcErrorConditionalOrderField
 	}
 	LOG("</OnRtnErrorConditionalOrder>\n");
 };
-void CTraderSpi::OnRtnExecOrder(CThostFtdcExecOrderField* pExecOrder)
+void CTraderSpi::OnRtnExecOrder(CThostFtdcExecOrderField *pExecOrder)
 {
 	LOG("<OnRtnExecOrder> ");
 	if (pExecOrder)
@@ -2831,7 +2872,7 @@ void CTraderSpi::OnRtnExecOrder(CThostFtdcExecOrderField* pExecOrder)
 	}
 	LOG("</OnRtnExecOrder>\n");
 };
-void CTraderSpi::OnErrRtnExecOrderInsert(CThostFtdcInputExecOrderField* pInputExecOrder, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnExecOrderInsert(CThostFtdcInputExecOrderField *pInputExecOrder, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnExecOrderInsert> ");
 	if (pInputExecOrder)
@@ -2867,7 +2908,7 @@ void CTraderSpi::OnErrRtnExecOrderInsert(CThostFtdcInputExecOrderField* pInputEx
 	}
 	LOG("</OnErrRtnExecOrderInsert>\n");
 };
-void CTraderSpi::OnErrRtnExecOrderAction(CThostFtdcExecOrderActionField* pExecOrderAction, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnExecOrderAction(CThostFtdcExecOrderActionField *pExecOrderAction, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnExecOrderAction> ");
 	if (pExecOrderAction)
@@ -2910,7 +2951,7 @@ void CTraderSpi::OnErrRtnExecOrderAction(CThostFtdcExecOrderActionField* pExecOr
 	}
 	LOG("</OnErrRtnExecOrderAction>\n");
 };
-void CTraderSpi::OnErrRtnForQuoteInsert(CThostFtdcInputForQuoteField* pInputForQuote, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnForQuoteInsert(CThostFtdcInputForQuoteField *pInputForQuote, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnForQuoteInsert> ");
 	if (pInputForQuote)
@@ -2934,7 +2975,7 @@ void CTraderSpi::OnErrRtnForQuoteInsert(CThostFtdcInputForQuoteField* pInputForQ
 	}
 	LOG("</OnErrRtnForQuoteInsert>\n");
 };
-void CTraderSpi::OnRtnQuote(CThostFtdcQuoteField* pQuote)
+void CTraderSpi::OnRtnQuote(CThostFtdcQuoteField *pQuote)
 {
 	LOG("<OnRtnQuote> ");
 	if (pQuote)
@@ -2996,7 +3037,7 @@ void CTraderSpi::OnRtnQuote(CThostFtdcQuoteField* pQuote)
 	}
 	LOG("</OnRtnQuote>\n");
 };
-void CTraderSpi::OnErrRtnQuoteInsert(CThostFtdcInputQuoteField* pInputQuote, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnQuoteInsert(CThostFtdcInputQuoteField *pInputQuote, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnQuoteInsert> ");
 	if (pInputQuote)
@@ -3035,7 +3076,7 @@ void CTraderSpi::OnErrRtnQuoteInsert(CThostFtdcInputQuoteField* pInputQuote, CTh
 	}
 	LOG("</OnErrRtnQuoteInsert>\n");
 };
-void CTraderSpi::OnErrRtnQuoteAction(CThostFtdcQuoteActionField* pQuoteAction, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnQuoteAction(CThostFtdcQuoteActionField *pQuoteAction, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnQuoteAction> ");
 	if (pQuoteAction)
@@ -3077,7 +3118,7 @@ void CTraderSpi::OnErrRtnQuoteAction(CThostFtdcQuoteActionField* pQuoteAction, C
 	}
 	LOG("</OnErrRtnQuoteAction>\n");
 };
-void CTraderSpi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField* pForQuoteRsp)
+void CTraderSpi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField *pForQuoteRsp)
 {
 	LOG("<OnRtnForQuoteRsp> ");
 	if (pForQuoteRsp)
@@ -3092,7 +3133,7 @@ void CTraderSpi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField* pForQuoteRsp)
 	}
 	LOG("</OnRtnForQuoteRsp>\n");
 };
-void CTraderSpi::OnRtnCFMMCTradingAccountToken(CThostFtdcCFMMCTradingAccountTokenField* pCFMMCTradingAccountToken)
+void CTraderSpi::OnRtnCFMMCTradingAccountToken(CThostFtdcCFMMCTradingAccountTokenField *pCFMMCTradingAccountToken)
 {
 	LOG("<OnRtnCFMMCTradingAccountToken> ");
 	if (pCFMMCTradingAccountToken)
@@ -3105,7 +3146,7 @@ void CTraderSpi::OnRtnCFMMCTradingAccountToken(CThostFtdcCFMMCTradingAccountToke
 	}
 	LOG("</OnRtnCFMMCTradingAccountToken>\n");
 };
-void CTraderSpi::OnErrRtnBatchOrderAction(CThostFtdcBatchOrderActionField* pBatchOrderAction, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnBatchOrderAction(CThostFtdcBatchOrderActionField *pBatchOrderAction, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnBatchOrderAction> ");
 	if (pBatchOrderAction)
@@ -3140,7 +3181,7 @@ void CTraderSpi::OnErrRtnBatchOrderAction(CThostFtdcBatchOrderActionField* pBatc
 	}
 	LOG("</OnErrRtnBatchOrderAction>\n");
 };
-void CTraderSpi::OnRtnOptionSelfClose(CThostFtdcOptionSelfCloseField* pOptionSelfClose)
+void CTraderSpi::OnRtnOptionSelfClose(CThostFtdcOptionSelfCloseField *pOptionSelfClose)
 {
 	LOG("<OnRtnOptionSelfClose> ");
 	if (pOptionSelfClose)
@@ -3191,7 +3232,7 @@ void CTraderSpi::OnRtnOptionSelfClose(CThostFtdcOptionSelfCloseField* pOptionSel
 	}
 	LOG("</OnRtnOptionSelfClose>\n");
 };
-void CTraderSpi::OnErrRtnOptionSelfCloseInsert(CThostFtdcInputOptionSelfCloseField* pInputOptionSelfClose, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnOptionSelfCloseInsert(CThostFtdcInputOptionSelfCloseField *pInputOptionSelfClose, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnOptionSelfCloseInsert> ");
 	if (pInputOptionSelfClose)
@@ -3223,7 +3264,7 @@ void CTraderSpi::OnErrRtnOptionSelfCloseInsert(CThostFtdcInputOptionSelfCloseFie
 	}
 	LOG("</OnErrRtnOptionSelfCloseInsert>\n");
 };
-void CTraderSpi::OnErrRtnOptionSelfCloseAction(CThostFtdcOptionSelfCloseActionField* pOptionSelfCloseAction, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnOptionSelfCloseAction(CThostFtdcOptionSelfCloseActionField *pOptionSelfCloseAction, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnOptionSelfCloseAction> ");
 	if (pOptionSelfCloseAction)
@@ -3265,7 +3306,7 @@ void CTraderSpi::OnErrRtnOptionSelfCloseAction(CThostFtdcOptionSelfCloseActionFi
 	}
 	LOG("</OnErrRtnOptionSelfCloseAction>\n");
 };
-void CTraderSpi::OnRtnCombAction(CThostFtdcCombActionField* pCombAction)
+void CTraderSpi::OnRtnCombAction(CThostFtdcCombActionField *pCombAction)
 {
 	LOG("<OnRtnCombAction> ");
 	if (pCombAction)
@@ -3306,7 +3347,7 @@ void CTraderSpi::OnRtnCombAction(CThostFtdcCombActionField* pCombAction)
 	}
 	LOG("</OnRtnCombAction>\n");
 };
-void CTraderSpi::OnErrRtnCombActionInsert(CThostFtdcInputCombActionField* pInputCombAction, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnCombActionInsert(CThostFtdcInputCombActionField *pInputCombAction, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnCombActionInsert> ");
 	if (pInputCombAction)
@@ -3336,7 +3377,7 @@ void CTraderSpi::OnErrRtnCombActionInsert(CThostFtdcInputCombActionField* pInput
 	}
 	LOG("</OnErrRtnCombActionInsert>\n");
 };
-void CTraderSpi::OnRspQryContractBank(CThostFtdcContractBankField* pContractBank, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryContractBank(CThostFtdcContractBankField *pContractBank, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryContractBank> ");
 	if (pContractBank)
@@ -3356,7 +3397,7 @@ void CTraderSpi::OnRspQryContractBank(CThostFtdcContractBankField* pContractBank
 	LOG("</OnRspQryContractBank>\n");
 };
 
-void CTraderSpi::OnRspQryParkedOrder(CThostFtdcParkedOrderField* pParkedOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryParkedOrder(CThostFtdcParkedOrderField *pParkedOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryParkedOrder> ");
 	if (pParkedOrder)
@@ -3409,7 +3450,7 @@ void CTraderSpi::OnRspQryParkedOrder(CThostFtdcParkedOrderField* pParkedOrder, C
 	LOG("</OnRspQryParkedOrder>\n");
 };
 
-void CTraderSpi::OnRspQryParkedOrderAction(CThostFtdcParkedOrderActionField* pParkedOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryParkedOrderAction(CThostFtdcParkedOrderActionField *pParkedOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryParkedOrderAction> ");
 	if (pParkedOrderAction)
@@ -3449,7 +3490,7 @@ void CTraderSpi::OnRspQryParkedOrderAction(CThostFtdcParkedOrderActionField* pPa
 	LOG("</OnRspQryParkedOrderAction>\n");
 };
 
-void CTraderSpi::OnRspQryTradingNotice(CThostFtdcTradingNoticeField* pTradingNotice, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryTradingNotice(CThostFtdcTradingNoticeField *pTradingNotice, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryTradingNotice> ");
 	if (pTradingNotice)
@@ -3474,7 +3515,7 @@ void CTraderSpi::OnRspQryTradingNotice(CThostFtdcTradingNoticeField* pTradingNot
 	LOG("</OnRspQryTradingNotice>\n");
 };
 
-void CTraderSpi::OnRspQryBrokerTradingParams(CThostFtdcBrokerTradingParamsField* pBrokerTradingParams, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryBrokerTradingParams(CThostFtdcBrokerTradingParamsField *pBrokerTradingParams, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryBrokerTradingParams> ");
 	if (pBrokerTradingParams)
@@ -3498,7 +3539,7 @@ void CTraderSpi::OnRspQryBrokerTradingParams(CThostFtdcBrokerTradingParamsField*
 	LOG("</OnRspQryBrokerTradingParams>\n");
 };
 
-void CTraderSpi::OnRspQryBrokerTradingAlgos(CThostFtdcBrokerTradingAlgosField* pBrokerTradingAlgos, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryBrokerTradingAlgos(CThostFtdcBrokerTradingAlgosField *pBrokerTradingAlgos, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryBrokerTradingAlgos> ");
 	if (pBrokerTradingAlgos)
@@ -3521,7 +3562,7 @@ void CTraderSpi::OnRspQryBrokerTradingAlgos(CThostFtdcBrokerTradingAlgosField* p
 	LOG("</OnRspQryBrokerTradingAlgos>\n");
 };
 
-void CTraderSpi::OnRspQueryCFMMCTradingAccountToken(CThostFtdcQueryCFMMCTradingAccountTokenField* pQueryCFMMCTradingAccountToken, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQueryCFMMCTradingAccountToken(CThostFtdcQueryCFMMCTradingAccountTokenField *pQueryCFMMCTradingAccountToken, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQueryCFMMCTradingAccountToken> ");
 	if (pQueryCFMMCTradingAccountToken)
@@ -3540,7 +3581,7 @@ void CTraderSpi::OnRspQueryCFMMCTradingAccountToken(CThostFtdcQueryCFMMCTradingA
 	LOG("</OnRspQueryCFMMCTradingAccountToken>\n");
 };
 
-void CTraderSpi::OnRtnFromBankToFutureByBank(CThostFtdcRspTransferField* pRspTransfer)
+void CTraderSpi::OnRtnFromBankToFutureByBank(CThostFtdcRspTransferField *pRspTransfer)
 {
 	LOG("<OnRtnFromBankToFutureByBank> ");
 	if (pRspTransfer)
@@ -3594,7 +3635,7 @@ void CTraderSpi::OnRtnFromBankToFutureByBank(CThostFtdcRspTransferField* pRspTra
 	}
 	LOG("</OnRtnFromBankToFutureByBank>\n");
 };
-void CTraderSpi::OnRtnFromFutureToBankByBank(CThostFtdcRspTransferField* pRspTransfer)
+void CTraderSpi::OnRtnFromFutureToBankByBank(CThostFtdcRspTransferField *pRspTransfer)
 {
 	LOG("<OnRtnFromFutureToBankByBank> ");
 	if (pRspTransfer)
@@ -3648,7 +3689,7 @@ void CTraderSpi::OnRtnFromFutureToBankByBank(CThostFtdcRspTransferField* pRspTra
 	}
 	LOG("</OnRtnFromFutureToBankByBank>\n");
 };
-void CTraderSpi::OnRtnRepealFromBankToFutureByBank(CThostFtdcRspRepealField* pRspRepeal)
+void CTraderSpi::OnRtnRepealFromBankToFutureByBank(CThostFtdcRspRepealField *pRspRepeal)
 {
 	LOG("<OnRtnRepealFromBankToFutureByBank> ");
 	if (pRspRepeal)
@@ -3709,7 +3750,7 @@ void CTraderSpi::OnRtnRepealFromBankToFutureByBank(CThostFtdcRspRepealField* pRs
 	}
 	LOG("</OnRtnRepealFromBankToFutureByBank>\n");
 };
-void CTraderSpi::OnRtnRepealFromFutureToBankByBank(CThostFtdcRspRepealField* pRspRepeal)
+void CTraderSpi::OnRtnRepealFromFutureToBankByBank(CThostFtdcRspRepealField *pRspRepeal)
 {
 	LOG("<OnRtnRepealFromFutureToBankByBank> ");
 	if (pRspRepeal)
@@ -3770,7 +3811,7 @@ void CTraderSpi::OnRtnRepealFromFutureToBankByBank(CThostFtdcRspRepealField* pRs
 	}
 	LOG("</OnRtnRepealFromFutureToBankByBank>\n");
 };
-void CTraderSpi::OnRtnFromBankToFutureByFuture(CThostFtdcRspTransferField* pRspTransfer)
+void CTraderSpi::OnRtnFromBankToFutureByFuture(CThostFtdcRspTransferField *pRspTransfer)
 {
 	LOG("<OnRtnFromBankToFutureByFuture> ");
 	if (pRspTransfer)
@@ -3824,7 +3865,7 @@ void CTraderSpi::OnRtnFromBankToFutureByFuture(CThostFtdcRspTransferField* pRspT
 	}
 	LOG("</OnRtnFromBankToFutureByFuture>\n");
 };
-void CTraderSpi::OnRtnFromFutureToBankByFuture(CThostFtdcRspTransferField* pRspTransfer)
+void CTraderSpi::OnRtnFromFutureToBankByFuture(CThostFtdcRspTransferField *pRspTransfer)
 {
 	LOG("<OnRtnFromFutureToBankByFuture> ");
 	if (pRspTransfer)
@@ -3878,7 +3919,7 @@ void CTraderSpi::OnRtnFromFutureToBankByFuture(CThostFtdcRspTransferField* pRspT
 	}
 	LOG("</OnRtnFromFutureToBankByFuture>\n");
 };
-void CTraderSpi::OnRtnRepealFromBankToFutureByFutureManual(CThostFtdcRspRepealField* pRspRepeal)
+void CTraderSpi::OnRtnRepealFromBankToFutureByFutureManual(CThostFtdcRspRepealField *pRspRepeal)
 {
 	LOG("<OnRtnRepealFromBankToFutureByFutureManual> ");
 	if (pRspRepeal)
@@ -3939,7 +3980,7 @@ void CTraderSpi::OnRtnRepealFromBankToFutureByFutureManual(CThostFtdcRspRepealFi
 	}
 	LOG("</OnRtnRepealFromBankToFutureByFutureManual>\n");
 };
-void CTraderSpi::OnRtnRepealFromFutureToBankByFutureManual(CThostFtdcRspRepealField* pRspRepeal)
+void CTraderSpi::OnRtnRepealFromFutureToBankByFutureManual(CThostFtdcRspRepealField *pRspRepeal)
 {
 	LOG("<OnRtnRepealFromFutureToBankByFutureManual> ");
 	if (pRspRepeal)
@@ -4000,7 +4041,7 @@ void CTraderSpi::OnRtnRepealFromFutureToBankByFutureManual(CThostFtdcRspRepealFi
 	}
 	LOG("</OnRtnRepealFromFutureToBankByFutureManual>\n");
 };
-void CTraderSpi::OnRtnQueryBankBalanceByFuture(CThostFtdcNotifyQueryAccountField* pNotifyQueryAccount)
+void CTraderSpi::OnRtnQueryBankBalanceByFuture(CThostFtdcNotifyQueryAccountField *pNotifyQueryAccount)
 {
 	LOG("<OnRtnQueryBankBalanceByFuture> ");
 	if (pNotifyQueryAccount)
@@ -4049,7 +4090,7 @@ void CTraderSpi::OnRtnQueryBankBalanceByFuture(CThostFtdcNotifyQueryAccountField
 	}
 	LOG("</OnRtnQueryBankBalanceByFuture>\n");
 };
-void CTraderSpi::OnErrRtnBankToFutureByFuture(CThostFtdcReqTransferField* pReqTransfer, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnBankToFutureByFuture(CThostFtdcReqTransferField *pReqTransfer, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnBankToFutureByFuture> ");
 	if (pReqTransfer)
@@ -4106,7 +4147,7 @@ void CTraderSpi::OnErrRtnBankToFutureByFuture(CThostFtdcReqTransferField* pReqTr
 	}
 	LOG("</OnErrRtnBankToFutureByFuture>\n");
 };
-void CTraderSpi::OnErrRtnFutureToBankByFuture(CThostFtdcReqTransferField* pReqTransfer, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnFutureToBankByFuture(CThostFtdcReqTransferField *pReqTransfer, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnFutureToBankByFuture> ");
 	if (pReqTransfer)
@@ -4163,7 +4204,7 @@ void CTraderSpi::OnErrRtnFutureToBankByFuture(CThostFtdcReqTransferField* pReqTr
 	}
 	LOG("</OnErrRtnFutureToBankByFuture>\n");
 };
-void CTraderSpi::OnErrRtnRepealBankToFutureByFutureManual(CThostFtdcReqRepealField* pReqRepeal, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnRepealBankToFutureByFutureManual(CThostFtdcReqRepealField *pReqRepeal, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnRepealBankToFutureByFutureManual> ");
 	if (pReqRepeal)
@@ -4227,7 +4268,7 @@ void CTraderSpi::OnErrRtnRepealBankToFutureByFutureManual(CThostFtdcReqRepealFie
 	}
 	LOG("</OnErrRtnRepealBankToFutureByFutureManual>\n");
 };
-void CTraderSpi::OnErrRtnRepealFutureToBankByFutureManual(CThostFtdcReqRepealField* pReqRepeal, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnRepealFutureToBankByFutureManual(CThostFtdcReqRepealField *pReqRepeal, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnRepealFutureToBankByFutureManual> ");
 	if (pReqRepeal)
@@ -4291,7 +4332,7 @@ void CTraderSpi::OnErrRtnRepealFutureToBankByFutureManual(CThostFtdcReqRepealFie
 	}
 	LOG("</OnErrRtnRepealFutureToBankByFutureManual>\n");
 };
-void CTraderSpi::OnErrRtnQueryBankBalanceByFuture(CThostFtdcReqQueryAccountField* pReqQueryAccount, CThostFtdcRspInfoField* pRspInfo)
+void CTraderSpi::OnErrRtnQueryBankBalanceByFuture(CThostFtdcReqQueryAccountField *pReqQueryAccount, CThostFtdcRspInfoField *pRspInfo)
 {
 	LOG("<OnErrRtnQueryBankBalanceByFuture> ");
 	if (pReqQueryAccount)
@@ -4341,7 +4382,7 @@ void CTraderSpi::OnErrRtnQueryBankBalanceByFuture(CThostFtdcReqQueryAccountField
 	}
 	LOG("</OnErrRtnQueryBankBalanceByFuture>\n");
 };
-void CTraderSpi::OnRtnRepealFromBankToFutureByFuture(CThostFtdcRspRepealField* pRspRepeal)
+void CTraderSpi::OnRtnRepealFromBankToFutureByFuture(CThostFtdcRspRepealField *pRspRepeal)
 {
 	LOG("<OnRtnRepealFromBankToFutureByFuture> ");
 	if (pRspRepeal)
@@ -4402,7 +4443,7 @@ void CTraderSpi::OnRtnRepealFromBankToFutureByFuture(CThostFtdcRspRepealField* p
 	}
 	LOG("</OnRtnRepealFromBankToFutureByFuture>\n");
 };
-void CTraderSpi::OnRtnRepealFromFutureToBankByFuture(CThostFtdcRspRepealField* pRspRepeal)
+void CTraderSpi::OnRtnRepealFromFutureToBankByFuture(CThostFtdcRspRepealField *pRspRepeal)
 {
 	LOG("<OnRtnRepealFromFutureToBankByFuture> ");
 	if (pRspRepeal)
@@ -4463,7 +4504,7 @@ void CTraderSpi::OnRtnRepealFromFutureToBankByFuture(CThostFtdcRspRepealField* p
 	}
 	LOG("</OnRtnRepealFromFutureToBankByFuture>\n");
 };
-void CTraderSpi::OnRspFromBankToFutureByFuture(CThostFtdcReqTransferField* pReqTransfer, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspFromBankToFutureByFuture(CThostFtdcReqTransferField *pReqTransfer, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspFromBankToFutureByFuture> ");
 	if (pReqTransfer)
@@ -4523,7 +4564,7 @@ void CTraderSpi::OnRspFromBankToFutureByFuture(CThostFtdcReqTransferField* pReqT
 	LOG("</OnRspFromBankToFutureByFuture>\n");
 };
 
-void CTraderSpi::OnRspFromFutureToBankByFuture(CThostFtdcReqTransferField* pReqTransfer, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspFromFutureToBankByFuture(CThostFtdcReqTransferField *pReqTransfer, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspFromFutureToBankByFuture> ");
 	if (pReqTransfer)
@@ -4583,7 +4624,7 @@ void CTraderSpi::OnRspFromFutureToBankByFuture(CThostFtdcReqTransferField* pReqT
 	LOG("</OnRspFromFutureToBankByFuture>\n");
 };
 
-void CTraderSpi::OnRspQueryBankAccountMoneyByFuture(CThostFtdcReqQueryAccountField* pReqQueryAccount, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQueryBankAccountMoneyByFuture(CThostFtdcReqQueryAccountField *pReqQueryAccount, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQueryBankAccountMoneyByFuture> ");
 	if (pReqQueryAccount)
@@ -4636,7 +4677,7 @@ void CTraderSpi::OnRspQueryBankAccountMoneyByFuture(CThostFtdcReqQueryAccountFie
 	LOG("</OnRspQueryBankAccountMoneyByFuture>\n");
 };
 
-void CTraderSpi::OnRtnOpenAccountByBank(CThostFtdcOpenAccountField* pOpenAccount)
+void CTraderSpi::OnRtnOpenAccountByBank(CThostFtdcOpenAccountField *pOpenAccount)
 {
 	LOG("<OnRtnOpenAccountByBank> ");
 	if (pOpenAccount)
@@ -4691,7 +4732,7 @@ void CTraderSpi::OnRtnOpenAccountByBank(CThostFtdcOpenAccountField* pOpenAccount
 	}
 	LOG("</OnRtnOpenAccountByBank>\n");
 };
-void CTraderSpi::OnRtnCancelAccountByBank(CThostFtdcCancelAccountField* pCancelAccount)
+void CTraderSpi::OnRtnCancelAccountByBank(CThostFtdcCancelAccountField *pCancelAccount)
 {
 	LOG("<OnRtnCancelAccountByBank> ");
 	if (pCancelAccount)
@@ -4746,7 +4787,7 @@ void CTraderSpi::OnRtnCancelAccountByBank(CThostFtdcCancelAccountField* pCancelA
 	}
 	LOG("</OnRtnCancelAccountByBank>\n");
 };
-void CTraderSpi::OnRtnChangeAccountByBank(CThostFtdcChangeAccountField* pChangeAccount)
+void CTraderSpi::OnRtnChangeAccountByBank(CThostFtdcChangeAccountField *pChangeAccount)
 {
 	LOG("<OnRtnChangeAccountByBank> ");
 	if (pChangeAccount)
@@ -4797,7 +4838,7 @@ void CTraderSpi::OnRtnChangeAccountByBank(CThostFtdcChangeAccountField* pChangeA
 	}
 	LOG("</OnRtnChangeAccountByBank>\n");
 };
-void CTraderSpi::OnRspQryClassifiedInstrument(CThostFtdcInstrumentField* pInstrument, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryClassifiedInstrument(CThostFtdcInstrumentField *pInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryClassifiedInstrument> ");
 	if (pInstrument)
@@ -4848,7 +4889,7 @@ void CTraderSpi::OnRspQryClassifiedInstrument(CThostFtdcInstrumentField* pInstru
 	LOG("</OnRspQryClassifiedInstrument>\n");
 };
 
-void CTraderSpi::OnRspQryCombPromotionParam(CThostFtdcCombPromotionParamField* pCombPromotionParam, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryCombPromotionParam(CThostFtdcCombPromotionParamField *pCombPromotionParam, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryCombPromotionParam> ");
 	if (pCombPromotionParam)
@@ -4868,7 +4909,7 @@ void CTraderSpi::OnRspQryCombPromotionParam(CThostFtdcCombPromotionParamField* p
 	LOG("</OnRspQryCombPromotionParam>\n");
 };
 
-void CTraderSpi::OnRspQryRiskSettleInvstPosition(CThostFtdcRiskSettleInvstPositionField* pRiskSettleInvstPosition, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryRiskSettleInvstPosition(CThostFtdcRiskSettleInvstPositionField *pRiskSettleInvstPosition, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryRiskSettleInvstPosition> ");
 	if (pRiskSettleInvstPosition)
@@ -4933,7 +4974,7 @@ void CTraderSpi::OnRspQryRiskSettleInvstPosition(CThostFtdcRiskSettleInvstPositi
 	LOG("</OnRspQryRiskSettleInvstPosition>\n");
 };
 
-void CTraderSpi::OnRspQryRiskSettleProductStatus(CThostFtdcRiskSettleProductStatusField* pRiskSettleProductStatus, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+void CTraderSpi::OnRspQryRiskSettleProductStatus(CThostFtdcRiskSettleProductStatusField *pRiskSettleProductStatus, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	LOG("<OnRspQryRiskSettleProductStatus> ");
 	if (pRiskSettleProductStatus)
@@ -4951,6 +4992,3 @@ void CTraderSpi::OnRspQryRiskSettleProductStatus(CThostFtdcRiskSettleProductStat
 	LOG("bIsLast [%d] ", bIsLast);
 	LOG("</OnRspQryRiskSettleProductStatus>\n");
 };
-
-
-

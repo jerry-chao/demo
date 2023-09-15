@@ -84,14 +84,14 @@ public:
 				// init sell instance
 				for (size_t i = 0; i < num; i++)
 				{
-					strategy = new Strategy(limitprice + step, true);
+					strategy = new Strategy(limitprice + step, step, true);
 					strategys.insert(std::make_pair(nRequestID++, *strategy));
 				}
 
 				//  init buy instance
 				for (size_t i = 0; i < num; i++)
 				{
-					strategy = new Strategy(limitprice - step, false);
+					strategy = new Strategy(limitprice - step, step, false);
 					strategys.insert(std::make_pair(nRequestID++, *strategy));
 				}
 				
