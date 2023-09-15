@@ -2,7 +2,18 @@
 #include "traderSpi.h"
 #include "traderApi.h"
 #include "DataCollect.h"
+#include <chrono>
+#include <ctime>
+
 FILE *logfile;
+char time_str[100];
+
+void get_time_str()
+{
+    auto now = std::chrono::system_clock::now();
+    std::time_t time = std::chrono::system_clock::to_time_t(now);
+    strftime(time_str, sizeof(time_str), "%Y-%m-%d %H:%M:%S", localtime(&time));
+}
 
 int main()
 {
@@ -11,9 +22,8 @@ int main()
     cout << "g_chFrontaddr = " << g_chFrontaddr << "\n" << endl;
     CTraderApi *pUserApi = new CTraderApi();
     pUserApi->CreateFtdcTraderApi(".\\flow\\");
-    LOG("api Version: %s\n",pUserApi->GetApiVersion());
-    LOG("DataCollect Version: %s\n",CTP_GetDataCollectApiVersion());
-    cout << endl;
+    LOG("[%s] api Version: %s\n", time_str, pUserApi->GetApiVersion());
+    LOG("[%s] DataCollect Version: %s\n", time_str, CTP_GetDataCollectApiVersion());
     CTraderSpi sh(pUserApi);
     pUserApi->RegisterSpi(&sh);
     pUserApi->SubscribePrivateTopic(THOST_TERT_QUICK);

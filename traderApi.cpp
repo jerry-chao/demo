@@ -2,6 +2,8 @@
 #include "traderApi.h"
 #include <stdio.h>
 #include "define.h"
+#include <chrono>
+#include <ctime>
 
 CThostFtdcTraderApi* CTraderApi::CreateFtdcTraderApi(const char *pszFlowPath /*= ""*/)
 {
@@ -25,7 +27,7 @@ void CTraderApi::Release()
 
 void CTraderApi::Init()
 {
-	LOG("<Init>");
+	LOG("[%s] <Init>", time_str);
 	LOG("</Init>\n");
 
 	m_pApi->Init();
@@ -33,7 +35,7 @@ void CTraderApi::Init()
 
 int CTraderApi::Join()
 {
-	LOG("<Join>");
+	LOG("[%s] <Join>", time_str);
 	LOG("</Join>\n");
 
 	return m_pApi->Join();
@@ -48,7 +50,7 @@ const char* CTraderApi::GetTradingDay()
 
 void CTraderApi::RegisterFront(char* pszFrontAddress)
 {
-	LOG("<RegisterFront>");
+	LOG("[%s] <RegisterFront>", time_str);
 	LOG("pszFrontAddress [%s]", pszFrontAddress);
 	LOG("</RegisterFront>\n");
 
@@ -95,7 +97,7 @@ void CTraderApi::SubscribePublicTopic(THOST_TE_RESUME_TYPE nResumeType)
 
 int CTraderApi::ReqAuthenticate(CThostFtdcReqAuthenticateField* pReqAuthenticateField, int nRequestID)
 {
-	LOG("<ReqAuthenticate>");
+	LOG("[%s] <ReqAuthenticate>", time_str);
 	if (pReqAuthenticateField)
 	{
 		LOG("BrokerID [%s]", pReqAuthenticateField->BrokerID);
@@ -105,8 +107,6 @@ int CTraderApi::ReqAuthenticate(CThostFtdcReqAuthenticateField* pReqAuthenticate
 		LOG("AppID [%s]", pReqAuthenticateField->AppID);
 	}
 	LOG("nRequestID [%d]", nRequestID);
-	LOG("</ReqAuthenticate>\n");
-
 	return m_pApi->ReqAuthenticate(pReqAuthenticateField, nRequestID);
 };
 
@@ -155,7 +155,7 @@ int CTraderApi::SubmitUserSystemInfo(CThostFtdcUserSystemInfoField* pUserSystemI
 
 int CTraderApi::ReqUserLogin(CThostFtdcReqUserLoginField* pReqUserLoginField, int nRequestID)
 {
-	LOG("<ReqUserLogin>");
+	LOG("[%s] <ReqUserLogin>", time_str);
 	if (pReqUserLoginField)
 	{
 		LOG("TradingDay [%s]", pReqUserLoginField->TradingDay);
@@ -357,7 +357,7 @@ int CTraderApi::ReqUserLoginWithOTP(CThostFtdcReqUserLoginWithOTPField* pReqUser
 
 int CTraderApi::ReqOrderInsert(CThostFtdcInputOrderField* pInputOrder, int nRequestID)
 {
-	LOG("<ReqOrderInsert>");
+	LOG("[%s] <ReqOrderInsert>", time_str);
 	if (pInputOrder)
 	{
 		LOG("BrokerID [%s]", pInputOrder->BrokerID);
@@ -394,7 +394,6 @@ int CTraderApi::ReqOrderInsert(CThostFtdcInputOrderField* pInputOrder, int nRequ
 		LOG("StopPrice [%.8lf]", pInputOrder->StopPrice);
 	}
 	LOG("nRequestID [%d]", nRequestID);
-	LOG("</ReqOrderInsert>\n");
 
 	return m_pApi->ReqOrderInsert(pInputOrder, nRequestID);
 };
@@ -489,7 +488,7 @@ int CTraderApi::ReqParkedOrderAction(CThostFtdcParkedOrderActionField* pParkedOr
 
 int CTraderApi::ReqOrderAction(CThostFtdcInputOrderActionField* pInputOrderAction, int nRequestID)
 {
-	LOG("<ReqOrderAction>\n");
+	LOG("[%s] <ReqOrderAction>", time_str);
 	if (pInputOrderAction)
 	{
 		LOG("BrokerID [%s]", pInputOrderAction->BrokerID);
@@ -513,7 +512,6 @@ int CTraderApi::ReqOrderAction(CThostFtdcInputOrderActionField* pInputOrderActio
 		LOG("LimitPrice [%.8lf]", pInputOrderAction->LimitPrice);
 	}
 	LOG("nRequestID [%d]", nRequestID);
-	LOG("</ReqOrderAction>\n");
 
 	return m_pApi->ReqOrderAction(pInputOrderAction, nRequestID);
 };
@@ -544,7 +542,7 @@ int CTraderApi::ReqQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField* pQryMaxOr
 
 int CTraderApi::ReqSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField* pSettlementInfoConfirm, int nRequestID)
 {
-	LOG("<ReqSettlementInfoConfirm>");
+	LOG("[%s] <ReqSettlementInfoConfirm>", time_str);
 	if (pSettlementInfoConfirm)
 	{
 		LOG("BrokerID [%s]", pSettlementInfoConfirm->BrokerID);
@@ -556,7 +554,6 @@ int CTraderApi::ReqSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField* p
 		LOG("SettlementID [%d]", pSettlementInfoConfirm->SettlementID);
 	}
 	LOG("nRequestID [%d]", nRequestID);
-	LOG("</ReqSettlementInfoConfirm>\n");
 
 	return m_pApi->ReqSettlementInfoConfirm(pSettlementInfoConfirm, nRequestID);
 };

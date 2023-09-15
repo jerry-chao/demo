@@ -42,7 +42,6 @@ private:
 	int SessionID = 0;
 	double limitprice = 0;
 	double step = 0;
-	bool isSell = true;
 	int nRequestID = 0;
 	int chioce_action = 0;
 	int OrderRef_num = 0;
@@ -77,7 +76,6 @@ public:
 				g_NewSessionID = 0;
 				limitprice = atof(getConfig("config", "Limitprice").c_str());
 				step = atof(getConfig("config", "Step").c_str());
-				isSell = getConfig("config", "IsSell").c_str() != "0";
 		}
 	~CTraderSpi() {};
 

@@ -5,7 +5,7 @@
 
 void CTraderSpi::OnFrontConnected()
 {
-	LOG("<OnFrontConnected>\n");	
+	LOG("[%s] <OnFrontConnected>\n", time_str);	
 	this->ReqAuthenticate();
 };
 
@@ -23,7 +23,7 @@ void CTraderSpi::OnHeartBeatWarning(int nTimeLapse)
 
 void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField* pRspAuthenticateField, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
-	LOG("<OnRspAuthenticate> ");
+	LOG("[%s] <OnRspAuthenticate> ", time_str);
 	if (pRspAuthenticateField)
 	{
 		LOG("BrokerID [%s] ", pRspAuthenticateField->BrokerID);
@@ -45,7 +45,7 @@ void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField* pRspAuthentic
 
 void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField* pRspUserLogin, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
-	LOG("<OnRspUserLogin> ");
+	LOG("[%s] <OnRspUserLogin> ", time_str);
 	if (pRspUserLogin)
 	{
 		LOG("TradingDay [%s] ", pRspUserLogin->TradingDay);
@@ -190,7 +190,7 @@ void CTraderSpi::OnRspGenUserText(CThostFtdcRspGenUserTextField* pRspGenUserText
 
 void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField* pInputOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
-	LOG("<OnRspOrderInsert> ");
+	LOG("[%s] <OnRspOrderInsert> ", time_str);
 	if (pInputOrder)
 	{
 		LOG("BrokerID [%s] ", pInputOrder->BrokerID);
@@ -392,7 +392,7 @@ void CTraderSpi::OnRspQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField* pQryMa
 
 void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField* pSettlementInfoConfirm, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
-	LOG("<OnRspSettlementInfoConfirm> ");
+	LOG("[%s] <OnRspSettlementInfoConfirm> ", time_str);
 	if (pSettlementInfoConfirm)
 	{
 		LOG("BrokerID [%s] ", pSettlementInfoConfirm->BrokerID);
@@ -417,11 +417,9 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
     // this->ReqQryInvestorPositionDetail();
 
 	// request sell
-	if (this->isSell) {
-		this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, this->limitprice + this->step);
-	} else {
-		this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, this->limitprice - this->step);
-	}
+	this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, this->limitprice + this->step);
+	// request buy
+	this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, this->limitprice - this->step);
 };
 
 void CTraderSpi::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField* pRemoveParkedOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
@@ -2428,7 +2426,7 @@ void CTraderSpi::OnRspError(CThostFtdcRspInfoField* pRspInfo, int nRequestID, bo
 };
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField* pOrder)
 {
-	LOG("<OnRtnOrder>:");
+	LOG("[%s] <OnRtnOrder> ", time_str);
 	if (pOrder)
 	{
 		LOG("BrokerID [%s] ", pOrder->BrokerID);
@@ -2544,7 +2542,7 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField* pTrade)
 };
 void CTraderSpi::OnErrRtnOrderInsert(CThostFtdcInputOrderField* pInputOrder, CThostFtdcRspInfoField* pRspInfo)
 {
-	LOG("<OnErrRtnOrderInsert> ");
+	LOG("[%s] <OnErrRtnOrderInsert> ", time_str);
 	if (pInputOrder)
 	{
 		LOG("BrokerID [%s] ", pInputOrder->BrokerID);
@@ -2633,7 +2631,7 @@ void CTraderSpi::OnErrRtnOrderAction(CThostFtdcOrderActionField* pOrderAction, C
 };
 void CTraderSpi::OnRtnInstrumentStatus(CThostFtdcInstrumentStatusField* pInstrumentStatus)
 {
-	LOG("<OnRtnInstrumentStatus> ");
+	LOG("[%s] <OnRtnInstrumentStatus> ", time_str);
 	if (pInstrumentStatus)
 	{
 		LOG("ExchangeID [%s] ", pInstrumentStatus->ExchangeID);

@@ -13,7 +13,8 @@ void CTraderSpi::ReqAuthenticate()
     strcpy(a.AuthCode, g_chAuthCode);
     strcpy(a.AppID, g_chAppID);
     int b = m_pUserApi->ReqAuthenticate(&a, nRequestID++);
-    LOG("ReqAuthenticate = [%d]\n", b);
+    LOG("ReqAuthenticate = [%d]", b);
+    LOG("</ReqAuthenticate>\n");
 }
 
 void CTraderSpi::ReqUserLogin()
@@ -40,7 +41,8 @@ void CTraderSpi::ReqSettlementInfoConfirm()
     strcpy(Confirm.BrokerID, g_chBrokerID);
     strcpy(Confirm.InvestorID, g_chInvestorID);
     int b = m_pUserApi->ReqSettlementInfoConfirm(&Confirm, nRequestID++);
-    LOG((b == 0) ? "ReqSettlementInfoConfirm success\n" : "ReqSettlementInfoConfirm failed, sequence=[%d]", b);
+    LOG((b == 0) ? "ReqSettlementInfoConfirm success, sequence=[%d]" : "ReqSettlementInfoConfirm failed, sequence=[%d]", b);
+    LOG("</ReqSettlementInfoConfirm>\n");
 }
 
 void CTraderSpi::ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char combOffsetFlag, int price)
@@ -69,7 +71,8 @@ void CTraderSpi::ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char
     ord.IsAutoSuspend = 0;
     strcpy(ord.ExchangeID, g_chExchangeID);
     int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-    LOG((a == 0) ? "ReqOrderInsert_Ordinary......success\n" : "ReqOrderInsert_Ordinary......fail, sequence=[%d]", a);
+    LOG((a == 0) ? "ReqOrderInsert_Ordinary......success, sequence=[%d]" : "ReqOrderInsert_Ordinary......fail, sequence=[%d]", a);
+    LOG("</ReqOrderInsert>\n");
 }
 
 void CTraderSpi::ReqOrderAction_Ordinary()
@@ -79,17 +82,11 @@ void CTraderSpi::ReqOrderAction_Ordinary()
     strcpy(a.InvestorID, g_chInvestorID);
     a.OrderActionRef = 1;
     strcpy(a.ExchangeID, g_chExchangeID);
-    // char orderSysID[21] = {0};
-    // LOG("请输入订单信息：\n");
-    // cin.getline(orderSysID, 21);
-    // LOG("再次输入订单信息：\n");
-    // cin.getline(orderSysID, 21);
-    // LOG("撤销订单信息为 %s \n", g_chOrderSysID);
     strcpy(a.OrderSysID, g_chOrderSysID);
     a.ActionFlag = THOST_FTDC_AF_Delete;
     strcpy(a.UserID, g_chUserID);
     int ab = m_pUserApi->ReqOrderAction(&a, nRequestID++);
-    LOG((ab == 0) ? "ReqOrderAction_Ordinary......success \n" : "ReqOrderAction_Ordinary......fail, sequence=[%d]", ab);
+    LOG((ab == 0) ? "ReqOrderAction_Ordinary......success, sequence=[%d]" : "ReqOrderAction_Ordinary......fail, sequence=[%d]", ab);
 }
 	
 void CTraderSpi::ReqQryTradingAccount()
