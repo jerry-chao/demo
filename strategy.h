@@ -7,9 +7,10 @@ public:
     bool today = true;
     TThostFtdcOrderSysIDType orderSysID;
 public:
-    Strategy(double limitPrice, double step, bool sell) {
+    Strategy(double limitPrice, double stepPrice, bool sell) {
         price = limitPrice;
         isSell = sell;
+        step = stepPrice;
     };
     ~Strategy() {};
 };

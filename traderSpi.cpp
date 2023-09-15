@@ -2523,7 +2523,7 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 	}
 	LOG("</OnRtnOrder>\n");
 
-	if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing)
+	if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)
 	{
 		auto it = strategys.find(pOrder->RequestID);
 		if (it != strategys.end())
@@ -2539,7 +2539,7 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 
 void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 {
-	LOG("[%s] <OnRtnTrade> ");
+	LOG("[%s] <OnRtnTrade> ", time_str);
 	if (pTrade)
 	{
 		LOG("OnRtnTrade, BrokerID [%s] ", pTrade->BrokerID);
@@ -2581,19 +2581,24 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 	auto it = strategys.find(strategy_id);
 	if (it != strategys.end())
 	{
+		cout << "success trade " << endl;
 		Strategy strategy = it->second;
 		auto new_strategy_id = nRequestID++;
 		if (strategy.isSell)
 		{
 			strategy.price = strategy.price - strategy.step;
+			cout << "new price" << strategy.price << endl;
+			cout << "new step" << strategy.step << endl;
 			strategy.isSell = false;
 			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, new_strategy_id);
 		}
 		else
 		{
 			strategy.price = strategy.price + strategy.step;
+			cout << "new price" << strategy.price << endl;
+			cout << "new step" << strategy.step << endl;			
 			strategy.isSell = true;
-			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, new_strategy_id);
+			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, strategy.price, new_strategy_id);
 		}
 		strategys.erase(strategy_id);
 		strategys.insert(std::make_pair(new_strategy_id, strategy));
