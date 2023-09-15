@@ -7,6 +7,7 @@
 #include "getconfig.h"
 #include <map>
 #include <iostream>
+#include "strategy.h"
 
 using namespace std;
 
@@ -42,9 +43,11 @@ private:
 	int SessionID = 0;
 	double limitprice = 0;
 	double step = 0;
+	int num = 0;
 	int nRequestID = 0;
 	int chioce_action = 0;
 	int OrderRef_num = 0;
+	std::map<int, Strategy> strategys;
 
 public:
 	void ReqAuthenticate();
@@ -52,7 +55,7 @@ public:
 	void ReqUserLogout();
 	void ReqSettlementInfoConfirm();
 	void ReqQrySettlementInfo();
-	void ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char combOffsetFlag, int price);
+	void ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char combOffsetFlag, int price, int reqID);
 	void ReqOrderAction_Ordinary();
 	void ReqQryTradingAccount();
 	void ReqQryInvestorPosition();
@@ -76,6 +79,22 @@ public:
 				g_NewSessionID = 0;
 				limitprice = atof(getConfig("config", "Limitprice").c_str());
 				step = atof(getConfig("config", "Step").c_str());
+				num = atoi(getConfig("config", "Num").c_str());
+				Strategy *strategy;
+				// init sell instance
+				for (size_t i = 0; i < num; i++)
+				{
+					strategy = new Strategy(limitprice + step, true);
+					strategys.insert(std::make_pair(nRequestID++, *strategy));
+				}
+
+				//  init buy instance
+				for (size_t i = 0; i < num; i++)
+				{
+					strategy = new Strategy(limitprice - step, false);
+					strategys.insert(std::make_pair(nRequestID++, *strategy));
+				}
+				
 		}
 	~CTraderSpi() {};
 

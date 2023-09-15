@@ -45,10 +45,10 @@ void CTraderSpi::ReqSettlementInfoConfirm()
     LOG("</ReqSettlementInfoConfirm>\n");
 }
 
-void CTraderSpi::ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char combOffsetFlag, int price)
+void CTraderSpi::ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char combOffsetFlag, int price, int reqID)
 {
     CThostFtdcInputOrderField ord = { 0 };
-    ord.RequestID = 1234;
+    ord.RequestID = reqID;
     strcpy(ord.BrokerID, g_chBrokerID);
     strcpy(ord.InvestorID, g_chInvestorID);
     strcpy(ord.InstrumentID, g_chInstrumentID);
@@ -70,7 +70,7 @@ void CTraderSpi::ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char
     ord.ForceCloseReason = THOST_FTDC_FCC_LackDeposit;
     ord.IsAutoSuspend = 0;
     strcpy(ord.ExchangeID, g_chExchangeID);
-    int a = m_pUserApi->ReqOrderInsert(&ord, 1);
+    int a = m_pUserApi->ReqOrderInsert(&ord, reqID);
     LOG((a == 0) ? "ReqOrderInsert_Ordinary......success, sequence=[%d]" : "ReqOrderInsert_Ordinary......fail, sequence=[%d]", a);
     LOG("</ReqOrderInsert>\n");
 }

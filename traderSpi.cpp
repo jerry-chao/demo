@@ -230,6 +230,20 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField* pInputOrder, CThost
 	{
 		LOG("ErrorMsg [%s] ", pRspInfo->ErrorMsg);
 		LOG("ErrorID [%d] ", pRspInfo->ErrorID);
+		if (pRspInfo->ErrorID == 50) {
+			// sell again with old
+			auto it = strategys.find(nRequestID);
+			if (it != strategys.end()) {
+				Strategy strategy = it->second;
+				if (strategy.today == true) {
+					strategy.today = false;
+					int reqID = this->nRequestID++;
+					this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_Close, strategy.price, reqID);
+					strategys.erase(nRequestID);
+					strategys.insert(std::make_pair(reqID, strategy));
+				}
+			} 			
+		}
 	}
 	LOG("nRequestID [%d] ", nRequestID);
 	LOG("bIsLast [%d] ", bIsLast);
@@ -417,9 +431,13 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
     // this->ReqQryInvestorPositionDetail();
 
 	// request sell
-	this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, this->limitprice + this->step);
-	// request buy
-	this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, this->limitprice - this->step);
+	for (auto it = strategys.begin(); it != strategys.end(); ++it) {
+		if (it->second.isSell) {
+			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
+		} else {
+			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
+		}
+    }
 };
 
 void CTraderSpi::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField* pRemoveParkedOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
@@ -2587,7 +2605,7 @@ void CTraderSpi::OnErrRtnOrderInsert(CThostFtdcInputOrderField* pInputOrder, CTh
 };
 void CTraderSpi::OnErrRtnOrderAction(CThostFtdcOrderActionField* pOrderAction, CThostFtdcRspInfoField* pRspInfo)
 {
-	LOG("<OnErrRtnOrderAction> ");
+	LOG("[%s] <OnErrRtnOrderAction> ", time_str);
 	if (pOrderAction)
 	{
 		LOG("BrokerID [%s] ", pOrderAction->BrokerID);
