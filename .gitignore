@@ -7,3 +7,5 @@
 /build
 build
 /\.vs
+*.con
+/bin
