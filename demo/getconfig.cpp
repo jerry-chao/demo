@@ -97,7 +97,7 @@ string getConfig(string title, string cfgName)
 			}
 		}
 	}
-	cout << "配置文件错误：没找到" << title << "对应配置项" << cfgName << "！" << endl;
+	cout << "config failed" << endl;
 	cin.get();
 	exit(-1);
 }

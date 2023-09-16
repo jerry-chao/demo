@@ -1,0 +1,8 @@
+/demo/build
+*.log
+/demo/bin
+/demo/bin/main
+/demo/flow
+/x64
+/build
+\\build

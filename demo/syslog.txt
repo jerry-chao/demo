@@ -1,0 +1,20 @@
+请选择连接行情/交易:
+1.连接交易
+2.连接行情
+
+api版本: 
+v6.6.8_20220712 11:55:47.2067
+采集库版本：
+sfit_pro_1.0_20220124_1468<RegisterSpi>
+</RegisterSpi>
+<SubscribePrivateTopic>
+	nResumeType [2]
+</SubscribePrivateTopic>
+<SubscribePublicTopic>
+	nResumeType [2]
+</SubscribePublicTopic>
+<RegisterFront>
+	pszFrontAddress [tcp://127.0.0.1:41205]
+</RegisterFront>
+<Init>
+</Init>

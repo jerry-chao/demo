@@ -1,5 +1,8 @@
-/build
+/demo/build
 *.log
-/bin
-bin/main
-/flow
+/demo/bin
+/demo/bin/main
+/demo/flow
+/x64
+/build
+build

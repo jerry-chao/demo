@@ -17,7 +17,8 @@ void get_time_str()
 
 int main()
 {
-    logfile = fopen("sys.log", "a");
+    logfile = fopen(".\\sys.log", "w");
+    LOG("start test programe");
     string g_chFrontaddr = getConfig("config", "FrontAddr");
     cout << "g_chFrontaddr = " << g_chFrontaddr << "\n" << endl;
     CTraderApi *pUserApi = new CTraderApi();

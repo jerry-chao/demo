@@ -24,16 +24,10 @@
     <ClInclude Include="getconfig.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="main.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="output.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="stdafx.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="targetver.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="ThostFtdcUserApiDataType.h" />
@@ -41,6 +35,9 @@
     <ClInclude Include="ThostFtdcMdApi.h" />
     <ClInclude Include="ThostFtdcTraderApi.h" />
     <ClInclude Include="DataCollect.h" />
+    <ClInclude Include="timing.h" />
+    <ClInclude Include="qctpmdSpi.h" />
+    <ClInclude Include="strategy.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="traderSpi.cpp">
@@ -49,15 +46,14 @@
     <ClCompile Include="getconfig.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="stdafx.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="traderApi.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="trade.cpp" />
+    <ClCompile Include="cSimpleHandler.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="thosttraderapi_se.lib" />
@@ -69,5 +65,12 @@
     <None Include="thosttraderapi_se.dll" />
     <None Include="thostmduserapi_se.dll" />
     <None Include="WinDataCollect.dll" />
+    <None Include=".gitignore" />
+    <None Include="error.dtd" />
+    <None Include="readme.md" />
+    <None Include="transfer.sh" />
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="error.xml" />
   </ItemGroup>
 </Project>
