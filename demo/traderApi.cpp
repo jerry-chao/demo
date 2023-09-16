@@ -19,64 +19,39 @@ const char * CTraderApi::GetApiVersion()
 
 void CTraderApi::Release()
 {
-	XLOG_INFO("<Release>\n");
-	XLOG_INFO("</Release>\n");
-
+	XLOG_DEBUG("<Release>");
 	m_pApi->Release();
 };
 
 void CTraderApi::Init()
 {
-	XLOG_INFO("[{}] <Init>", time_str);
-	XLOG_INFO("</Init>\n");
-
+	XLOG_DEBUG("<Init>");
 	m_pApi->Init();
 };
 
 int CTraderApi::Join()
 {
-	XLOG_INFO("[{}] <Join>", time_str);
-	XLOG_INFO("</Join>\n");
-
+	XLOG_DEBUG("thread <Join>");
 	return m_pApi->Join();
 };
 const char* CTraderApi::GetTradingDay()
 {
-	XLOG_INFO("<GetTradingDay>\n");
-	XLOG_INFO("</GetTradingDay>\n");
-
+	XLOG_DEBUG("<GetTradingDay>");
 	return m_pApi->GetTradingDay();
 };
 
 void CTraderApi::RegisterFront(char* pszFrontAddress)
 {
-	XLOG_INFO("[{}] <RegisterFront>", time_str);
-	XLOG_INFO("pszFrontAddress [{}]", pszFrontAddress);
-	XLOG_INFO("</RegisterFront>\n");
-
 	m_pApi->RegisterFront(pszFrontAddress);
 }
 
 void CTraderApi::RegisterNameServer(char* pszNsAddress)
 {
-	XLOG_INFO("<RegisterNameServer>\n");
-	XLOG_INFO("pszNsAddress [{}]", pszNsAddress);
-	XLOG_INFO("</RegisterNameServer>\n");
-
 	m_pApi->RegisterNameServer(pszNsAddress);
 }
 
 void CTraderApi::RegisterFensUserInfo(CThostFtdcFensUserInfoField* pFensUserInfo)
 {
-	XLOG_INFO("<RegisterFensUserInfo>\n");
-	if (pFensUserInfo)
-	{
-		XLOG_INFO("BrokerID [{}]", pFensUserInfo->BrokerID);
-		XLOG_INFO("UserID [{}]", pFensUserInfo->UserID);
-		XLOG_INFO("LoginMode [%c]", pFensUserInfo->LoginMode);
-	}
-	XLOG_INFO("</RegisterFensUserInfo>\n");
-
 	m_pApi->RegisterFensUserInfo(pFensUserInfo);
 };
 
@@ -97,304 +72,84 @@ void CTraderApi::SubscribePublicTopic(THOST_TE_RESUME_TYPE nResumeType)
 
 int CTraderApi::ReqAuthenticate(CThostFtdcReqAuthenticateField* pReqAuthenticateField, int nRequestID)
 {
-	XLOG_INFO("[{}] <ReqAuthenticate>", time_str);
-	if (pReqAuthenticateField)
-	{
-		XLOG_INFO("BrokerID [{}]", pReqAuthenticateField->BrokerID);
-		XLOG_INFO("UserID [{}]", pReqAuthenticateField->UserID);
-		XLOG_INFO("UserProductInfo [{}]", pReqAuthenticateField->UserProductInfo);
-		XLOG_INFO("AuthCode [{}]", pReqAuthenticateField->AuthCode);
-		XLOG_INFO("AppID [{}]", pReqAuthenticateField->AppID);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
 	return m_pApi->ReqAuthenticate(pReqAuthenticateField, nRequestID);
 };
 
 
 int CTraderApi::RegisterUserSystemInfo(CThostFtdcUserSystemInfoField* pUserSystemInfo)
 {
-	XLOG_INFO("<RegisterUserSystemInfo>\n");
-	if (pUserSystemInfo)
-	{
-		XLOG_INFO("BrokerID [{}]", pUserSystemInfo->BrokerID);
-		XLOG_INFO("UserID [{}]", pUserSystemInfo->UserID);
-		XLOG_INFO("ClientSystemInfo [{}]", pUserSystemInfo->ClientSystemInfo);
-		XLOG_INFO("reserve1 [{}]", pUserSystemInfo->reserve1);
-		XLOG_INFO("ClientLoginTime [{}]", pUserSystemInfo->ClientLoginTime);
-		XLOG_INFO("ClientAppID [{}]", pUserSystemInfo->ClientAppID);
-		XLOG_INFO("ClientPublicIP [{}]", pUserSystemInfo->ClientPublicIP);
-		XLOG_INFO("ClientLoginRemark [{}]", pUserSystemInfo->ClientLoginRemark);
-		XLOG_INFO("ClientSystemInfoLen [{}]", pUserSystemInfo->ClientSystemInfoLen);
-		XLOG_INFO("ClientIPPort [{}]", pUserSystemInfo->ClientIPPort);
-	}
-	XLOG_INFO("</RegisterUserSystemInfo>\n");
-
 	return m_pApi->RegisterUserSystemInfo(pUserSystemInfo);
 };
 
 int CTraderApi::SubmitUserSystemInfo(CThostFtdcUserSystemInfoField* pUserSystemInfo)
 {
-	XLOG_INFO("<SubmitUserSystemInfo>\n");
-	if (pUserSystemInfo)
-	{
-		XLOG_INFO("BrokerID [{}]", pUserSystemInfo->BrokerID);
-		XLOG_INFO("UserID [{}]", pUserSystemInfo->UserID);
-		XLOG_INFO("ClientSystemInfo [{}]", pUserSystemInfo->ClientSystemInfo);
-		XLOG_INFO("reserve1 [{}]", pUserSystemInfo->reserve1);
-		XLOG_INFO("ClientLoginTime [{}]", pUserSystemInfo->ClientLoginTime);
-		XLOG_INFO("ClientAppID [{}]", pUserSystemInfo->ClientAppID);
-		XLOG_INFO("ClientPublicIP [{}]", pUserSystemInfo->ClientPublicIP);
-		XLOG_INFO("ClientLoginRemark [{}]", pUserSystemInfo->ClientLoginRemark);
-		XLOG_INFO("ClientSystemInfoLen [{}]", pUserSystemInfo->ClientSystemInfoLen);
-		XLOG_INFO("ClientIPPort [{}]", pUserSystemInfo->ClientIPPort);
-	}
-	XLOG_INFO("</SubmitUserSystemInfo>\n");
-
 	return m_pApi->SubmitUserSystemInfo(pUserSystemInfo);
 };
 
 int CTraderApi::ReqUserLogin(CThostFtdcReqUserLoginField* pReqUserLoginField, int nRequestID)
 {
-	XLOG_INFO("[{}] <ReqUserLogin>", time_str);
-	if (pReqUserLoginField)
-	{
-		XLOG_INFO("TradingDay [{}]", pReqUserLoginField->TradingDay);
-		XLOG_INFO("BrokerID [{}]", pReqUserLoginField->BrokerID);
-		XLOG_INFO("UserID [{}]", pReqUserLoginField->UserID);
-		XLOG_INFO("Password [{}]", pReqUserLoginField->Password);
-		XLOG_INFO("UserProductInfo [{}]", pReqUserLoginField->UserProductInfo);
-		XLOG_INFO("InterfaceProductInfo [{}]", pReqUserLoginField->InterfaceProductInfo);
-		XLOG_INFO("ProtocolInfo [{}]", pReqUserLoginField->ProtocolInfo);
-		XLOG_INFO("MacAddress [{}]", pReqUserLoginField->MacAddress);
-		XLOG_INFO("OneTimePassword [{}]", pReqUserLoginField->OneTimePassword);
-		XLOG_INFO("reserve1 [{}]", pReqUserLoginField->reserve1);
-		XLOG_INFO("LoginRemark [{}]", pReqUserLoginField->LoginRemark);
-		XLOG_INFO("ClientIPAddress [{}]", pReqUserLoginField->ClientIPAddress);
-		XLOG_INFO("ClientIPPort [{}]", pReqUserLoginField->ClientIPPort);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqUserLogin>\n");
-
+	XLOG_INFO("<ReqUserLogin>, userID: {}", pReqUserLoginField->UserID);
 	return m_pApi->ReqUserLogin(pReqUserLoginField, nRequestID);
 };
 
 
 int CTraderApi::ReqUserLogout(CThostFtdcUserLogoutField* pUserLogout, int nRequestID)
 {
-	XLOG_INFO("<ReqUserLogout>\n");
-	if (pUserLogout)
-	{
-		XLOG_INFO("BrokerID [{}]", pUserLogout->BrokerID);
-		XLOG_INFO("UserID [{}]", pUserLogout->UserID);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqUserLogout>\n");
-
+	XLOG_INFO("<ReqUserLogout>, UserID: {}, nRequestID: {}", pUserLogout->UserID, nRequestID);
 	return m_pApi->ReqUserLogout(pUserLogout, nRequestID);
 };
 
 
 int CTraderApi::ReqUserPasswordUpdate(CThostFtdcUserPasswordUpdateField* pUserPasswordUpdate, int nRequestID)
 {
-	XLOG_INFO("<ReqUserPasswordUpdate>\n");
-	if (pUserPasswordUpdate)
-	{
-		XLOG_INFO("BrokerID [{}]", pUserPasswordUpdate->BrokerID);
-		XLOG_INFO("UserID [{}]", pUserPasswordUpdate->UserID);
-		XLOG_INFO("OldPassword [{}]", pUserPasswordUpdate->OldPassword);
-		XLOG_INFO("NewPassword [{}]", pUserPasswordUpdate->NewPassword);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqUserPasswordUpdate>\n");
-
 	return m_pApi->ReqUserPasswordUpdate(pUserPasswordUpdate, nRequestID);
 };
 
 
 int CTraderApi::ReqTradingAccountPasswordUpdate(CThostFtdcTradingAccountPasswordUpdateField* pTradingAccountPasswordUpdate, int nRequestID)
 {
-	XLOG_INFO("<ReqTradingAccountPasswordUpdate>\n");
-	if (pTradingAccountPasswordUpdate)
-	{
-		XLOG_INFO("BrokerID [{}]", pTradingAccountPasswordUpdate->BrokerID);
-		XLOG_INFO("AccountID [{}]", pTradingAccountPasswordUpdate->AccountID);
-		XLOG_INFO("OldPassword [{}]", pTradingAccountPasswordUpdate->OldPassword);
-		XLOG_INFO("NewPassword [{}]", pTradingAccountPasswordUpdate->NewPassword);
-		XLOG_INFO("CurrencyID [{}]", pTradingAccountPasswordUpdate->CurrencyID);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqTradingAccountPasswordUpdate>\n");
-
 	return m_pApi->ReqTradingAccountPasswordUpdate(pTradingAccountPasswordUpdate, nRequestID);
 };
 
 
 int CTraderApi::ReqUserAuthMethod(CThostFtdcReqUserAuthMethodField* pReqUserAuthMethod, int nRequestID)
 {
-	XLOG_INFO("<ReqUserAuthMethod>\n");
-	if (pReqUserAuthMethod)
-	{
-		XLOG_INFO("TradingDay [{}]", pReqUserAuthMethod->TradingDay);
-		XLOG_INFO("BrokerID [{}]", pReqUserAuthMethod->BrokerID);
-		XLOG_INFO("UserID [{}]", pReqUserAuthMethod->UserID);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqUserAuthMethod>\n");
-
 	return m_pApi->ReqUserAuthMethod(pReqUserAuthMethod, nRequestID);
 };
 
 
 int CTraderApi::ReqGenUserCaptcha(CThostFtdcReqGenUserCaptchaField* pReqGenUserCaptcha, int nRequestID)
 {
-	XLOG_INFO("<ReqGenUserCaptcha>\n");
-	if (pReqGenUserCaptcha)
-	{
-		XLOG_INFO("TradingDay [{}]", pReqGenUserCaptcha->TradingDay);
-		XLOG_INFO("BrokerID [{}]", pReqGenUserCaptcha->BrokerID);
-		XLOG_INFO("UserID [{}]", pReqGenUserCaptcha->UserID);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqGenUserCaptcha>\n");
-
 	return m_pApi->ReqGenUserCaptcha(pReqGenUserCaptcha, nRequestID);
 };
 
 
 int CTraderApi::ReqGenUserText(CThostFtdcReqGenUserTextField* pReqGenUserText, int nRequestID)
 {
-	XLOG_INFO("<ReqGenUserText>\n");
-	if (pReqGenUserText)
-	{
-		XLOG_INFO("TradingDay [{}]", pReqGenUserText->TradingDay);
-		XLOG_INFO("BrokerID [{}]", pReqGenUserText->BrokerID);
-		XLOG_INFO("UserID [{}]", pReqGenUserText->UserID);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqGenUserText>\n");
-
 	return m_pApi->ReqGenUserText(pReqGenUserText, nRequestID);
 };
 
 
 int CTraderApi::ReqUserLoginWithCaptcha(CThostFtdcReqUserLoginWithCaptchaField* pReqUserLoginWithCaptcha, int nRequestID)
 {
-	XLOG_INFO("<ReqUserLoginWithCaptcha>\n");
-	if (pReqUserLoginWithCaptcha)
-	{
-		XLOG_INFO("TradingDay [{}]", pReqUserLoginWithCaptcha->TradingDay);
-		XLOG_INFO("BrokerID [{}]", pReqUserLoginWithCaptcha->BrokerID);
-		XLOG_INFO("UserID [{}]", pReqUserLoginWithCaptcha->UserID);
-		XLOG_INFO("Password [{}]", pReqUserLoginWithCaptcha->Password);
-		XLOG_INFO("UserProductInfo [{}]", pReqUserLoginWithCaptcha->UserProductInfo);
-		XLOG_INFO("InterfaceProductInfo [{}]", pReqUserLoginWithCaptcha->InterfaceProductInfo);
-		XLOG_INFO("ProtocolInfo [{}]", pReqUserLoginWithCaptcha->ProtocolInfo);
-		XLOG_INFO("MacAddress [{}]", pReqUserLoginWithCaptcha->MacAddress);
-		XLOG_INFO("reserve1 [{}]", pReqUserLoginWithCaptcha->reserve1);
-		XLOG_INFO("LoginRemark [{}]", pReqUserLoginWithCaptcha->LoginRemark);
-		XLOG_INFO("Captcha [{}]", pReqUserLoginWithCaptcha->Captcha);
-		XLOG_INFO("ClientIPAddress [{}]", pReqUserLoginWithCaptcha->ClientIPAddress);
-		XLOG_INFO("ClientIPPort [{}]", pReqUserLoginWithCaptcha->ClientIPPort);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqUserLoginWithCaptcha>\n");
-
 	return m_pApi->ReqUserLoginWithCaptcha(pReqUserLoginWithCaptcha, nRequestID);
 };
 
 
 int CTraderApi::ReqUserLoginWithText(CThostFtdcReqUserLoginWithTextField* pReqUserLoginWithText, int nRequestID)
 {
-	XLOG_INFO("<ReqUserLoginWithText>\n");
-	if (pReqUserLoginWithText)
-	{
-		XLOG_INFO("TradingDay [{}]", pReqUserLoginWithText->TradingDay);
-		XLOG_INFO("BrokerID [{}]", pReqUserLoginWithText->BrokerID);
-		XLOG_INFO("UserID [{}]", pReqUserLoginWithText->UserID);
-		XLOG_INFO("Password [{}]", pReqUserLoginWithText->Password);
-		XLOG_INFO("UserProductInfo [{}]", pReqUserLoginWithText->UserProductInfo);
-		XLOG_INFO("InterfaceProductInfo [{}]", pReqUserLoginWithText->InterfaceProductInfo);
-		XLOG_INFO("ProtocolInfo [{}]", pReqUserLoginWithText->ProtocolInfo);
-		XLOG_INFO("MacAddress [{}]", pReqUserLoginWithText->MacAddress);
-		XLOG_INFO("reserve1 [{}]", pReqUserLoginWithText->reserve1);
-		XLOG_INFO("LoginRemark [{}]", pReqUserLoginWithText->LoginRemark);
-		XLOG_INFO("Text [{}]", pReqUserLoginWithText->Text);
-		XLOG_INFO("ClientIPAddress [{}]", pReqUserLoginWithText->ClientIPAddress);
-		XLOG_INFO("ClientIPPort [{}]", pReqUserLoginWithText->ClientIPPort);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqUserLoginWithText>\n");
-
 	return m_pApi->ReqUserLoginWithText(pReqUserLoginWithText, nRequestID);
 };
 
 
 int CTraderApi::ReqUserLoginWithOTP(CThostFtdcReqUserLoginWithOTPField* pReqUserLoginWithOTP, int nRequestID)
 {
-	XLOG_INFO("<ReqUserLoginWithOTP>\n");
-	if (pReqUserLoginWithOTP)
-	{
-		XLOG_INFO("TradingDay [{}]", pReqUserLoginWithOTP->TradingDay);
-		XLOG_INFO("BrokerID [{}]", pReqUserLoginWithOTP->BrokerID);
-		XLOG_INFO("UserID [{}]", pReqUserLoginWithOTP->UserID);
-		XLOG_INFO("Password [{}]", pReqUserLoginWithOTP->Password);
-		XLOG_INFO("UserProductInfo [{}]", pReqUserLoginWithOTP->UserProductInfo);
-		XLOG_INFO("InterfaceProductInfo [{}]", pReqUserLoginWithOTP->InterfaceProductInfo);
-		XLOG_INFO("ProtocolInfo [{}]", pReqUserLoginWithOTP->ProtocolInfo);
-		XLOG_INFO("MacAddress [{}]", pReqUserLoginWithOTP->MacAddress);
-		XLOG_INFO("reserve1 [{}]", pReqUserLoginWithOTP->reserve1);
-		XLOG_INFO("LoginRemark [{}]", pReqUserLoginWithOTP->LoginRemark);
-		XLOG_INFO("OTPPassword [{}]", pReqUserLoginWithOTP->OTPPassword);
-		XLOG_INFO("ClientIPAddress [{}]", pReqUserLoginWithOTP->ClientIPAddress);
-		XLOG_INFO("ClientIPPort [{}]", pReqUserLoginWithOTP->ClientIPPort);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqUserLoginWithOTP>\n");
-
 	return m_pApi->ReqUserLoginWithOTP(pReqUserLoginWithOTP, nRequestID);
 };
 
 
 int CTraderApi::ReqOrderInsert(CThostFtdcInputOrderField* pInputOrder, int nRequestID)
 {
-	XLOG_INFO("[{}] <ReqOrderInsert>", time_str);
-	if (pInputOrder)
-	{
-		XLOG_INFO("BrokerID [{}]", pInputOrder->BrokerID);
-		XLOG_INFO("InvestorID [{}]", pInputOrder->InvestorID);
-		XLOG_INFO("reserve1 [{}]", pInputOrder->reserve1);
-		XLOG_INFO("OrderRef [{}]", pInputOrder->OrderRef);
-		XLOG_INFO("UserID [{}]", pInputOrder->UserID);
-		XLOG_INFO("CombOffsetFlag [{}]", pInputOrder->CombOffsetFlag);
-		XLOG_INFO("CombHedgeFlag [{}]", pInputOrder->CombHedgeFlag);
-		XLOG_INFO("GTDDate [{}]", pInputOrder->GTDDate);
-		XLOG_INFO("BusinessUnit [{}]", pInputOrder->BusinessUnit);
-		XLOG_INFO("ExchangeID [{}]", pInputOrder->ExchangeID);
-		XLOG_INFO("InvestUnitID [{}]", pInputOrder->InvestUnitID);
-		XLOG_INFO("AccountID [{}]", pInputOrder->AccountID);
-		XLOG_INFO("CurrencyID [{}]", pInputOrder->CurrencyID);
-		XLOG_INFO("ClientID [{}]", pInputOrder->ClientID);
-		XLOG_INFO("reserve2 [{}]", pInputOrder->reserve2);
-		XLOG_INFO("MacAddress [{}]", pInputOrder->MacAddress);
-		XLOG_INFO("InstrumentID [{}]", pInputOrder->InstrumentID);
-		XLOG_INFO("IPAddress [{}]", pInputOrder->IPAddress);
-		XLOG_INFO("VolumeTotalOriginal [{}]", pInputOrder->VolumeTotalOriginal);
-		XLOG_INFO("MinVolume [{}]", pInputOrder->MinVolume);
-		XLOG_INFO("IsAutoSuspend [{}]", pInputOrder->IsAutoSuspend);
-		XLOG_INFO("RequestID [{}]", pInputOrder->RequestID);
-		XLOG_INFO("UserForceClose [{}]", pInputOrder->UserForceClose);
-		XLOG_INFO("IsSwapOrder [{}]", pInputOrder->IsSwapOrder);
-		XLOG_INFO("OrderPriceType [%c]", pInputOrder->OrderPriceType);
-		XLOG_INFO("Direction [%c]", pInputOrder->Direction);
-		XLOG_INFO("TimeCondition [%c]", pInputOrder->TimeCondition);
-		XLOG_INFO("VolumeCondition [%c]", pInputOrder->VolumeCondition);
-		XLOG_INFO("ContingentCondition [%c]", pInputOrder->ContingentCondition);
-		XLOG_INFO("ForceCloseReason [%c]", pInputOrder->ForceCloseReason);
-		XLOG_INFO("LimitPrice [%.8lf]", pInputOrder->LimitPrice);
-		XLOG_INFO("StopPrice [%.8lf]", pInputOrder->StopPrice);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-
 	return m_pApi->ReqOrderInsert(pInputOrder, nRequestID);
 };
 
@@ -542,19 +297,6 @@ int CTraderApi::ReqQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField* pQryMaxOr
 
 int CTraderApi::ReqSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField* pSettlementInfoConfirm, int nRequestID)
 {
-	XLOG_INFO("[{}] <ReqSettlementInfoConfirm>", time_str);
-	if (pSettlementInfoConfirm)
-	{
-		XLOG_INFO("BrokerID [{}]", pSettlementInfoConfirm->BrokerID);
-		XLOG_INFO("InvestorID [{}]", pSettlementInfoConfirm->InvestorID);
-		XLOG_INFO("ConfirmDate [{}]", pSettlementInfoConfirm->ConfirmDate);
-		XLOG_INFO("ConfirmTime [{}]", pSettlementInfoConfirm->ConfirmTime);
-		XLOG_INFO("AccountID [{}]", pSettlementInfoConfirm->AccountID);
-		XLOG_INFO("CurrencyID [{}]", pSettlementInfoConfirm->CurrencyID);
-		XLOG_INFO("SettlementID [{}]", pSettlementInfoConfirm->SettlementID);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-
 	return m_pApi->ReqSettlementInfoConfirm(pSettlementInfoConfirm, nRequestID);
 };
 
@@ -916,37 +658,12 @@ int CTraderApi::ReqQryTrade(CThostFtdcQryTradeField* pQryTrade, int nRequestID)
 
 int CTraderApi::ReqQryInvestorPosition(CThostFtdcQryInvestorPositionField* pQryInvestorPosition, int nRequestID)
 {
-	XLOG_INFO("<ReqQryInvestorPosition>\n");
-	if (pQryInvestorPosition)
-	{
-		XLOG_INFO("BrokerID [{}]", pQryInvestorPosition->BrokerID);
-		XLOG_INFO("InvestorID [{}]", pQryInvestorPosition->InvestorID);
-		XLOG_INFO("reserve1 [{}]", pQryInvestorPosition->reserve1);
-		XLOG_INFO("ExchangeID [{}]", pQryInvestorPosition->ExchangeID);
-		XLOG_INFO("InvestUnitID [{}]", pQryInvestorPosition->InvestUnitID);
-		XLOG_INFO("InstrumentID [{}]", pQryInvestorPosition->InstrumentID);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqQryInvestorPosition>\n");
-
 	return m_pApi->ReqQryInvestorPosition(pQryInvestorPosition, nRequestID);
 };
 
 
 int CTraderApi::ReqQryTradingAccount(CThostFtdcQryTradingAccountField* pQryTradingAccount, int nRequestID)
 {
-	XLOG_INFO("<ReqQryTradingAccount>\n");
-	if (pQryTradingAccount)
-	{
-		XLOG_INFO("BrokerID [{}]", pQryTradingAccount->BrokerID);
-		XLOG_INFO("InvestorID [{}]", pQryTradingAccount->InvestorID);
-		XLOG_INFO("CurrencyID [{}]", pQryTradingAccount->CurrencyID);
-		XLOG_INFO("AccountID [{}]", pQryTradingAccount->AccountID);
-		XLOG_INFO("BizType [%c]", pQryTradingAccount->BizType);
-	}
-	XLOG_INFO("nRequestID [{}]", nRequestID);
-	XLOG_INFO("</ReqQryTradingAccount>\n");
-
 	return m_pApi->ReqQryTradingAccount(pQryTradingAccount, nRequestID);
 };
 

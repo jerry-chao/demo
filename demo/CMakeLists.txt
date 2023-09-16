@@ -8,7 +8,7 @@ aux_source_directory(. SRC_LIST)
 
 # set(CMAKE_C_COMPILER "/usr/bin/gcc")
 # set(CMAKE_CXX_COMPILER "/usr/bin/g++")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-c++11-extensions -Wno-unused-value -Wparentheses -Wno-conversion -Wformat-security")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-c++11-extensions -Wno-unused-value -Wparentheses -Wno-conversion -Wformat-security -pthread")
 add_compile_options(-Wno-invalid-source-encoding)
 
 include_directories (${PROJECT_SOURCE_DIR}) #指定头文件路径

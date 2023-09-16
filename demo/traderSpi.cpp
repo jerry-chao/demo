@@ -23,55 +23,13 @@ void CTraderSpi::OnHeartBeatWarning(int nTimeLapse)
 
 void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthenticateField, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("[{}] <OnRspAuthenticate> ", time_str);
-	if (pRspAuthenticateField)
-	{
-		XLOG_INFO("BrokerID [{}] ", pRspAuthenticateField->BrokerID);
-		XLOG_INFO("UserID [{}] ", pRspAuthenticateField->UserID);
-		XLOG_INFO("UserProductInfo [{}] ", pRspAuthenticateField->UserProductInfo);
-		XLOG_INFO("AppID [{}] ", pRspAuthenticateField->AppID);
-		XLOG_INFO("AppType [%c] ", pRspAuthenticateField->AppType);
-	}
-	if (pRspInfo)
-	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
-		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
-	}
-	XLOG_INFO("nRequestID [{}] ", nRequestID);
-	XLOG_INFO("bIsLast [{}] ", bIsLast);
-	XLOG_INFO("</OnRspAuthenticate>\n");
+	XLOG_INFO("<OnRspAuthenticate> ErrorID=[{}], ErrorMsg=[{}]", pRspInfo->ErrorID, pRspInfo->ErrorMsg);
 	this->ReqUserLogin();
 };
 
 void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("[{}] <OnRspUserLogin> ", time_str);
-	if (pRspUserLogin)
-	{
-		XLOG_INFO("TradingDay [{}] ", pRspUserLogin->TradingDay);
-		XLOG_INFO("LoginTime [{}] ", pRspUserLogin->LoginTime);
-		XLOG_INFO("BrokerID [{}] ", pRspUserLogin->BrokerID);
-		XLOG_INFO("UserID [{}] ", pRspUserLogin->UserID);
-		XLOG_INFO("SystemName [{}] ", pRspUserLogin->SystemName);
-		XLOG_INFO("MaxOrderRef [{}] ", pRspUserLogin->MaxOrderRef);
-		XLOG_INFO("SHFETime [{}] ", pRspUserLogin->SHFETime);
-		XLOG_INFO("DCETime [{}] ", pRspUserLogin->DCETime);
-		XLOG_INFO("CZCETime [{}] ", pRspUserLogin->CZCETime);
-		XLOG_INFO("FFEXTime [{}] ", pRspUserLogin->FFEXTime);
-		XLOG_INFO("INETime [{}] ", pRspUserLogin->INETime);
-		XLOG_INFO("SysVersion [{}] ", pRspUserLogin->SysVersion);
-		XLOG_INFO("GFEXTime [{}] ", pRspUserLogin->GFEXTime);
-		XLOG_INFO("FrontID [{}] ", pRspUserLogin->FrontID);
-		XLOG_INFO("SessionID [{}] ", pRspUserLogin->SessionID);
-	}
-	if (pRspInfo)
-	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
-		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
-	}
-	XLOG_INFO("nRequestID [{}] ", nRequestID);
-	XLOG_INFO("bIsLast [{}] ", bIsLast);
-	XLOG_INFO("</OnRspUserLogin>\n");
+	XLOG_INFO("<OnRspUserLogin> ErrorID=[{}], ErrorMsg=[{}], nRequestID=[{}], isLast=[{}]", pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
 	this->ReqSettlementInfoConfirm();
 };
 
@@ -190,46 +148,9 @@ void CTraderSpi::OnRspGenUserText(CThostFtdcRspGenUserTextField *pRspGenUserText
 
 void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("[{}] <OnRspOrderInsert> ", time_str);
-	if (pInputOrder)
-	{
-		XLOG_INFO("BrokerID [{}] ", pInputOrder->BrokerID);
-		XLOG_INFO("InvestorID [{}] ", pInputOrder->InvestorID);
-		XLOG_INFO("reserve1 [{}] ", pInputOrder->reserve1);
-		XLOG_INFO("OrderRef [{}] ", pInputOrder->OrderRef);
-		XLOG_INFO("UserID [{}] ", pInputOrder->UserID);
-		XLOG_INFO("CombOffsetFlag [{}] ", pInputOrder->CombOffsetFlag);
-		XLOG_INFO("CombHedgeFlag [{}] ", pInputOrder->CombHedgeFlag);
-		XLOG_INFO("GTDDate [{}] ", pInputOrder->GTDDate);
-		XLOG_INFO("BusinessUnit [{}] ", pInputOrder->BusinessUnit);
-		XLOG_INFO("ExchangeID [{}] ", pInputOrder->ExchangeID);
-		XLOG_INFO("InvestUnitID [{}] ", pInputOrder->InvestUnitID);
-		XLOG_INFO("AccountID [{}] ", pInputOrder->AccountID);
-		XLOG_INFO("CurrencyID [{}] ", pInputOrder->CurrencyID);
-		XLOG_INFO("ClientID [{}] ", pInputOrder->ClientID);
-		XLOG_INFO("reserve2 [{}] ", pInputOrder->reserve2);
-		XLOG_INFO("MacAddress [{}] ", pInputOrder->MacAddress);
-		XLOG_INFO("InstrumentID [{}] ", pInputOrder->InstrumentID);
-		XLOG_INFO("IPAddress [{}] ", pInputOrder->IPAddress);
-		XLOG_INFO("VolumeTotalOriginal [{}] ", pInputOrder->VolumeTotalOriginal);
-		XLOG_INFO("MinVolume [{}] ", pInputOrder->MinVolume);
-		XLOG_INFO("IsAutoSuspend [{}] ", pInputOrder->IsAutoSuspend);
-		XLOG_INFO("RequestID [{}] ", pInputOrder->RequestID);
-		XLOG_INFO("UserForceClose [{}] ", pInputOrder->UserForceClose);
-		XLOG_INFO("IsSwapOrder [{}] ", pInputOrder->IsSwapOrder);
-		XLOG_INFO("OrderPriceType [%c] ", pInputOrder->OrderPriceType);
-		XLOG_INFO("Direction [%c] ", pInputOrder->Direction);
-		XLOG_INFO("TimeCondition [%c] ", pInputOrder->TimeCondition);
-		XLOG_INFO("VolumeCondition [%c] ", pInputOrder->VolumeCondition);
-		XLOG_INFO("ContingentCondition [%c] ", pInputOrder->ContingentCondition);
-		XLOG_INFO("ForceCloseReason [%c] ", pInputOrder->ForceCloseReason);
-		XLOG_INFO("LimitPrice [%.8lf] ", pInputOrder->LimitPrice);
-		XLOG_INFO("StopPrice [%.8lf] ", pInputOrder->StopPrice);
-	}
+	XLOG_INFO("<OnRspOrderInsert> UserID=[{}], AccountID=[{}], CombOffsetFlag=[{}], RequestID=[{}], Direction=[{}], LimitPrice=[{}], StopPrice=[{}], ErrorID=[{}], ErrorMsg=[{}]", pInputOrder->UserID, pInputOrder->AccountID, pInputOrder->CombOffsetFlag, pInputOrder->RequestID, pInputOrder->Direction, pInputOrder->LimitPrice, pInputOrder->StopPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
-		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 		if (pRspInfo->ErrorID == 50)
 		{
 			// sell again with old
@@ -248,9 +169,6 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 			}
 		}
 	}
-	XLOG_INFO("nRequestID [{}] ", nRequestID);
-	XLOG_INFO("bIsLast [{}] ", bIsLast);
-	XLOG_INFO("</OnRspOrderInsert>\n");
 };
 
 void CTraderSpi::OnRspParkedOrderInsert(CThostFtdcParkedOrderField *pParkedOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
@@ -409,26 +327,7 @@ void CTraderSpi::OnRspQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField *pQryMa
 
 void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField *pSettlementInfoConfirm, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("[{}] <OnRspSettlementInfoConfirm> ", time_str);
-	if (pSettlementInfoConfirm)
-	{
-		XLOG_INFO("BrokerID [{}] ", pSettlementInfoConfirm->BrokerID);
-		XLOG_INFO("InvestorID [{}] ", pSettlementInfoConfirm->InvestorID);
-		XLOG_INFO("ConfirmDate [{}] ", pSettlementInfoConfirm->ConfirmDate);
-		XLOG_INFO("ConfirmTime [{}] ", pSettlementInfoConfirm->ConfirmTime);
-		XLOG_INFO("AccountID [{}] ", pSettlementInfoConfirm->AccountID);
-		XLOG_INFO("CurrencyID [{}] ", pSettlementInfoConfirm->CurrencyID);
-		XLOG_INFO("SettlementID [{}] ", pSettlementInfoConfirm->SettlementID);
-	}
-	if (pRspInfo)
-	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
-		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
-	}
-	XLOG_INFO("nRequestID [{}] ", nRequestID);
-	XLOG_INFO("bIsLast [{}] ", bIsLast);
-	XLOG_INFO("</OnRspSettlementInfoConfirm>\n");
-
+	XLOG_INFO("<OnRspSettlementInfoConfirm>, ConfirmDate=[{}], ConfirmTime=[{}], AccountID=[{}], ErrorID=[{}], ErrorMsg=[{}], nRequestID=[{}], isLast=[{}]", pSettlementInfoConfirm->ConfirmDate, pSettlementInfoConfirm->ConfirmTime, pSettlementInfoConfirm->AccountID, pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
 	// this->ReqQryInvestorPosition();
 	// this->ReqQryTradingAccount();
 	// this->ReqQryInvestorPositionDetail();
@@ -2451,78 +2350,7 @@ void CTraderSpi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bo
 };
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
-	XLOG_INFO("[{}] <OnRtnOrder> ", time_str);
-	if (pOrder)
-	{
-		XLOG_INFO("RequestID [{}] ", pOrder->RequestID);
-		XLOG_INFO("BrokerID [{}] ", pOrder->BrokerID);
-		XLOG_INFO("InvestorID [{}] ", pOrder->InvestorID);
-		XLOG_INFO("reserve1 [{}] ", pOrder->reserve1);
-		XLOG_INFO("OrderRef [{}] ", pOrder->OrderRef);
-		XLOG_INFO("UserID [{}] ", pOrder->UserID);
-		XLOG_INFO("CombOffsetFlag [{}] ", pOrder->CombOffsetFlag);
-		XLOG_INFO("CombHedgeFlag [{}] ", pOrder->CombHedgeFlag);
-		XLOG_INFO("GTDDate [{}] ", pOrder->GTDDate);
-		XLOG_INFO("BusinessUnit [{}] ", pOrder->BusinessUnit);
-		XLOG_INFO("OrderLocalID [{}] ", pOrder->OrderLocalID);
-		XLOG_INFO("ExchangeID [{}] ", pOrder->ExchangeID);
-		XLOG_INFO("ParticipantID [{}] ", pOrder->ParticipantID);
-		XLOG_INFO("ClientID [{}] ", pOrder->ClientID);
-		XLOG_INFO("reserve2 [{}] ", pOrder->reserve2);
-		XLOG_INFO("TraderID [{}] ", pOrder->TraderID);
-		XLOG_INFO("TradingDay [{}] ", pOrder->TradingDay);
-		XLOG_INFO("OrderSysID [{}] ", pOrder->OrderSysID);
-		XLOG_INFO("InsertDate [{}] ", pOrder->InsertDate);
-		XLOG_INFO("InsertTime [{}] ", pOrder->InsertTime);
-		XLOG_INFO("ActiveTime [{}] ", pOrder->ActiveTime);
-		XLOG_INFO("SuspendTime [{}] ", pOrder->SuspendTime);
-		XLOG_INFO("UpdateTime [{}] ", pOrder->UpdateTime);
-		XLOG_INFO("CancelTime [{}] ", pOrder->CancelTime);
-		XLOG_INFO("ActiveTraderID [{}] ", pOrder->ActiveTraderID);
-		XLOG_INFO("ClearingPartID [{}] ", pOrder->ClearingPartID);
-		XLOG_INFO("UserProductInfo [{}] ", pOrder->UserProductInfo);
-		XLOG_INFO("StatusMsg [{}] ", pOrder->StatusMsg);
-		XLOG_INFO("ActiveUserID [{}] ", pOrder->ActiveUserID);
-		XLOG_INFO("RelativeOrderSysID [{}] ", pOrder->RelativeOrderSysID);
-		XLOG_INFO("BranchID [{}] ", pOrder->BranchID);
-		XLOG_INFO("InvestUnitID [{}] ", pOrder->InvestUnitID);
-		XLOG_INFO("AccountID [{}] ", pOrder->AccountID);
-		XLOG_INFO("CurrencyID [{}] ", pOrder->CurrencyID);
-		XLOG_INFO("reserve3 [{}] ", pOrder->reserve3);
-		XLOG_INFO("MacAddress [{}] ", pOrder->MacAddress);
-		XLOG_INFO("InstrumentID [{}] ", pOrder->InstrumentID);
-		XLOG_INFO("ExchangeInstID [{}] ", pOrder->ExchangeInstID);
-		XLOG_INFO("IPAddress [{}] ", pOrder->IPAddress);
-		XLOG_INFO("VolumeTotalOriginal [{}] ", pOrder->VolumeTotalOriginal);
-		XLOG_INFO("MinVolume [{}] ", pOrder->MinVolume);
-		XLOG_INFO("IsAutoSuspend [{}] ", pOrder->IsAutoSuspend);
-		XLOG_INFO("InstallID [{}] ", pOrder->InstallID);
-		XLOG_INFO("NotifySequence [{}] ", pOrder->NotifySequence);
-		XLOG_INFO("SettlementID [{}] ", pOrder->SettlementID);
-		XLOG_INFO("VolumeTraded [{}] ", pOrder->VolumeTraded);
-		XLOG_INFO("VolumeTotal [{}] ", pOrder->VolumeTotal);
-		XLOG_INFO("SequenceNo [{}] ", pOrder->SequenceNo);
-		XLOG_INFO("FrontID [{}] ", pOrder->FrontID);
-		XLOG_INFO("SessionID [{}] ", pOrder->SessionID);
-		XLOG_INFO("UserForceClose [{}] ", pOrder->UserForceClose);
-		XLOG_INFO("BrokerOrderSeq [{}] ", pOrder->BrokerOrderSeq);
-		XLOG_INFO("ZCETotalTradedVolume [{}] ", pOrder->ZCETotalTradedVolume);
-		XLOG_INFO("IsSwapOrder [{}] ", pOrder->IsSwapOrder);
-		XLOG_INFO("OrderPriceType [%c] ", pOrder->OrderPriceType);
-		XLOG_INFO("Direction [%c] ", pOrder->Direction);
-		XLOG_INFO("TimeCondition [%c] ", pOrder->TimeCondition);
-		XLOG_INFO("VolumeCondition [%c] ", pOrder->VolumeCondition);
-		XLOG_INFO("ContingentCondition [%c] ", pOrder->ContingentCondition);
-		XLOG_INFO("ForceCloseReason [%c] ", pOrder->ForceCloseReason);
-		XLOG_INFO("OrderSubmitStatus [%c] ", pOrder->OrderSubmitStatus);
-		XLOG_INFO("OrderSource [%c] ", pOrder->OrderSource);
-		XLOG_INFO("OrderStatus [%c] ", pOrder->OrderStatus);
-		XLOG_INFO("OrderType [%c] ", pOrder->OrderType);
-		XLOG_INFO("LimitPrice [%.8lf] ", pOrder->LimitPrice);
-		XLOG_INFO("StopPrice [%.8lf] ", pOrder->StopPrice);
-	}
-	XLOG_INFO("</OnRtnOrder>\n");
-
+	XLOG_INFO("<OnRtnOrder> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{}], StopPrice=[{}]", pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
 	if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)
 	{
 		auto it = strategys.find(pOrder->RequestID);
@@ -2539,44 +2367,7 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 
 void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 {
-	XLOG_INFO("[{}] <OnRtnTrade> ", time_str);
-	if (pTrade)
-	{
-		XLOG_INFO("OnRtnTrade, BrokerID [{}] ", pTrade->BrokerID);
-		XLOG_INFO("InvestorID [{}] ", pTrade->InvestorID);
-		XLOG_INFO("reserve1 [{}] ", pTrade->reserve1);
-		XLOG_INFO("OrderRef [{}] ", pTrade->OrderRef);
-		XLOG_INFO("UserID [{}] ", pTrade->UserID);
-		XLOG_INFO("ExchangeID [{}] ", pTrade->ExchangeID);
-		XLOG_INFO("TradeID [{}] ", pTrade->TradeID);
-		XLOG_INFO("OrderSysID [{}] ", pTrade->OrderSysID);
-		XLOG_INFO("ParticipantID [{}] ", pTrade->ParticipantID);
-		XLOG_INFO("ClientID [{}] ", pTrade->ClientID);
-		XLOG_INFO("reserve2 [{}] ", pTrade->reserve2);
-		XLOG_INFO("TradeDate [{}] ", pTrade->TradeDate);
-		XLOG_INFO("TradeTime [{}] ", pTrade->TradeTime);
-		XLOG_INFO("TraderID [{}] ", pTrade->TraderID);
-		XLOG_INFO("OrderLocalID [{}] ", pTrade->OrderLocalID);
-		XLOG_INFO("ClearingPartID [{}] ", pTrade->ClearingPartID);
-		XLOG_INFO("BusinessUnit [{}] ", pTrade->BusinessUnit);
-		XLOG_INFO("TradingDay [{}] ", pTrade->TradingDay);
-		XLOG_INFO("InvestUnitID [{}] ", pTrade->InvestUnitID);
-		XLOG_INFO("InstrumentID [{}] ", pTrade->InstrumentID);
-		XLOG_INFO("ExchangeInstID [{}] ", pTrade->ExchangeInstID);
-		XLOG_INFO("Volume [{}] ", pTrade->Volume);
-		XLOG_INFO("SequenceNo [{}] ", pTrade->SequenceNo);
-		XLOG_INFO("SettlementID [{}] ", pTrade->SettlementID);
-		XLOG_INFO("BrokerOrderSeq [{}] ", pTrade->BrokerOrderSeq);
-		XLOG_INFO("Direction [%c] ", pTrade->Direction);
-		XLOG_INFO("TradingRole [%c] ", pTrade->TradingRole);
-		XLOG_INFO("OffsetFlag [%c] ", pTrade->OffsetFlag);
-		XLOG_INFO("HedgeFlag [%c] ", pTrade->HedgeFlag);
-		XLOG_INFO("TradeType [%c] ", pTrade->TradeType);
-		XLOG_INFO("PriceSource [%c] ", pTrade->PriceSource);
-		XLOG_INFO("TradeSource [%c] ", pTrade->TradeSource);
-		XLOG_INFO("Price [%.8lf] ", pTrade->Price);
-	}
-	XLOG_INFO("</OnRtnTrade>\n");
+	XLOG_INFO("<OnRtnTrade> UserID=[{}], OrderSysID=[{}], SequenceNo=[{}], Direction=[{}], OffsetFlag=[{}], Price=[{}]", pTrade->UserID, pTrade->OrderSysID, pTrade->SequenceNo, pTrade->Direction, pTrade->OffsetFlag, pTrade->Price);
 	auto strategy_id = atoi(pTrade->OrderSysID);
 	auto it = strategys.find(strategy_id);
 	if (it != strategys.end())
@@ -2606,110 +2397,15 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 };
 void CTraderSpi::OnErrRtnOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo)
 {
-	XLOG_INFO("[{}] <OnErrRtnOrderInsert> ", time_str);
-	if (pInputOrder)
-	{
-		XLOG_INFO("BrokerID [{}] ", pInputOrder->BrokerID);
-		XLOG_INFO("InvestorID [{}] ", pInputOrder->InvestorID);
-		XLOG_INFO("reserve1 [{}] ", pInputOrder->reserve1);
-		XLOG_INFO("OrderRef [{}] ", pInputOrder->OrderRef);
-		XLOG_INFO("UserID [{}] ", pInputOrder->UserID);
-		XLOG_INFO("CombOffsetFlag [{}] ", pInputOrder->CombOffsetFlag);
-		XLOG_INFO("CombHedgeFlag [{}] ", pInputOrder->CombHedgeFlag);
-		XLOG_INFO("GTDDate [{}] ", pInputOrder->GTDDate);
-		XLOG_INFO("BusinessUnit [{}] ", pInputOrder->BusinessUnit);
-		XLOG_INFO("ExchangeID [{}] ", pInputOrder->ExchangeID);
-		XLOG_INFO("InvestUnitID [{}] ", pInputOrder->InvestUnitID);
-		XLOG_INFO("AccountID [{}] ", pInputOrder->AccountID);
-		XLOG_INFO("CurrencyID [{}] ", pInputOrder->CurrencyID);
-		XLOG_INFO("ClientID [{}] ", pInputOrder->ClientID);
-		XLOG_INFO("reserve2 [{}] ", pInputOrder->reserve2);
-		XLOG_INFO("MacAddress [{}] ", pInputOrder->MacAddress);
-		XLOG_INFO("InstrumentID [{}] ", pInputOrder->InstrumentID);
-		XLOG_INFO("IPAddress [{}] ", pInputOrder->IPAddress);
-		XLOG_INFO("VolumeTotalOriginal [{}] ", pInputOrder->VolumeTotalOriginal);
-		XLOG_INFO("MinVolume [{}] ", pInputOrder->MinVolume);
-		XLOG_INFO("IsAutoSuspend [{}] ", pInputOrder->IsAutoSuspend);
-		XLOG_INFO("RequestID [{}] ", pInputOrder->RequestID);
-		XLOG_INFO("UserForceClose [{}] ", pInputOrder->UserForceClose);
-		XLOG_INFO("IsSwapOrder [{}] ", pInputOrder->IsSwapOrder);
-		XLOG_INFO("OrderPriceType [%c] ", pInputOrder->OrderPriceType);
-		XLOG_INFO("Direction [%c] ", pInputOrder->Direction);
-		XLOG_INFO("TimeCondition [%c] ", pInputOrder->TimeCondition);
-		XLOG_INFO("VolumeCondition [%c] ", pInputOrder->VolumeCondition);
-		XLOG_INFO("ContingentCondition [%c] ", pInputOrder->ContingentCondition);
-		XLOG_INFO("ForceCloseReason [%c] ", pInputOrder->ForceCloseReason);
-		XLOG_INFO("LimitPrice [%.8lf] ", pInputOrder->LimitPrice);
-		XLOG_INFO("StopPrice [%.8lf] ", pInputOrder->StopPrice);
-	}
-	if (pRspInfo)
-	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
-		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
-	}
-	XLOG_INFO("</OnErrRtnOrderInsert>\n");
+	XLOG_INFO("<OnErrRtnOrderInsert> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], LimitPrice=[{}], StopPrice=[{}], ErrorID=[{}], ErrorMsg=[{}]", pInputOrder->RequestID, pInputOrder->Direction, pInputOrder->CombOffsetFlag, pInputOrder->LimitPrice, pInputOrder->StopPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
 };
 void CTraderSpi::OnErrRtnOrderAction(CThostFtdcOrderActionField *pOrderAction, CThostFtdcRspInfoField *pRspInfo)
 {
-	XLOG_INFO("[{}] <OnErrRtnOrderAction> ", time_str);
-	if (pOrderAction)
-	{
-		XLOG_INFO("BrokerID [{}] ", pOrderAction->BrokerID);
-		XLOG_INFO("InvestorID [{}] ", pOrderAction->InvestorID);
-		XLOG_INFO("OrderRef [{}] ", pOrderAction->OrderRef);
-		XLOG_INFO("ExchangeID [{}] ", pOrderAction->ExchangeID);
-		XLOG_INFO("OrderSysID [{}] ", pOrderAction->OrderSysID);
-		XLOG_INFO("ActionDate [{}] ", pOrderAction->ActionDate);
-		XLOG_INFO("ActionTime [{}] ", pOrderAction->ActionTime);
-		XLOG_INFO("TraderID [{}] ", pOrderAction->TraderID);
-		XLOG_INFO("OrderLocalID [{}] ", pOrderAction->OrderLocalID);
-		XLOG_INFO("ActionLocalID [{}] ", pOrderAction->ActionLocalID);
-		XLOG_INFO("ParticipantID [{}] ", pOrderAction->ParticipantID);
-		XLOG_INFO("ClientID [{}] ", pOrderAction->ClientID);
-		XLOG_INFO("BusinessUnit [{}] ", pOrderAction->BusinessUnit);
-		XLOG_INFO("UserID [{}] ", pOrderAction->UserID);
-		XLOG_INFO("StatusMsg [{}] ", pOrderAction->StatusMsg);
-		XLOG_INFO("reserve1 [{}] ", pOrderAction->reserve1);
-		XLOG_INFO("BranchID [{}] ", pOrderAction->BranchID);
-		XLOG_INFO("InvestUnitID [{}] ", pOrderAction->InvestUnitID);
-		XLOG_INFO("reserve2 [{}] ", pOrderAction->reserve2);
-		XLOG_INFO("MacAddress [{}] ", pOrderAction->MacAddress);
-		XLOG_INFO("InstrumentID [{}] ", pOrderAction->InstrumentID);
-		XLOG_INFO("IPAddress [{}] ", pOrderAction->IPAddress);
-		XLOG_INFO("OrderActionRef [{}] ", pOrderAction->OrderActionRef);
-		XLOG_INFO("RequestID [{}] ", pOrderAction->RequestID);
-		XLOG_INFO("FrontID [{}] ", pOrderAction->FrontID);
-		XLOG_INFO("SessionID [{}] ", pOrderAction->SessionID);
-		XLOG_INFO("VolumeChange [{}] ", pOrderAction->VolumeChange);
-		XLOG_INFO("InstallID [{}] ", pOrderAction->InstallID);
-		XLOG_INFO("ActionFlag [%c] ", pOrderAction->ActionFlag);
-		XLOG_INFO("OrderActionStatus [%c] ", pOrderAction->OrderActionStatus);
-		XLOG_INFO("LimitPrice [%.8lf] ", pOrderAction->LimitPrice);
-	}
-	if (pRspInfo)
-	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
-		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
-	}
-	XLOG_INFO("</OnErrRtnOrderAction>\n");
+	XLOG_INFO("<OnErrRtnOrderAction> RequestID=[{}],ActionLocalID=[{}], OrderSysID=[{}], LimitPrice=[{}], ErrorID=[{}], ErrorMsg=[{}]", pOrderAction->RequestID, pOrderAction->ActionLocalID, pOrderAction->OrderSysID, pOrderAction->LimitPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
 };
 void CTraderSpi::OnRtnInstrumentStatus(CThostFtdcInstrumentStatusField *pInstrumentStatus)
 {
-	XLOG_INFO("[{}] <OnRtnInstrumentStatus> ", time_str);
-	if (pInstrumentStatus)
-	{
-		XLOG_INFO("ExchangeID [{}] ", pInstrumentStatus->ExchangeID);
-		XLOG_INFO("reserve1 [{}] ", pInstrumentStatus->reserve1);
-		XLOG_INFO("SettlementGroupID [{}] ", pInstrumentStatus->SettlementGroupID);
-		XLOG_INFO("reserve2 [{}] ", pInstrumentStatus->reserve2);
-		XLOG_INFO("EnterTime [{}] ", pInstrumentStatus->EnterTime);
-		XLOG_INFO("ExchangeInstID [{}] ", pInstrumentStatus->ExchangeInstID);
-		XLOG_INFO("InstrumentID [{}] ", pInstrumentStatus->InstrumentID);
-		XLOG_INFO("TradingSegmentSN [{}] ", pInstrumentStatus->TradingSegmentSN);
-		XLOG_INFO("InstrumentStatus [%c] ", pInstrumentStatus->InstrumentStatus);
-		XLOG_INFO("EnterReason [%c] ", pInstrumentStatus->EnterReason);
-	}
-	XLOG_INFO("</OnRtnInstrumentStatus>\n");
+	XLOG_INFO("<OnRtnInstrumentStatus> InstrumentID=[{}], InstrumentStatus=[{}], EnterReason=[{}]", pInstrumentStatus->InstrumentID, pInstrumentStatus->InstrumentStatus, pInstrumentStatus->EnterReason);
 };
 void CTraderSpi::OnRtnBulletin(CThostFtdcBulletinField *pBulletin)
 {

@@ -38,7 +38,7 @@ static inline int NowTimeToInt()
 	localtime_r(&now, &p);
 #endif // _WIN32
 
-	int now_int = p.tm_hour * 10000 + p.tm_min * 100 + p.tm_sec;
+	int now_int = p.tm_hour;
 	return now_int;
 }
 
@@ -123,8 +123,8 @@ private:
 		spdlog::drop_all(); // must do this
 	}
 
-	void* operator new(size_t size)
-	{}
+	void* operator new(size_t size) {
+	}
 
 	XLogger(const XLogger&) = delete;
 	XLogger& operator=(const XLogger&) = delete;

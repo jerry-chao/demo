@@ -13,9 +13,9 @@ void CTraderSpi::ReqAuthenticate()
     strcpy(a.UserID, g_chUserID);
     strcpy(a.AuthCode, g_chAuthCode);
     strcpy(a.AppID, g_chAppID);
-    int b = m_pUserApi->ReqAuthenticate(&a, nRequestID++);
-    XLOG_INFO("ReqAuthenticate = [{}]", b);
-    XLOG_INFO("</ReqAuthenticate>\n");
+    int b = m_pUserApi->ReqAuthenticate(&a, nRequestID);
+    XLOG_INFO("nRequestID [{}], ReqAuthenticate = [{}] </ReqAuthenticate>", nRequestID, b);
+    nRequestID++;
 }
 
 void CTraderSpi::ReqUserLogin()
@@ -42,8 +42,7 @@ void CTraderSpi::ReqSettlementInfoConfirm()
     strcpy(Confirm.BrokerID, g_chBrokerID);
     strcpy(Confirm.InvestorID, g_chInvestorID);
     int b = m_pUserApi->ReqSettlementInfoConfirm(&Confirm, nRequestID++);
-    XLOG_INFO((b == 0) ? "ReqSettlementInfoConfirm success, sequence=[{}]" : "ReqSettlementInfoConfirm failed, sequence=[{}]", b);
-    XLOG_INFO("</ReqSettlementInfoConfirm>\n");
+    XLOG_INFO("ReqSettlementInfoConfirm, sequence=[{}], g_chBrokerID=[{}], g_chInvestorID=[{}]", b, g_chBrokerID, g_chInvestorID);
 }
 
 void CTraderSpi::ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char combOffsetFlag, int price, int reqID)
@@ -72,8 +71,7 @@ void CTraderSpi::ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char
     ord.IsAutoSuspend = 0;
     strcpy(ord.ExchangeID, g_chExchangeID);
     int a = m_pUserApi->ReqOrderInsert(&ord, reqID);
-    XLOG_INFO((a == 0) ? "ReqOrderInsert_Ordinary......success, sequence=[{}]" : "ReqOrderInsert_Ordinary......fail, sequence=[{}]", a);
-    XLOG_INFO("</ReqOrderInsert>\n");
+    XLOG_INFO("OrderInsert,sequence=[{}],nRequestID=[{}], price=[{}], direction=[{}],combOffsetFlag=[{}]", a, reqID, price, direction, combOffsetFlag);
 }
 
 void CTraderSpi::ReqOrderAction_Ordinary()
@@ -87,7 +85,7 @@ void CTraderSpi::ReqOrderAction_Ordinary()
     a.ActionFlag = THOST_FTDC_AF_Delete;
     strcpy(a.UserID, g_chUserID);
     int ab = m_pUserApi->ReqOrderAction(&a, nRequestID++);
-    XLOG_INFO((ab == 0) ? "ReqOrderAction_Ordinary......success, sequence=[{}]" : "ReqOrderAction_Ordinary......fail, sequence=[{}]", ab);
+    XLOG_INFO("ReqOrderAction, sequence=[{}], g_chOrderSysID=[{}]", ab, g_chOrderSysID);
 }
 	
 void CTraderSpi::ReqQryTradingAccount()
@@ -97,7 +95,7 @@ void CTraderSpi::ReqQryTradingAccount()
     strcpy(a.InvestorID, g_chInvestorID);
     strcpy(a.CurrencyID, "CNY");
     int ab = m_pUserApi->ReqQryTradingAccount(&a, nRequestID++);
-    XLOG_INFO((ab == 0) ? "ReqQryTradingAccount......success \n" : "ReqQryTradingAccount......fail, sequence =[{}]", ab);
+    XLOG_INFO("ReqQryTradingAccount, sequence =[{}], g_chInvestorID=[{}]", ab, g_chInvestorID);
 }
 
 void CTraderSpi::ReqQryInvestorPosition()
@@ -107,7 +105,7 @@ void CTraderSpi::ReqQryInvestorPosition()
     strcpy(a.InvestorID, g_chInvestorID);
     strcpy(a.InstrumentID, g_chInstrumentID);
     int b = m_pUserApi->ReqQryInvestorPosition(&a, nRequestID++);
-    XLOG_INFO((b == 0) ? "ReqQryInvestorPosition......success \n" : "ReqQryInvestorPosition......fail, sequence =[{}]", b);
+    XLOG_INFO("ReqQryInvestorPosition, sequence =[{}], g_chInvestorID=[{}],g_chInstrumentID=[{}]", b, g_chInvestorID,g_chInstrumentID);
 }
 
 void CTraderSpi::ReqQryInvestorPositionDetail()
@@ -117,7 +115,7 @@ void CTraderSpi::ReqQryInvestorPositionDetail()
     strcpy(a.InvestorID, g_chInvestorID);
     strcpy(a.InstrumentID, g_chInstrumentID);
     int b = m_pUserApi->ReqQryInvestorPositionDetail(&a, nRequestID++);
-    XLOG_INFO((b == 0) ? "ReqQryInvestorPositionDetail......success\n" : "ReqQryInvestorPositionDetail......fail, sequence=[{}]", b);
+    XLOG_INFO("ReqQryInvestorPositionDetail, sequence=[{}],g_chInvestorID=[{}],g_chInstrumentID=[{}]", b, g_chInvestorID, g_chInstrumentID);
 }
 
 void CTraderSpi::ReqQrySettlementInfo()
@@ -129,5 +127,5 @@ void CTraderSpi::ReqQrySettlementInfo()
     cin >> Traday;
     strcpy(a.TradingDay, Traday.c_str());
     int b = m_pUserApi->ReqQrySettlementInfo(&a, nRequestID++);
-    XLOG_INFO((b == 0) ? "ReqQrySettlementInfo......success\n" : "ReqQrySettlementInfo......fail, sequence=[{}]", b);
+    XLOG_INFO("ReqQrySettlementInfo, sequence=[{}]", b);
 }

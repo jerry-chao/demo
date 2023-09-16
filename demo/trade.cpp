@@ -17,20 +17,15 @@ void get_time_str()
     strftime(time_str, sizeof(time_str), "%Y-%m-{} %H:%M:{}", localtime(&time));
 }
 
-auto logger = spdlog::basic_logger_mt("trade", "logs/trade.txt");
-
 int main()
 {
-    spdlog::set_level(spdlog::level::debug);
-    XLOG_INFO( "start test programe");
-    logfile = fopen(".\\sys.log", "w");
-    XLOG_INFO("start test programe");
+    spdlog::set_level(spdlog::level::info);
     string g_chFrontaddr = getConfig("config", "FrontAddr");
     cout << "g_chFrontaddr = " << g_chFrontaddr << "\n" << endl;
     CTraderApi *pUserApi = new CTraderApi();
     pUserApi->CreateFtdcTraderApi(".\\flow\\");
-    XLOG_INFO("[{}] api Version: {:s}", time_str, pUserApi->GetApiVersion());
-    XLOG_INFO("[{}] DataCollect Version: {}\n", time_str, CTP_GetDataCollectApiVersion());
+    cout << "api Version: " << pUserApi->GetApiVersion() << endl;
+    cout << "DataCollect Version:" << CTP_GetDataCollectApiVersion() << endl;
     CTraderSpi sh(pUserApi);
     pUserApi->RegisterSpi(&sh);
     pUserApi->SubscribePrivateTopic(THOST_TERT_QUICK);

@@ -6,6 +6,7 @@
 /x64
 /build
 build
-/\.vs
+.vs
 *.con
 /bin
+demo/logs/trade.txt
