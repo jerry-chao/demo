@@ -54,6 +54,7 @@
     </ClCompile>
     <ClCompile Include="trade.cpp" />
     <ClCompile Include="cSimpleHandler.cpp" />
+    <ClCompile Include="logger.h" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="thosttraderapi_se.lib" />

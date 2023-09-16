@@ -101,7 +101,7 @@ public:
 	{
 		std::ostringstream oss;
 		oss << std::this_thread::get_id() << std::endl;
-		printf("ThreadID: %s\n", oss.str().c_str());
+		printf("ThreadID: {}\n", oss.str().c_str());
 		LOG("<OnFrontConnected>\n");
 		LOG("</OnFrontConnected>\n");
 		strcpy(g_chBrokerID, getConfig("config", "BrokerID").c_str());
@@ -130,7 +130,7 @@ public:
 		//strcpy(a.BankBranchID, "0740");
 		//strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqQryAccountregister(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询银期签约关系......发送成功\n" : "请求查询银期签约关系......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求查询银期签约关系......发送成功\n" : "请求查询银期签约关系......发送失败，序号=[{}]", b);
 	}
 
 	//请求查询签约银行
@@ -140,7 +140,7 @@ public:
 		strcpy(a.BrokerID, g_chBrokerID);
 		//strcpy(a.BankID, "");
 		int b = m_pUserApi->ReqQryContractBank(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询银期签约关系......发送成功\n" : "请求查询银期签约关系......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求查询银期签约关系......发送成功\n" : "请求查询银期签约关系......发送失败，序号=[{}]", b);
 	}
 
 	void ReqQryDepthMarketData()
@@ -149,7 +149,7 @@ public:
 		//strcpy(a.ExchangeID, "SHFE");
 		//strcpy(a.BankID, g_chBrokerID);
 		int b = m_pUserApi->ReqQryDepthMarketData(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询行情......发送成功\n" : "请求查询行情......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求查询行情......发送成功\n" : "请求查询行情......发送失败，序号=[{}]", b);
 	}
 
 	//请求查询经纪公司交易算法
@@ -160,7 +160,7 @@ public:
 		//strcpy(a.ExchangeID, g_chExchangeID);
 		//strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryBrokerTradingAlgos(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询经纪公司交易算法......发送成功\n" : "请求查询经纪公司交易算法......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求查询经纪公司交易算法......发送成功\n" : "请求查询经纪公司交易算法......发送失败，序号=[{}]", b);
 	}
 
 	//请求查询保证金监管系统经纪公司资金账户密钥
@@ -170,7 +170,7 @@ public:
 		strcpy(a.BrokerID, g_chBrokerID);
 		strcpy(a.InvestorID, g_chUserID);
 		int b = m_pUserApi->ReqQryCFMMCTradingAccountKey(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询保证金监管系统经纪公司资金账户密钥......发送成功\n" : "请求查询保证金监管系统经纪公司资金账户密钥......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求查询保证金监管系统经纪公司资金账户密钥......发送成功\n" : "请求查询保证金监管系统经纪公司资金账户密钥......发送失败，序号=[{}]", b);
 	}
 
 	//客户端认证
@@ -186,7 +186,7 @@ public:
 		strcpy(a.AppID, g_chAppID);
 		//strcpy(a.UserProductInfo, g_chAppID);
 		int b = m_pUserApi->ReqAuthenticate(&a, nRequestID++);
-		printf("客户端认证 = [%d]", b);
+		printf("客户端认证 = [{}]", b);
 	}
 
 	///客户端认证响应
@@ -209,7 +209,7 @@ public:
 	virtual void OnFrontDisconnected(int nReason)
 	{
 		LOG("<OnFrontDisconnected>\n");
-		LOG("nReason = %d\n", nReason);
+		LOG("nReason = {}\n", nReason);
 		LOG("</OnFrontDisconnected>\n");
 	}
 
@@ -236,7 +236,7 @@ public:
 		if (pRspInfo->ErrorID != 0)
 		//if (pRspInfo)
 		{
-			LOG("Failed to login, errorcode=[%d] \terrormsg=[%s] \trequestid = [%d] \tchain = [%d]",
+			LOG("Failed to login, errorcode=[{}] \terrormsg=[{}] \trequestid = [{}] \tchain = [{}]",
 				pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
 			//exit(-1);
 		}
@@ -257,16 +257,16 @@ public:
 		LOG("<OnRspUserLogout>\n");
 		if (pUserLogout)
 		{
-			LOG("BrokerID [%s]", pUserLogout->BrokerID);
-			LOG("UserID [%s]", pUserLogout->UserID);
+			LOG("BrokerID [{}]", pUserLogout->BrokerID);
+			LOG("UserID [{}]", pUserLogout->UserID);
 		}
 		if (pRspInfo)
 		{
-			LOG("ErrorMsg [%s]", pRspInfo->ErrorMsg);
-			LOG("ErrorID [%d]", pRspInfo->ErrorID);
+			LOG("ErrorMsg [{}]", pRspInfo->ErrorMsg);
+			LOG("ErrorID [{}]", pRspInfo->ErrorID);
 		}
-		LOG("nRequestID [%d]", nRequestID);
-		LOG("bIsLast [%d]", bIsLast);
+		LOG("nRequestID [{}]", nRequestID);
+		LOG("bIsLast [{}]", bIsLast);
 		LOG("</OnRspUserLogout>\n");
 		//SetEvent(g_hEvent);
 	}
@@ -280,7 +280,7 @@ public:
 		///投资者代码
 		strcpy(Confirm.InvestorID, g_chInvestorID);
 		int b = m_pUserApi->ReqSettlementInfoConfirm(&Confirm, nRequestID++);
-		LOG((b == 0) ? "请求确认结算单......发送成功\n" : "请求确认结算单......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求确认结算单......发送成功\n" : "请求确认结算单......发送失败，序号=[{}]", b);
 	}
 
 	///投资者结算结果确认响应
@@ -303,7 +303,7 @@ public:
 		strcpy(a.OldPassword, g_chPassword);
 		strcpy(a.NewPassword, newpassword.c_str());
 		int b = m_pUserApi->ReqUserPasswordUpdate(&a, nRequestID++);
-		LOG((b == 0) ? "用户口令更新请求......发送成功\n" : "用户口令更新请求......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "用户口令更新请求......发送成功\n" : "用户口令更新请求......发送失败，序号=[{}]", b);
 	}
 
 	///用户口令更新请求响应
@@ -326,7 +326,7 @@ public:
 		strcpy(a.NewPassword, newpassword.c_str());
 		strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqTradingAccountPasswordUpdate(&a, nRequestID++);
-		LOG((b == 0) ? "资金账户口令更新请求......发送成功\n" : "资金账户口令更新请求......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "资金账户口令更新请求......发送成功\n" : "资金账户口令更新请求......发送失败，序号=[{}]", b);
 	}
 
 	///资金账户口令更新请求响应
@@ -365,7 +365,7 @@ public:
 		a.IsAutoSuspend = 0;
 		strcpy(a.ExchangeID, g_chExchangeID);
 		int b = m_pUserApi->ReqParkedOrderInsert(&a, nRequestID++);
-		LOG((b == 0) ? "请求录入预埋单......发送成功\n" : "请求录入预埋单......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求录入预埋单......发送成功\n" : "请求录入预埋单......发送失败，序号=[{}]", b);
 	}
 
 	///预埋撤单录入请求
@@ -383,7 +383,7 @@ public:
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		a.ActionFlag = THOST_FTDC_AF_Delete;
 		int b = m_pUserApi->ReqParkedOrderAction(&a, nRequestID++);
-		LOG((b == 0) ? "请求录入预埋撤单......发送成功\n" : "请求录入预埋撤单......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求录入预埋撤单......发送成功\n" : "请求录入预埋撤单......发送失败，序号=[{}]", b);
 	}
 
 	///请求删除预埋单
@@ -394,7 +394,7 @@ public:
 		strcpy(a.InvestorID, g_chInvestorID);
 		strcpy(a.ParkedOrderID, g_chParkedOrderID1);
 		int b = m_pUserApi->ReqRemoveParkedOrder(&a, nRequestID++);
-		LOG((b == 0) ? "请求删除预埋单......发送成功\n" : "请求删除预埋单......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求删除预埋单......发送成功\n" : "请求删除预埋单......发送失败，序号=[{}]", b);
 	}
 
 	///请求删除预埋撤单
@@ -405,7 +405,7 @@ public:
 		strcpy(a.InvestorID, g_chInvestorID);
 		strcpy(a.ParkedOrderActionID, g_chParkedOrderActionID1);
 		int b = m_pUserApi->ReqRemoveParkedOrderAction(&a, nRequestID++);
-		LOG((b == 0) ? "请求删除预埋撤单......发送成功\n" : "请求删除预埋撤单......发送失败，序号=[%d]", b);
+		LOG((b == 0) ? "请求删除预埋撤单......发送成功\n" : "请求删除预埋撤单......发送失败，序号=[{}]", b);
 	}
 
 	///报入大商所市价止损单
@@ -484,7 +484,7 @@ public:
 		ord.IsAutoSuspend = 1;
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 
@@ -562,7 +562,7 @@ public:
 		ord.IsAutoSuspend = 0;
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 	///大商所止损单
@@ -601,7 +601,7 @@ public:
 		ord.IsAutoSuspend = 0;
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 	///大商所止盈单
@@ -640,7 +640,7 @@ public:
 		ord.IsAutoSuspend = 0;
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 	//全成全撤 FOK
@@ -679,7 +679,7 @@ public:
 		ord.IsAutoSuspend = 0;
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 	//部成部撤 FAK
@@ -718,7 +718,7 @@ public:
 		ord.IsAutoSuspend = 0;
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 	//市价单
@@ -750,7 +750,7 @@ public:
 		ord.IsAutoSuspend = 0;
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 	//市价转限价单(中金所)
@@ -781,7 +781,7 @@ public:
 		ord.IsAutoSuspend = 0;
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 	//套利指令
@@ -816,7 +816,7 @@ public:
 		ord.IsAutoSuspend = 0;
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 	//互换单
@@ -852,7 +852,7 @@ public:
 		ord.IsSwapOrder = 1;//互换单标志
 		strcpy(ord.ExchangeID, g_chExchangeID);
 		int a = m_pUserApi->ReqOrderInsert(&ord, 1);
-		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[%d]", a);
+		LOG((a == 0) ? "报单录入请求限价单......发送成功\n" : "报单录入请求限价单......发送失败，序号=[{}]", a);
 	}
 
 	///申请组合录入请求
@@ -869,7 +869,7 @@ public:
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;//投机
 		strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqCombActionInsert(&a, nRequestID++);
-		LOG((ab == 0) ? "申请组合录入请求......发送成功\n" : "申请组合录入请求......发送失败，序号=[%d]", ab);
+		LOG((ab == 0) ? "申请组合录入请求......发送成功\n" : "申请组合录入请求......发送失败，序号=[{}]", ab);
 	}
 
 	///报单操作请求
@@ -885,12 +885,12 @@ public:
 		cin.getline(orderSysID, 21);
 		LOG("再次输入订单信息：\n");
 		cin.getline(orderSysID, 21);
-		LOG("撤销订单信息为 %s \n", g_chOrderSysID);
+		LOG("撤销订单信息为 {} \n", g_chOrderSysID);
 		strcpy(a.OrderSysID, g_chOrderSysID);
 		a.ActionFlag = THOST_FTDC_AF_Delete;
 		strcpy(a.UserID, g_chUserID);
 		int ab = m_pUserApi->ReqOrderAction(&a, nRequestID++);
-		LOG((ab == 0) ? "报单操作请求......发送成功\n" : "报单操作请求......发送失败，序号=[%d]", ab);
+		LOG((ab == 0) ? "报单操作请求......发送成功\n" : "报单操作请求......发送失败，序号=[{}]", ab);
 	}
 
 	///执行宣告录入请求
@@ -923,7 +923,7 @@ public:
 		//strcpy(OrderInsert.CurrencyID, "CNY");
 		//strcpy(OrderInsert.ClientID, "");
 		int b = m_pUserApi->ReqExecOrderInsert(&OrderInsert, 1);
-		LOG((b == 0) ? "执行宣告录入请求......发送成功\n" : "执行宣告录入请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "执行宣告录入请求......发送成功\n" : "执行宣告录入请求......发送失败，错误序号=[{}]", b);
 	}
 
 	///执行宣告操作请求
@@ -945,7 +945,7 @@ public:
 		//strcpy(a.IPAddress, "");
 		//strcpy(a.MacAddress, "");
 		int b = m_pUserApi->ReqExecOrderAction(&a, 1);
-		LOG((b == 0) ? "执行宣告操作请求......发送成功\n" : "执行宣告操作请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "执行宣告操作请求......发送成功\n" : "执行宣告操作请求......发送失败，错误序号=[{}]", b);
 	}
 
 	//批量报单操作请求
@@ -960,7 +960,7 @@ public:
 		strcpy(a.ExchangeID,g_chExchangeID);
 		strcpy(a.UserID,g_chUserID);
 		int ab = m_pUserApi->ReqBatchOrderAction(&a, nRequestID++);
-		LOG((ab == 0) ? "批量报单操作请求......发送成功\n" : "批量报单操作请求......发送失败，序号=[%d]", ab);
+		LOG((ab == 0) ? "批量报单操作请求......发送成功\n" : "批量报单操作请求......发送失败，序号=[{}]", ab);
 	}
 
 	///请求查询报单
@@ -976,7 +976,7 @@ public:
 		//strcpy(a.InstrumentID, g_chInstrumentID);
 		//strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqQryOrder(&a, nRequestID++);
-		LOG((ab == 0) ? "请求查询报单......发送成功\n" : "请求查询报单......发送失败，序号=[%d]", ab);
+		LOG((ab == 0) ? "请求查询报单......发送成功\n" : "请求查询报单......发送失败，序号=[{}]", ab);
 	}
 
 	///报单录入请求
@@ -1061,7 +1061,7 @@ public:
 		a.IsAutoSuspend = 0;
 		strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqOrderInsert(&a, nRequestID++);
-		LOG((ab == 0) ? "请求报入条件单......发送成功\n" : "请求报入条件单......发送失败，序号=[%d]", ab);
+		LOG((ab == 0) ? "请求报入条件单......发送成功\n" : "请求报入条件单......发送失败，序号=[{}]", ab);
 	}
 
 	///报单操作请求
@@ -1085,7 +1085,7 @@ public:
 		strcpy(a.ExchangeID, g_chExchangeID);
 		a.ActionFlag = THOST_FTDC_AF_Delete;
 		int ab = m_pUserApi->ReqOrderAction(&a, nRequestID++);
-		LOG((ab == 0) ? "请求撤销条件单......发送成功\n" : "请求撤销条件单......发送失败，序号=[%d]", ab);
+		LOG((ab == 0) ? "请求撤销条件单......发送成功\n" : "请求撤销条件单......发送失败，序号=[{}]", ab);
 	}
 
 	//撤销查询的报单
@@ -1106,7 +1106,7 @@ public:
 
 		a.ActionFlag = THOST_FTDC_AF_Delete;
 		int ab = m_pUserApi->ReqOrderAction(&a, nRequestID++);
-		LOG((ab == 0) ? "请求撤销条件单......发送成功\n" : "请求撤销条件单......发送失败，错误序号=[%d]", ab);
+		LOG((ab == 0) ? "请求撤销条件单......发送成功\n" : "请求撤销条件单......发送失败，错误序号=[{}]", ab);
 	}
 
 	///请求查询成交
@@ -1132,7 +1132,7 @@ public:
 		strcpy(a.TradeTimeStart, "");
 		strcpy(a.TradeTimeEnd, "");*/
 		int b = m_pUserApi->ReqQryTrade(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询成交......发送成功\n" : "请求查询成交......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询成交......发送成功\n" : "请求查询成交......发送失败，错误序号=[{}]", b);
 	}
 
 	///请求查询预埋单
@@ -1144,7 +1144,7 @@ public:
 		//strcpy(a.InstrumentID, g_chInstrumentID);
 		strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqQryParkedOrder(&a, nRequestID++);
-		LOG((ab == 0) ? "请求查询预埋单......发送成功\n" : "请求查询预埋单......发送失败，序号=[%d]", ab);
+		LOG((ab == 0) ? "请求查询预埋单......发送成功\n" : "请求查询预埋单......发送失败，序号=[{}]", ab);
 	}
 
 	//请求查询服务器预埋撤单
@@ -1156,7 +1156,7 @@ public:
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		strcpy(a.ExchangeID, g_chExchangeID);
 		int ab = m_pUserApi->ReqQryParkedOrderAction(&a, nRequestID++);
-		LOG((ab == 0) ? "请求查询服务器预埋撤单......发送成功\n" : "请求查询服务器预埋撤单......发送失败，序号=[%d]", ab);
+		LOG((ab == 0) ? "请求查询服务器预埋撤单......发送成功\n" : "请求查询服务器预埋撤单......发送失败，序号=[{}]", ab);
 	}
 
 	//请求查询资金账户
@@ -1167,7 +1167,7 @@ public:
 		strcpy(a.InvestorID, g_chInvestorID);
 		strcpy(a.CurrencyID, "CNY");
 		int ab = m_pUserApi->ReqQryTradingAccount(&a, nRequestID++);
-		LOG((ab == 0) ? "请求查询资金账户......发送成功\n" : "请求查询资金账户......发送失败，序号=[%d]", ab);
+		LOG((ab == 0) ? "请求查询资金账户......发送成功\n" : "请求查询资金账户......发送失败，序号=[{}]", ab);
 	}
 
 	///请求查询资金账户响应
@@ -1197,7 +1197,7 @@ public:
 		strcpy(a.ExchangeID, exch.c_str());*/
 		//strcpy(a.InstrumentID, "SPD");
 		int b = m_pUserApi->ReqQryInvestorPosition(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询投资者持仓......发送成功\n" : "请求查询投资者持仓......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询投资者持仓......发送成功\n" : "请求查询投资者持仓......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询投资者持仓明细
@@ -1223,7 +1223,7 @@ public:
 
 		//strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryInvestorPositionDetail(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询投资者持仓明细......发送成功\n" : "请求查询投资者持仓明细......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询投资者持仓明细......发送成功\n" : "请求查询投资者持仓明细......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询交易所保证金率
@@ -1234,7 +1234,7 @@ public:
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;//投机
 		int b = m_pUserApi->ReqQryExchangeMarginRate(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询交易所保证金率......发送成功\n" : "请求查询交易所保证金率......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询交易所保证金率......发送成功\n" : "请求查询交易所保证金率......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询合约保证金率
@@ -1247,7 +1247,7 @@ public:
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;//投机
 		int b = m_pUserApi->ReqQryInstrumentMarginRate(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询合约保证金率......发送成功\n" : "请求查询合约保证金率......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询合约保证金率......发送成功\n" : "请求查询合约保证金率......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询合约手续费率
@@ -1259,7 +1259,7 @@ public:
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		strcpy(a.ExchangeID, g_chExchangeID);
 		int b = m_pUserApi->ReqQryInstrumentCommissionRate(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询合约手续费率......发送成功\n" : "请求查询合约手续费率......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询合约手续费率......发送成功\n" : "请求查询合约手续费率......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询做市商合约手续费率
@@ -1270,7 +1270,7 @@ public:
 		strcpy(a.InvestorID, g_chInvestorID);
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryMMInstrumentCommissionRate(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询做市商合约手续费率......发送成功\n" : "请求查询做市商合约手续费率......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询做市商合约手续费率......发送成功\n" : "请求查询做市商合约手续费率......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询做市商期权合约手续费
@@ -1281,7 +1281,7 @@ public:
 		strcpy(a.InvestorID, g_chInvestorID);
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryMMOptionInstrCommRate(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询做市商期权合约手续费......发送成功\n" : "请求查询做市商期权合约手续费......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询做市商期权合约手续费......发送成功\n" : "请求查询做市商期权合约手续费......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询报单手续费
@@ -1292,7 +1292,7 @@ public:
 		strcpy(a.InvestorID, g_chInvestorID);
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryInstrumentOrderCommRate(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询报单手续费......发送成功\n" : "请求查询报单手续费......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询报单手续费......发送成功\n" : "请求查询报单手续费......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询期权合约手续费
@@ -1314,7 +1314,7 @@ public:
 		strcpy(a.ExchangeID, Exch.c_str());
 		strcpy(a.InvestUnitID, InvestUnit.c_str());
 		int b = m_pUserApi->ReqQryOptionInstrCommRate(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询期权合约手续费......发送成功\n" : "请求查询期权合约手续费......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询期权合约手续费......发送成功\n" : "请求查询期权合约手续费......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询合约
@@ -1326,7 +1326,7 @@ public:
 		//strcpy(a.ExchangeInstID,"");
 		//strcpy(a.ProductID, "a");
 		int b = m_pUserApi->ReqQryInstrument(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询合约......发送成功\n" : "请求查询合约......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询合约......发送成功\n" : "请求查询合约......发送失败，错误序号=[{}]", b);
 	}
 
 	///请求查询合约响应
@@ -1354,7 +1354,7 @@ public:
 		cin >> Traday;
 		strcpy(a.TradingDay, Traday.c_str());
 		int b = m_pUserApi->ReqQrySettlementInfo(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询投资者结算结果......发送成功\n" : "请求查询投资者结算结果......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询投资者结算结果......发送成功\n" : "请求查询投资者结算结果......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询转帐流水
@@ -1409,7 +1409,7 @@ public:
 			goto curr;
 		}
 		int b = m_pUserApi->ReqQryTransferSerial(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询转帐流水......发送成功\n" : "请求查询转帐流水......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询转帐流水......发送成功\n" : "请求查询转帐流水......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询产品
@@ -1428,7 +1428,7 @@ public:
 		CThostFtdcQryTransferBankField a = { 0 };
 		strcpy(a.BankID,"3");
 		int b = m_pUserApi->ReqQryTransferBank(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询转帐银行......发送成功\n" : "请求查询转帐银行......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询转帐银行......发送成功\n" : "请求查询转帐银行......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询交易通知
@@ -1438,7 +1438,7 @@ public:
 		strcpy(a.BrokerID, g_chBrokerID);
 		strcpy(a.InvestorID, g_chInvestorID);
 		int b = m_pUserApi->ReqQryTradingNotice(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询交易通知......发送成功\n" : "请求查询交易通知......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询交易通知......发送成功\n" : "请求查询交易通知......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询客户通知
@@ -1447,7 +1447,7 @@ public:
 		CThostFtdcQryNoticeField a = { 0 };
 		strcpy(a.BrokerID, g_chBrokerID);
 		int b = m_pUserApi->ReqQryNotice(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询客户通知......发送成功\n" : "请求查询客户通知......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询客户通知......发送成功\n" : "请求查询客户通知......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询交易编码
@@ -1459,7 +1459,7 @@ public:
 		strcpy(a.ExchangeID, g_chExchangeID);
 		a.ClientIDType = THOST_FTDC_CIDT_Speculation;
 		int b = m_pUserApi->ReqQryTradingCode(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询交易编码......发送成功\n" : "请求查询交易编码......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询交易编码......发送成功\n" : "请求查询交易编码......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询结算信息确认
@@ -1471,7 +1471,7 @@ public:
 		//strcpy(a.AccountID, g_chInvestorID);
 		strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqQrySettlementInfoConfirm(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询结算信息确认......发送成功\n" : "请求查询结算信息确认......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询结算信息确认......发送成功\n" : "请求查询结算信息确认......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询产品组
@@ -1481,7 +1481,7 @@ public:
 		strcpy(a.ExchangeID, g_chExchangeID);
 		//strcpy(a.ProductID, g_chInstrumentID);
 		int b = m_pUserApi->ReqQryProductGroup(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询产品组......发送成功\n" : "请求查询产品组......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询产品组......发送成功\n" : "请求查询产品组......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询投资者单元
@@ -1492,7 +1492,7 @@ public:
 		//strcpy(a.InvestorID, g_chUserID);
 		//strcpy(a.InvestUnitID, "");
 		int b = m_pUserApi->ReqQryInvestUnit(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询投资者单元......发送成功\n" : "请求查询投资者单元......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询投资者单元......发送成功\n" : "请求查询投资者单元......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询经纪公司交易参数
@@ -1503,7 +1503,7 @@ public:
 		//strcpy(a.InvestorID, g_chInvestorID);
 		//strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqQryBrokerTradingParams(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询经纪公司交易参数......发送成功\n" : "请求查询经纪公司交易参数......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询经纪公司交易参数......发送成功\n" : "请求查询经纪公司交易参数......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询询价
@@ -1518,7 +1518,7 @@ public:
 		strcpy(a.InsertTimeEnd, "");
 		strcpy(a.InvestUnitID, "");
 		int b = m_pUserApi->ReqQryForQuote(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询询价......发送成功\n" : "请求查询询价......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询询价......发送成功\n" : "请求查询询价......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询报价
@@ -1534,7 +1534,7 @@ public:
 		strcpy(a.InsertTimeEnd, "");
 		strcpy(a.InvestUnitID, "");
 		int b = m_pUserApi->ReqQryQuote(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询询价......发送成功\n" : "请求查询询价......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询询价......发送成功\n" : "请求查询询价......发送失败，错误序号=[{}]", b);
 	}
 
 	///询价录入请求
@@ -1551,7 +1551,7 @@ public:
 		//strcpy(a.IPAddress, "");
 		//strcpy(a.MacAddress, "");
 		int b = m_pUserApi->ReqForQuoteInsert(&a, nRequestID++);
-		LOG((b == 0) ? "询价录入请求......发送成功\n" : "询价录入请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "询价录入请求......发送成功\n" : "询价录入请求......发送失败，错误序号=[{}]", b);
 	}
 
 	///做市商报价录入请求
@@ -1621,7 +1621,7 @@ public:
 		int a = m_pUserApi->ReqQuoteInsert(&t, 1);
 		tt.end();
 		LOG("延时为 = [%.8lf]ms\n", tt.gettime() * 1000);
-		LOG((a == 0) ? "做市商报价录入请求......发送成功\n" : "做市商报价录入请求......发送失败，错误序号=[%d]", a);
+		LOG((a == 0) ? "做市商报价录入请求......发送成功\n" : "做市商报价录入请求......发送失败，错误序号=[{}]", a);
 	}
 
 	///报价通知
@@ -1652,7 +1652,7 @@ public:
 		t.ActionFlag = THOST_FTDC_AF_Delete;
 		strcpy(t.InstrumentID, "cu1905C55000");
 		int a = m_pUserApi->ReqQuoteAction(&t, 1);
-		printf("m_pUserApi->ReqQuoteAction = [%d]", a);
+		printf("m_pUserApi->ReqQuoteAction = [{}]", a);
 	}
 
 	//查询最大报单数量请求
@@ -1668,7 +1668,7 @@ public:
 		a.MaxVolume = 1;
 		strcpy(a.BrokerID, g_chBrokerID);
 		int b = m_pUserApi->ReqQryMaxOrderVolume(&a, nRequestID++);
-		LOG((b == 0) ? "查询最大报单数量请求......发送成功\n" : "查询最大报单数量请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "查询最大报单数量请求......发送成功\n" : "查询最大报单数量请求......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询监控中心用户令牌
@@ -1679,7 +1679,7 @@ public:
 		strcpy(a.InvestorID, g_chInvestorID);
 		//strcpy(a.InvestUnitID, "");
 		int b = m_pUserApi->ReqQueryCFMMCTradingAccountToken(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询监控中心用户令牌......发送成功\n" : "请求查询监控中心用户令牌......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询监控中心用户令牌......发送成功\n" : "请求查询监控中心用户令牌......发送失败，错误序号=[{}]", b);
 	}
 
 	///保证金监控中心用户令牌
@@ -1699,7 +1699,7 @@ public:
 		web_address.append(k);
 		web_address.append("&passwd=");
 		web_address.append(pCFMMCTradingAccountToken->Token);
-		LOG("web地址为:%s\n",web_address.c_str());
+		LOG("web地址为:{}\n",web_address.c_str());
 	};
 
 
@@ -1887,7 +1887,7 @@ public:
 		}
 		CTraderSpi::OnRspQryOrder(pOrder,pRspInfo,nRequestID,bIsLast);
 		action_number++;
-		LOG("\n查询序号：\"%d\"\n\n", action_number);
+		LOG("\n查询序号：\"{}\"\n\n", action_number);
 	}
 
 	///执行宣告通知
@@ -1907,7 +1907,7 @@ public:
 	{
 		CThostFtdcReqQueryAccountField a = { 0 };
 		int b = m_pUserApi->ReqQueryBankAccountMoneyByFuture(&a, nRequestID++);
-		LOG((b == 0) ? "期货发起查询银行余额请求......发送成功\n" : "期货发起查询银行余额请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "期货发起查询银行余额请求......发送成功\n" : "期货发起查询银行余额请求......发送失败，错误序号=[{}]", b);
 	}
 
 	//期货发起银行资金转期货请求
@@ -1983,7 +1983,7 @@ public:
 		//a.RequestID = 0;///请求编号
 		//a.TID = 0;///交易ID
 		int b = m_pUserApi->ReqFromBankToFutureByFuture(&a, 1);
-		LOG((b == 0) ? "期货发起银行资金转期货请求......发送成功\n" : "期货发起银行资金转期货请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "期货发起银行资金转期货请求......发送成功\n" : "期货发起银行资金转期货请求......发送失败，错误序号=[{}]", b);
 	}
 
 	//期货发起期货资金转银行请求
@@ -2054,7 +2054,7 @@ public:
 		a.RequestID = 0;///请求编号
 		a.TID = 0;///交易ID
 		int b = m_pUserApi->ReqFromFutureToBankByFuture(&a, 1);
-		LOG((b == 0) ? "期货发起期货资金转银行请求......发送成功\n" : "期货发起期货资金转银行请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "期货发起期货资金转银行请求......发送成功\n" : "期货发起期货资金转银行请求......发送失败，错误序号=[{}]", b);
 	}
 
 	//期权自对冲录入请求
@@ -2103,7 +2103,7 @@ public:
 		strcpy(a.AccountID, accountid_new.c_str());
 		strcpy(a.CurrencyID, "CNY");
 		int b = m_pUserApi->ReqOptionSelfCloseInsert(&a, 1);
-		LOG((b == 0) ? "期权自对冲录入请求......发送成功\n" : "期权自对冲录入请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "期权自对冲录入请求......发送成功\n" : "期权自对冲录入请求......发送失败，错误序号=[{}]", b);
 	}
 
 	///期权自对冲通知
@@ -2133,7 +2133,7 @@ public:
 		strcpy(a.UserID, g_chUserID);
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		int b = m_pUserApi->ReqOptionSelfCloseAction(&a, 1);
-		LOG((b == 0) ? "期权自对冲操作请求......发送成功\n" : "期权自对冲操作请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "期权自对冲操作请求......发送成功\n" : "期权自对冲操作请求......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询期权自对冲
@@ -2145,7 +2145,7 @@ public:
 		strcpy(a.InstrumentID, g_chInstrumentID);
 		strcpy(a.ExchangeID, g_chExchangeID);
 		int b = m_pUserApi->ReqQryOptionSelfClose(&a, 1);
-		LOG((b == 0) ? "请求查询期权自对冲......发送成功\n" : "请求查询期权自对冲......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询期权自对冲......发送成功\n" : "请求查询期权自对冲......发送失败，错误序号=[{}]", b);
 	}
 
 	///请求查询期权自对冲响应
@@ -2172,7 +2172,7 @@ public:
 		strcpy(a.InsertTimeStart, "");
 		strcpy(a.InsertTimeEnd, "");
 		int b = m_pUserApi->ReqQryExecOrder(&a, 1);
-		LOG((b == 0) ? "执行宣告查询......发送成功\n" : "执行宣告查询......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "执行宣告查询......发送成功\n" : "执行宣告查询......发送失败，错误序号=[{}]", b);
 	}
 
 	///查询二代资金账户
@@ -2185,7 +2185,7 @@ public:
 		a.BizType = THOST_FTDC_BZTP_Future;
 		strcpy(a.AccountID, g_chInvestorID);
 		int b = m_pUserApi->ReqQrySecAgentTradingAccount(&a, 1);
-		LOG((b == 0) ? "查询二代资金账户......发送成功\n" : "查询二代资金账户......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "查询二代资金账户......发送成功\n" : "查询二代资金账户......发送失败，错误序号=[{}]", b);
 	}
 
 	///请求查询二级代理商资金校验模式
@@ -2195,7 +2195,7 @@ public:
 		strcpy(a.BrokerID, g_chBrokerID);
 		strcpy(a.InvestorID, g_chInvestorID);
 		int b = m_pUserApi->ReqQrySecAgentCheckMode(&a, 1);
-		LOG((b == 0) ? "请求查询二级代理商资金校验模式......发送成功\n" : "请求查询二级代理商资金校验模式......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询二级代理商资金校验模式......发送成功\n" : "请求查询二级代理商资金校验模式......发送失败，错误序号=[{}]", b);
 	}
 
 	///注册用户终端信息，用于中继服务器多连接模式
@@ -2237,7 +2237,7 @@ public:
 		//strcpy(a.ClientLoginTime, "20190121");
 		strcpy(a.ClientAppID, g_chAppID);
 		int b = m_pUserApi->RegisterUserSystemInfo(&a);
-		LOG((b == 0) ? "注册用户终端信息......发送成功\n" : "注册用户终端信息......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "注册用户终端信息......发送成功\n" : "注册用户终端信息......发送失败，错误序号=[{}]", b);
 	}
 
 	///上报用户终端信息，用于中继服务器操作员登录模式
@@ -2279,7 +2279,7 @@ public:
 		strcpy(a.ClientLoginTime, "20190121");
 		strcpy(a.ClientAppID, g_chAppID);
 		int b = m_pUserApi->SubmitUserSystemInfo(&a);
-		LOG((b == 0) ? "注册用户终端信息......发送成功\n" : "注册用户终端信息......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "注册用户终端信息......发送成功\n" : "注册用户终端信息......发送失败，错误序号=[{}]", b);
 	}
 
 	//void test()
@@ -2287,8 +2287,8 @@ public:
 	//	char pSystemInfo[344];
 	//	int len;
 	//	CTP_GetSystemInfoUnAesEncode(pSystemInfo,len);
-	//	//printf("a = %d\n",a);
-	//	printf("pSystemInfo = %s\nlen = %d\n",pSystemInfo,len);
+	//	//printf("a = {}\n",a);
+	//	printf("pSystemInfo = {}\nlen = {}\n",pSystemInfo,len);
 	//}
 
 	///查询用户当前支持的认证模式
@@ -2299,7 +2299,7 @@ public:
 		strcpy(a.BrokerID, g_chBrokerID);
 		strcpy(a.UserID, g_chUserID);
 		int b = m_pUserApi->ReqUserAuthMethod(&a, nRequestID++);
-		LOG((b == 0) ? "查询用户当前支持的认证模式......发送成功\n" : "查询用户当前支持的认证模式......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "查询用户当前支持的认证模式......发送成功\n" : "查询用户当前支持的认证模式......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询交易员报盘机
@@ -2310,7 +2310,7 @@ public:
 		//strcpy(a.ParticipantID, "SHFE");
 		//strcpy(a.TraderID, "SHFE");
 		int b = m_pUserApi->ReqQryTraderOffer(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询交易员报盘机......发送成功\n" : "请求查询交易员报盘机......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询交易员报盘机......发送成功\n" : "请求查询交易员报盘机......发送失败，错误序号=[{}]", b);
 	}
 
 	///用户发出获取图形验证码请求
@@ -2321,7 +2321,7 @@ public:
 		strcpy(a.BrokerID, g_chBrokerID);
 		strcpy(a.UserID, g_chUserID);
 		int b = m_pUserApi->ReqGenUserCaptcha(&a, nRequestID++);
-		LOG((b == 0) ? "用户发出获取图形验证码请求......发送成功\n" : "用户发出获取图形验证码请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "用户发出获取图形验证码请求......发送成功\n" : "用户发出获取图形验证码请求......发送失败，错误序号=[{}]", b);
 	}
 
 	///用户发出获取短信验证码请求
@@ -2332,7 +2332,7 @@ public:
 		strcpy(a.BrokerID, g_chBrokerID);
 		strcpy(a.UserID, g_chUserID);
 		int b = m_pUserApi->ReqGenUserText(&a, nRequestID++);
-		LOG((b == 0) ? "用户发出获取短信验证码请求......发送成功\n" : "用户发出获取短信验证码请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "用户发出获取短信验证码请求......发送成功\n" : "用户发出获取短信验证码请求......发送失败，错误序号=[{}]", b);
 	}
 
 	///用户发出带有图片验证码的登陆请求
@@ -2352,7 +2352,7 @@ public:
 		strcpy(a.Captcha, "");//图形验证码的文字内容
 		a.ClientIPPort = 10203;
 		int b = m_pUserApi->ReqUserLoginWithCaptcha(&a, nRequestID++);
-		LOG((b == 0) ? "用户发出带有图片验证码的登陆请求......发送成功\n" : "用户发出带有图片验证码的登陆请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "用户发出带有图片验证码的登陆请求......发送成功\n" : "用户发出带有图片验证码的登陆请求......发送失败，错误序号=[{}]", b);
 	}
 
 	///用户发出带有短信验证码的登陆请求
@@ -2372,7 +2372,7 @@ public:
 		a.ClientIPPort = 10000;
 		int b = m_pUserApi->ReqUserLoginWithText(&a, nRequestID++);
 		LOG((b == 0) ? "用户发出带有短信验证码的登陆请求......发送成功\n" : 
-			"用户发出带有短信验证码的登陆请求......发送失败，错误序号=[%d]", b);
+			"用户发出带有短信验证码的登陆请求......发送失败，错误序号=[{}]", b);
 	}
 
 	///用户发出带有动态口令的登陆请求
@@ -2391,7 +2391,7 @@ public:
 		strcpy(a.OTPPassword, "");
 		a.ClientIPPort = 10000;
 		int b = m_pUserApi->ReqUserLoginWithOTP(&a, nRequestID++);
-		LOG((b == 0) ? "用户发出带有动态口令的登陆请求......发送成功\n" : "用户发出带有动态口令的登陆请求......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "用户发出带有动态口令的登陆请求......发送成功\n" : "用户发出带有动态口令的登陆请求......发送失败，错误序号=[{}]", b);
 	}
 
 	///请求查询二级代理商信息
@@ -2401,7 +2401,7 @@ public:
 		strcpy(a.BrokerID, "");
 		strcpy(a.BrokerSecAgentID, "");
 		int b = m_pUserApi->ReqQrySecAgentTradeInfo(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询二级代理商信息......发送成功\n" : "请求查询二级代理商信息......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询二级代理商信息......发送成功\n" : "请求查询二级代理商信息......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询分类合约
@@ -2415,7 +2415,7 @@ public:
 		a.TradingType = THOST_FTDC_TD_TRADE;
 		a.ClassType = THOST_FTDC_INS_FUTURE;
 		int b = m_pUserApi->ReqQryClassifiedInstrument(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询分类合约......发送成功\n" : "请求查询分类合约......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询分类合约......发送成功\n" : "请求查询分类合约......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求组合优惠比例
@@ -2425,7 +2425,7 @@ public:
 		strcpy(a.ExchangeID,"DCE");
 		strcpy(a.InstrumentID,"SPD m_o&m_o");
 		int b = m_pUserApi->ReqQryCombPromotionParam(&a, nRequestID++);
-		LOG((b == 0) ? "请求组合优惠比例......发送成功\n" : "请求组合优惠比例......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求组合优惠比例......发送成功\n" : "请求组合优惠比例......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询投资者品种/跨品种保证金
@@ -2439,7 +2439,7 @@ public:
 		strcpy(a.ProductGroupID, g_chInstrumentID);
 		strcpy(a.reserve1,g_chInstrumentID);
 		int b = m_pUserApi->ReqQryInvestorProductGroupMargin(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询投资者品种/跨品种保证金......发送成功\n" : "请求查询投资者品种/跨品种保证金......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询投资者品种/跨品种保证金......发送成功\n" : "请求查询投资者品种/跨品种保证金......发送失败，错误序号=[{}]", b);
 	}
 
 	//请求查询交易所调整保证金率
@@ -2451,7 +2451,7 @@ public:
 		a.HedgeFlag = THOST_FTDC_HF_Speculation;
 		strcpy(a.InstrumentID,g_chInstrumentID);
 		int b = m_pUserApi->ReqQryExchangeMarginRateAdjust(&a, nRequestID++);
-		LOG((b == 0) ? "请求查询交易所调整保证金率......发送成功\n" : "请求查询交易所调整保证金率......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "请求查询交易所调整保证金率......发送成功\n" : "请求查询交易所调整保证金率......发送失败，错误序号=[{}]", b);
 	}
 
 	///投资者风险结算持仓查询
@@ -2462,7 +2462,7 @@ public:
 		strcpy(a.InvestorID, g_chInvestorID);
 		strcpy(a.InstrumentID,g_chInstrumentID);
 		int b = m_pUserApi->ReqQryRiskSettleInvstPosition(&a, nRequestID++);
-		LOG((b == 0) ? "投资者风险结算持仓查询......发送成功\n" : "投资者风险结算持仓查询......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "投资者风险结算持仓查询......发送成功\n" : "投资者风险结算持仓查询......发送失败，错误序号=[{}]", b);
 	}
 
 	///风险结算产品查询
@@ -2471,7 +2471,7 @@ public:
 		CThostFtdcQryRiskSettleProductStatusField a = { 0 };
 		strcpy(a.ProductID, g_chBrokerID);
 		int b = m_pUserApi->ReqQryRiskSettleProductStatus(&a, nRequestID++);
-		LOG((b == 0) ? "风险结算产品查询......发送成功\n" : "风险结算产品查询......发送失败，错误序号=[%d]", b);
+		LOG((b == 0) ? "风险结算产品查询......发送成功\n" : "风险结算产品查询......发送失败，错误序号=[{}]", b);
 	}
 
 

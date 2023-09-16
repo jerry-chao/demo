@@ -38,6 +38,7 @@
   <ItemGroup>
     <ClCompile Include="cSimpleHandler.cpp" />
     <ClCompile Include="getconfig.cpp" />
+    <ClCompile Include="logger.h" />
     <ClCompile Include="stdafx.cpp" />
     <ClCompile Include="trade.cpp" />
     <ClCompile Include="traderApi.cpp" />
@@ -118,6 +119,8 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
+    <IncludePath>C:\Program Files %28x86%29\spdlog\include;$(IncludePath)</IncludePath>
+    <LibraryPath>C:\Program Files %28x86%29\spdlog\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>

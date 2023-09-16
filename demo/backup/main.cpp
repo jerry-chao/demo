@@ -17,7 +17,7 @@ int test()
 		case 2:
 		{
 			string g_chFrontMdaddr = getConfig("config", "FrontMdAddr");
-			LOG("g_chFrontMdaddr = %s\n", g_chFrontMdaddr.c_str());
+			LOG("g_chFrontMdaddr = {}\n", g_chFrontMdaddr.c_str());
 
 			CThostFtdcMdApi* pUserMdApi = CThostFtdcMdApi::CreateFtdcMdApi(".\\flow\\", false, false);
 			QCTPMdSpi ash(pUserMdApi);
@@ -50,8 +50,8 @@ int test()
 			cout << "g_chFrontaddr = " << g_chFrontaddr << "\n" << endl;
 			CTraderApi *pUserApi = new CTraderApi;//--------------------------
 			pUserApi->CreateFtdcTraderApi(".\\flow\\");
-			LOG("\napi版本: \n%s",pUserApi->GetApiVersion());
-			LOG("\n采集库版本：\n%s",CTP_GetDataCollectApiVersion());
+			LOG("\napi版本: \n{}",pUserApi->GetApiVersion());
+			LOG("\n采集库版本：\n{}",CTP_GetDataCollectApiVersion());
 			cout << endl;
 			CSimpleHandler sh(pUserApi);
 		cir:pUserApi->RegisterSpi(&sh);
@@ -409,7 +409,7 @@ int test()
 					action:int action_num;
 						LOG("请输入需要撤单的序号：\n");
 						cin >> action_num;
-						LOG("%d\n", action_num);
+						LOG("{}\n", action_num);
 						if (action_num < 1 || action_num > vector_OrderSysID.size())
 						{
 							LOG("输入的序号有误,请重新输入.\n");
