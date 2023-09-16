@@ -48,5 +48,5 @@ int main()
     // cin.get();
     // sh.ReqOrderAction_Ordinary();
     
-    // pUserApi->Join();
+    pUserApi->Join();
 }
