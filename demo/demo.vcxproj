@@ -50,7 +50,6 @@
     <Library Include="WinDataCollect.lib" />
   </ItemGroup>
   <ItemGroup>
-    <None Include=".gitignore" />
     <None Include="config.ini" />
     <None Include="error.dtd" />
     <None Include="readme.md" />
