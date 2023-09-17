@@ -148,7 +148,7 @@ void CTraderSpi::OnRspGenUserText(CThostFtdcRspGenUserTextField *pRspGenUserText
 
 void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("<OnRspOrderInsert> UserID=[{}], AccountID=[{}], CombOffsetFlag=[{}], RequestID=[{}], Direction=[{}], LimitPrice=[{}], StopPrice=[{}], ErrorID=[{}], ErrorMsg=[{}]", pInputOrder->UserID, pInputOrder->AccountID, pInputOrder->CombOffsetFlag, pInputOrder->RequestID, pInputOrder->Direction, pInputOrder->LimitPrice, pInputOrder->StopPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
+	XLOG_INFO("<OnRspOrderInsert> UserID=[{}], AccountID=[{}], CombOffsetFlag=[{}], RequestID=[{}], Direction=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]", pInputOrder->UserID, pInputOrder->AccountID, pInputOrder->CombOffsetFlag, pInputOrder->RequestID, pInputOrder->Direction, pInputOrder->LimitPrice, pInputOrder->StopPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
 	if (pRspInfo)
 	{
 		if (pRspInfo->ErrorID == 50)
@@ -162,7 +162,7 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 				{
 					strategy.today = false;
 					int reqID = this->nRequestID++;
-					this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_Close, strategy.price, reqID);
+					this->ReqOrderInsert_Ordinary(strategy.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_Close, strategy.price, reqID);
 					strategys.erase(nRequestID);
 					strategys.insert(std::make_pair(reqID, strategy));
 				}
@@ -337,11 +337,11 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
 	{
 		if (it->second.isSell)
 		{
-			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
+			this->ReqOrderInsert_Ordinary(it->second.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
 		}
 		else
 		{
-			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
+			this->ReqOrderInsert_Ordinary(it->second.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
 		}
 	}
 };
@@ -2350,7 +2350,7 @@ void CTraderSpi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bo
 };
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
-	XLOG_INFO("<OnRtnOrder> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{}], StopPrice=[{}]", pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
+	XLOG_INFO("<OnRtnOrder> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}]", pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
 	if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)
 	{
 		auto it = strategys.find(pOrder->RequestID);
@@ -2358,6 +2358,7 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 		{
 			Strategy strategy = it->second;
 			auto strategy_id = atoi(pOrder->OrderSysID);
+			XLOG_INFO("<OnRtnOrder> strategyId=[{}],RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}]", strategy.id, pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
 			strcpy(strategy.orderSysID, pOrder->OrderSysID);
 			strategys.erase(pOrder->RequestID);
 			strategys.insert(std::make_pair(strategy_id, strategy));
@@ -2367,7 +2368,7 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 
 void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 {
-	XLOG_INFO("<OnRtnTrade> UserID=[{}], OrderSysID=[{}], SequenceNo=[{}], Direction=[{}], OffsetFlag=[{}], Price=[{}]", pTrade->UserID, pTrade->OrderSysID, pTrade->SequenceNo, pTrade->Direction, pTrade->OffsetFlag, pTrade->Price);
+	XLOG_INFO("<OnRtnTrade> UserID=[{}], OrderSysID=[{}], SequenceNo=[{}], Direction=[{}], OffsetFlag=[{}], Price=[{:.8f}]", pTrade->UserID, pTrade->OrderSysID, pTrade->SequenceNo, pTrade->Direction, pTrade->OffsetFlag, pTrade->Price);
 	auto strategy_id = atoi(pTrade->OrderSysID);
 	auto it = strategys.find(strategy_id);
 	if (it != strategys.end())
@@ -2375,13 +2376,14 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 		cout << "success trade " << endl;
 		Strategy strategy = it->second;
 		auto new_strategy_id = nRequestID++;
+		XLOG_INFO("<OnRtnTrade> strategyId=[{}], UserID=[{}], OrderSysID=[{}], SequenceNo=[{}], Direction=[{}], OffsetFlag=[{}], Price=[{:.8f}]", strategy.id, pTrade->UserID, pTrade->OrderSysID, pTrade->SequenceNo, pTrade->Direction, pTrade->OffsetFlag, pTrade->Price);
 		if (strategy.isSell)
 		{
 			strategy.price = strategy.price - strategy.step;
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;
 			strategy.isSell = false;
-			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, new_strategy_id);
+			this->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, new_strategy_id);
 		}
 		else
 		{
@@ -2389,7 +2391,7 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;			
 			strategy.isSell = true;
-			this->ReqOrderInsert_Ordinary(THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, strategy.price, new_strategy_id);
+			this->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, strategy.price, new_strategy_id);
 		}
 		strategys.erase(strategy_id);
 		strategys.insert(std::make_pair(new_strategy_id, strategy));
@@ -2397,11 +2399,11 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 };
 void CTraderSpi::OnErrRtnOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo)
 {
-	XLOG_INFO("<OnErrRtnOrderInsert> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], LimitPrice=[{}], StopPrice=[{}], ErrorID=[{}], ErrorMsg=[{}]", pInputOrder->RequestID, pInputOrder->Direction, pInputOrder->CombOffsetFlag, pInputOrder->LimitPrice, pInputOrder->StopPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
+	XLOG_INFO("<OnErrRtnOrderInsert> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]", pInputOrder->RequestID, pInputOrder->Direction, pInputOrder->CombOffsetFlag, pInputOrder->LimitPrice, pInputOrder->StopPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
 };
 void CTraderSpi::OnErrRtnOrderAction(CThostFtdcOrderActionField *pOrderAction, CThostFtdcRspInfoField *pRspInfo)
 {
-	XLOG_INFO("<OnErrRtnOrderAction> RequestID=[{}],ActionLocalID=[{}], OrderSysID=[{}], LimitPrice=[{}], ErrorID=[{}], ErrorMsg=[{}]", pOrderAction->RequestID, pOrderAction->ActionLocalID, pOrderAction->OrderSysID, pOrderAction->LimitPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
+	XLOG_INFO("<OnErrRtnOrderAction> RequestID=[{}],ActionLocalID=[{}], OrderSysID=[{}], LimitPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]", pOrderAction->RequestID, pOrderAction->ActionLocalID, pOrderAction->OrderSysID, pOrderAction->LimitPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
 };
 void CTraderSpi::OnRtnInstrumentStatus(CThostFtdcInstrumentStatusField *pInstrumentStatus)
 {

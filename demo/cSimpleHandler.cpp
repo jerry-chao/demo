@@ -45,7 +45,7 @@ void CTraderSpi::ReqSettlementInfoConfirm()
     XLOG_INFO("ReqSettlementInfoConfirm, sequence=[{}], g_chBrokerID=[{}], g_chInvestorID=[{}]", b, g_chBrokerID, g_chInvestorID);
 }
 
-void CTraderSpi::ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char combOffsetFlag, int price, int reqID)
+void CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID)
 {
     CThostFtdcInputOrderField ord = { 0 };
     ord.RequestID = reqID;
@@ -71,7 +71,7 @@ void CTraderSpi::ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char
     ord.IsAutoSuspend = 0;
     strcpy(ord.ExchangeID, g_chExchangeID);
     int a = m_pUserApi->ReqOrderInsert(&ord, reqID);
-    XLOG_INFO("OrderInsert,sequence=[{}],nRequestID=[{}], price=[{}], direction=[{}],combOffsetFlag=[{}]", a, reqID, price, direction, combOffsetFlag);
+    XLOG_INFO("OrderInsert,strategyId=[{}], sequence=[{}],nRequestID=[{}], price=[{:.8f}], direction=[{}],combOffsetFlag=[{}]", strategyId, a, reqID, price, direction, combOffsetFlag);
 }
 
 void CTraderSpi::ReqOrderAction_Ordinary()

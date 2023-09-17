@@ -1,6 +1,7 @@
 {
-    "cmake.sourceDirectory": "F:/demo/demo",
+    "cmake.sourceDirectory": "/root/work/demo/demo",
     "files.associations": {
         "ostream": "cpp"
-    }
+    },
+    "C_Cpp.errorSquiggles": "enabled"
 }

@@ -55,7 +55,7 @@ public:
 	void ReqUserLogout();
 	void ReqSettlementInfoConfirm();
 	void ReqQrySettlementInfo();
-	void ReqOrderInsert_Ordinary(TThostFtdcDirectionType direction, char combOffsetFlag, int price, int reqID);
+	void ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID);
 	void ReqOrderAction_Ordinary();
 	void ReqQryTradingAccount();
 	void ReqQryInvestorPosition();
@@ -84,14 +84,14 @@ public:
 				// init sell instance
 				for (size_t i = 0; i < num; i++)
 				{
-					strategy = new Strategy(limitprice + step * (i + 1), step, true);
+					strategy = new Strategy("up", i, limitprice + step * (i + 1), step, true);
 					strategys.insert(std::make_pair(nRequestID++, *strategy));
 				}
 
 				//  init buy instance
 				for (size_t i = 0; i < num; i++)
 				{
-					strategy = new Strategy(limitprice - step * (i + 1), step, false);
+					strategy = new Strategy("down", i, limitprice - step * (i + 1), step, false);
 					strategys.insert(std::make_pair(nRequestID++, *strategy));
 				}
 				

@@ -33,15 +33,5 @@ int main()
     pUserApi->RegisterFront(const_cast<char *>(g_chFrontaddr.c_str()));
     pUserApi->Init();
 
-    // request order 
-    // cout << "request order " << endl;
-    // cin.get();
-    // sh.ReqOrderInsert_Ordinary();
-
-    // // cancel request order
-    // cout << "cancel order" << endl;
-    // cin.get();
-    // sh.ReqOrderAction_Ordinary();
-    
     pUserApi->Join();
 }
