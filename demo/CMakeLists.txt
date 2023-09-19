@@ -2,6 +2,14 @@ cmake_minimum_required(VERSION 3.10)
 
 project(demo)
 
+
+if("$ENV(ENVIRONMENT)" STREQUAL "prod")
+	set (LIBRARY_DIR "${PROJECT_SOURCE_DIR}/prod")
+else()
+	set (LIBRARY_DIR "${PROJECT_SOURCE_DIR}/cp")
+endif()
+MESSAGE(STATUS "HOME dir: ${LIBRARY_DIR}")
+
 set (EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 
 aux_source_directory(. SRC_LIST)
@@ -13,40 +21,40 @@ include_directories (${PROJECT_SOURCE_DIR} "/usr/local/include/") #指定头文�
 
 message("${PROJECT_SOURCE_DIR}")
 if(NOT APPLE)
-	find_library(datacollect libLinuxDataCollect.so PATHS ${PROJECT_SOURCE_DIR})
+	find_library(datacollect libLinuxDataCollect.so PATHS ${LIBRARY_DIR})
 	if(NOT datacollect)
-		message(FATAL "library not found!")
+		message(FATAL " datacollect library not found!")
 	else()
-		message(STATUS "DataCollect found in ${PROJECT_SOURCE_DIR}" )
+		message(STATUS "DataCollect found in ${LIBRARY_DIR}" )
 	endif()
 endif()
 
 if(APPLE)
-	find_library(traderapi thosttraderapi_se PATHS ${PROJECT_SOURCE_DIR})
+	find_library(traderapi thosttraderapi_se PATHS ${LIBRARY_DIR})
 else()
-	find_library(traderapi libthosttraderapi_se.so PATHS ${PROJECT_SOURCE_DIR})
+	find_library(traderapi libthosttraderapi_se.so PATHS ${LIBRARY_DIR})
 endif()
 if(NOT traderapi)
 	message(FATAL " traderapi library not found!")
 else()
-	message(STATUS "thosttraderapi_se found in ${PROJECT_SOURCE_DIR}" )
+	message(STATUS "thosttraderapi_se found in ${LIBRARY_DIR}" )
 endif()
 
 if(APPLE)
-	find_library(mduserapi thostmduserapi_se PATHS ${PROJECT_SOURCE_DIR})
+	find_library(mduserapi thostmduserapi_se PATHS ${LIBRARY_DIR})
 else()
-	find_library(mduserapi libthostmduserapi_se.so PATHS ${PROJECT_SOURCE_DIR})
+	find_library(mduserapi libthostmduserapi_se.so PATHS ${LIBRARY_DIR})
 endif()
 
 if(NOT mduserapi)
 	message(FATAL " mduserapi library not found!")
 else()
-	message(STATUS "thostmduserapi_se found in ${PROJECT_SOURCE_DIR}" )
+	message(STATUS "thostmduserapi_se found in ${LIBRARY_DIR}" )
 endif()
 
 add_executable(trade ${SRC_LIST})
 if(APPLE)
-	target_link_libraries(trade ${traderapi} ${mduserapi}) #链接动态库
+	target_link_libraries(trade ${traderapi} ${mduserapi})
 else()
-	target_link_libraries(trade ${datacollect} ${traderapi} ${mduserapi}) #链接动态库
+	target_link_libraries(trade ${datacollect} ${traderapi} ${mduserapi})
 endif()
