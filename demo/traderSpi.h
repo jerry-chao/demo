@@ -43,7 +43,8 @@ private:
 	int SessionID = 0;
 	double limitprice = 0;
 	double step = 0;
-	int num = 0;
+	int upNum = 0;
+	int downNum = 0;
 	int nRequestID = 0;
 	int chioce_action = 0;
 	int OrderRef_num = 0;
@@ -79,17 +80,18 @@ public:
 				g_NewSessionID = 0;
 				limitprice = atof(getConfig("config", "Limitprice").c_str());
 				step = atof(getConfig("config", "Step").c_str());
-				num = atoi(getConfig("config", "Num").c_str());
+				upNum = atoi(getConfig("config", "UpNum").c_str());
+				downNum = atoi(getConfig("config", "DownNum").c_str());
 				Strategy *strategy;
 				// init sell instance
-				for (size_t i = 0; i < num; i++)
+				for (size_t i = 0; i < upNum; i++)
 				{
 					strategy = new Strategy("up", i, limitprice + step * (i + 1), step, true);
 					strategys.insert(std::make_pair(nRequestID++, *strategy));
 				}
 
 				//  init buy instance
-				for (size_t i = 0; i < num; i++)
+				for (size_t i = 0; i < downNum; i++)
 				{
 					strategy = new Strategy("down", i, limitprice - step * (i + 1), step, false);
 					strategys.insert(std::make_pair(nRequestID++, *strategy));
