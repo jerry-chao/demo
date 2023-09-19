@@ -81,5 +81,6 @@
         "charconv": "cpp",
         "condition_variable": "cpp"
     },
-    "C_Cpp.default.compilerPath": "/usr/bin/g++"
+    "C_Cpp.default.compilerPath": "/usr/bin/clang++",
+    "C_Cpp.errorSquiggles": "enabled"
 }
