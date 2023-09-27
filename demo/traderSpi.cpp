@@ -2350,7 +2350,7 @@ void CTraderSpi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bo
 };
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
-	XLOG_INFO("<OnRtnOrder> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}]", pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
+	XLOG_INFO("<OnRtnOrder> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], StatusMsg=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}]", pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->StatusMsg, pOrder->LimitPrice, pOrder->StopPrice);
 	if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)
 	{
 		auto it = strategys.find(pOrder->RequestID);

@@ -36,3 +36,4 @@ FrontMdAddr=tcp://180.168.146.187:10131
 行情端口：51213
 brokerid：7080
 ```
+password: tm131302

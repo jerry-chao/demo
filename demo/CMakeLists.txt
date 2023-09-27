@@ -2,8 +2,7 @@ cmake_minimum_required(VERSION 3.10)
 
 project(demo)
 
-
-if("$ENV(ENVIRONMENT)" STREQUAL "prod")
+if("$ENV{ENVIRONMENT}" STREQUAL "prod")
 	set (LIBRARY_DIR "${PROJECT_SOURCE_DIR}/prod")
 else()
 	set (LIBRARY_DIR "${PROJECT_SOURCE_DIR}/cp")
