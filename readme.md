@@ -36,3 +36,14 @@ FrontMdAddr=tcp://180.168.146.187:10131
 行情端口：51213
 brokerid：7080
 ```
+
+### 安装步骤
+
+#### 安装spdlog相关的模块
+
+```
+$ git clone https://github.com/gabime/spdlog.git
+$ cd spdlog && mkdir build && cd build
+$ cmake .. && make -j
+$ sudo make install
+```
