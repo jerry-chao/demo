@@ -160,15 +160,16 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 			auto it = strategys.find(nRequestID);
 			if (it != strategys.end())
 			{
-				Strategy strategy = it->second;
-				if (strategy.today == true)
-				{
-					strategy.today = false;
-					int reqID = this->nRequestID++;
-					this->ReqOrderInsert_Ordinary(strategy.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_Close, strategy.price, reqID);
-					strategys.erase(nRequestID);
-					strategys.insert(std::make_pair(reqID, strategy));
-				}
+				it->second.isRetry = true;
+				XLOG_INFO("retry sell again with old, first=[{}], second=[{}], price=[{}], isRetry=[{}]", it->first, it->second.id, it->second.price, it->second.isRetry);
+				// if (strategy.today == true)
+				// {
+				// 	strategy.today = false;
+				// 	int reqID = this->nRequestID++;
+				// 	this->ReqOrderInsert_Ordinary(strategy.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_Close, strategy.price, reqID);
+				// 	strategys.erase(nRequestID);
+				// 	strategys.insert(std::make_pair(reqID, strategy));
+				// }
 			}
 		}
 	}
@@ -2388,13 +2389,7 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 		if (it != strategys.end())
 		{
 			Strategy strategy = it->second;
-			auto strategy_id = atoi(pOrder->OrderSysID);
-			if (strategy.retry_times == 0) {
-				strategys.erase(pOrder->RequestID);
-				return;
-			}
-			strategy.retry_times--;
-			auto future = std::async(std::launch::async, retry_order, this, pOrder->RequestID, std::chrono::seconds(10));
+			strategy.isRetry = true;
 		}
 	}
 };
