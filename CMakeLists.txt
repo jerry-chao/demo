@@ -9,8 +9,8 @@ set (EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 
 aux_source_directory(. SRC_LIST)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-c++11-extensions -Wno-unused-value -Wparentheses -Wno-conversion -Wformat-security -pthread -lspdlog -lfmt -Wreturn-type")
-add_compile_options(-Wno-invalid-source-encoding -std=c++11 -lspdlog -lfmt -Wreturn-type)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-c++11-extensions -Wno-unused-value -Wparentheses -Wno-conversion -Wformat-security -pthread")
+add_compile_options(-Wno-invalid-source-encoding -std=c++11)
 
 include_directories (${PROJECT_SOURCE_DIR} "/usr/local/include/") #指定头文件路径
 

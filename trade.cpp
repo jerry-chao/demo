@@ -22,23 +22,28 @@ void get_time_str()
 
 void retry_send_order(CTraderSpi *spi) {
     while (true) {
-        auto strategys = spi->strategys;
-        for (auto it = strategys.begin(); it != strategys.end(); ++it)
+        for (auto it = spi->strategys.begin(); it != spi->strategys.end(); ++it)
 	    {
-            if (it->second.isRetry && it->second.retry > 0) {
-                it->second.retry--;
-                if (it->second.isSell)
+            auto strategy = it->second;
+            if (strategy.isRetry && strategy.retry >= 0) {
+                strategy.retry = strategy.retry-1;
+                if (strategy.isSell)
                 {
-                    spi->ReqOrderInsert_Ordinary(it->second.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
+                    spi->ReqOrderInsert_Ordinary(strategy.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, strategy.price, it->first);
                 }
                 else
                 {
-                    spi->ReqOrderInsert_Ordinary(it->second.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
+                    spi->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, it->first);
                 }
-                XLOG_INFO("retry send order, first=[{}], second=[{}], price=[{}], isRetry=[{}]", it->first, it->second.id, it->second.price, it->second.isRetry);
-            }        
+                XLOG_INFO("retry send order, first=[{}], second=[{}], price=[{}], isRetry=[{}], retry=[{}]", it->first, strategy.id, strategy.price, strategy.isRetry, strategy.retry);
+            }  
+            if (strategy.isRetry) {
+                strategy.isRetry = false;
+            }
+            spi->strategys.erase(it->first);
+			spi->strategys.insert(std::make_pair(it->first, strategy));
         }
-        std::this_thread::sleep_for(std::chrono::seconds(1));
+        std::this_thread::sleep_for(std::chrono::seconds(10));
     }
 }
 
