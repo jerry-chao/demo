@@ -2,6 +2,9 @@
 #include "traderSpi.h"
 #include <stdio.h>
 #include <cstring>
+#include <future>
+#include <chrono>
+#include <thread>
 
 void CTraderSpi::OnFrontConnected()
 {
@@ -2348,6 +2351,22 @@ void CTraderSpi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bo
 	XLOG_INFO("bIsLast [{}] ", bIsLast);
 	XLOG_INFO("</OnRspError>\n");
 };
+
+void retry_order(CTraderSpi* spi, int requestId, std::chrono::seconds retry_interval) {
+    std::this_thread::sleep_for(retry_interval);
+	auto strategys = spi->strategys;
+	auto it = strategys.find(requestId);
+	if (it != strategys.end())
+	{
+		Strategy strategy = it->second;
+		XLOG_INFO("<RetryOrder> strategyId=[{}],RequestID=[{}]", strategy.id, requestId);
+		strategys.erase(requestId);
+		int new_strategy_id = spi->nRequestID++;
+		strategys.insert(std::make_pair(new_strategy_id, strategy));
+		spi->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, 0, new_strategy_id);
+	}
+}
+
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
 	XLOG_INFO("<OnRtnOrder> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}]", pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
@@ -2363,8 +2382,24 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 			strategys.erase(pOrder->RequestID);
 			strategys.insert(std::make_pair(strategy_id, strategy));
 		}
+	} else if (pOrder->OrderStatus == THOST_FTDC_OST_Canceled) {
+		// retry after 10s interval and retry 10 times
+		auto it = strategys.find(pOrder->RequestID);
+		if (it != strategys.end())
+		{
+			Strategy strategy = it->second;
+			auto strategy_id = atoi(pOrder->OrderSysID);
+			if (strategy.retry_times == 0) {
+				strategys.erase(pOrder->RequestID);
+				return;
+			}
+			strategy.retry_times--;
+			auto future = std::async(std::launch::async, retry_order, this, pOrder->RequestID, std::chrono::seconds(10));
+		}
 	}
 };
+
+
 
 void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 {

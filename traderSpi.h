@@ -14,6 +14,9 @@ using namespace std;
 
 class CTraderSpi : public CThostFtdcTraderSpi
 {
+public:
+	int nRequestID = 0;
+	std::map<int, Strategy> strategys;
 private:
 	CThostFtdcTraderApi *m_pUserApi;
 	TThostFtdcBrokerIDType g_chBrokerID;
@@ -45,10 +48,9 @@ private:
 	double step = 0;
 	int upNum = 0;
 	int downNum = 0;
-	int nRequestID = 0;
 	int chioce_action = 0;
 	int OrderRef_num = 0;
-	std::map<int, Strategy> strategys;
+
 
 public:
 	void ReqAuthenticate();

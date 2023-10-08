@@ -1,7 +1,9 @@
 {
     "cmake.sourceDirectory": "/home/jerry/work/cxx/demo",
     "files.associations": {
-        "ostream": "cpp"
+        "ostream": "cpp",
+        "chrono": "cpp",
+        "future": "cpp"
     },
     "C_Cpp.errorSquiggles": "enabled"
 }
