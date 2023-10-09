@@ -29,11 +29,13 @@ void retry_send_order(CTraderSpi *spi) {
                 strategy.retry = strategy.retry-1;
                 if (strategy.isSell)
                 {
-                    spi->ReqOrderInsert_Ordinary(strategy.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, strategy.price, it->first);
+                    auto orderRef = spi->ReqOrderInsert_Ordinary(strategy.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, strategy.price, it->first);
+                    strategy.orderRef = orderRef;
                 }
                 else
                 {
-                    spi->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, it->first);
+                    auto orderRef = spi->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, it->first);
+                    strategy.orderRef = orderRef;
                 }
                 XLOG_INFO("retry send order, first=[{}], second=[{}], price=[{}], isRetry=[{}], retry=[{}]", it->first, strategy.id, strategy.price, strategy.isRetry, strategy.retry);
             }  

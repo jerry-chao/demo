@@ -32,7 +32,8 @@ void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthentic
 
 void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("<OnRspUserLogin> ErrorID=[{}], ErrorMsg=[{}], nRequestID=[{}], isLast=[{}]", pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
+	XLOG_INFO("<OnRspUserLogin> SessionID=[{}], ErrorID=[{}], ErrorMsg=[{}], nRequestID=[{}], isLast=[{}]", pRspUserLogin->SessionID, pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
+	this->SessionID = pRspUserLogin->SessionID;
 	this->ReqSettlementInfoConfirm();
 };
 
@@ -175,7 +176,8 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 				{
 					strategy.today = false;
 					int reqID = this->nRequestID++;
-					this->ReqOrderInsert_Ordinary(strategy.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_Close, strategy.price, reqID);
+					auto orderRef = this->ReqOrderInsert_Ordinary(strategy.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_Close, strategy.price, reqID);
+					strategy.orderRef = orderRef;
 					strategys.erase(nRequestID);
 					strategys.insert(std::make_pair(reqID, strategy));
 				}
@@ -348,13 +350,16 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
 	// request sell
 	for (auto it = strategys.begin(); it != strategys.end(); ++it)
 	{
+		
 		if (it->second.isSell)
 		{
-			this->ReqOrderInsert_Ordinary(it->second.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
+			auto orderRef = this->ReqOrderInsert_Ordinary(it->second.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
+			it->second.orderRef = orderRef;
 		}
 		else
 		{
-			this->ReqOrderInsert_Ordinary(it->second.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
+			auto orderRef = this->ReqOrderInsert_Ordinary(it->second.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
+			it->second.orderRef = orderRef;
 		}
 	}
 };
@@ -2370,40 +2375,43 @@ void retry_order(CTraderSpi* spi, int requestId, std::chrono::seconds retry_inte
 	{
 		Strategy strategy = it->second;
 		XLOG_INFO("<RetryOrder> strategyId=[{}],RequestID=[{}]", strategy.id, requestId);
-		strategys.erase(requestId);
 		int new_strategy_id = spi->nRequestID++;
+		auto orderRef = spi->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, 0, new_strategy_id);
+		strategy.orderRef = orderRef;
+		strategys.erase(requestId);
 		strategys.insert(std::make_pair(new_strategy_id, strategy));
-		spi->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, 0, new_strategy_id);
 	}
 }
 
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
-	XLOG_INFO("<OnRtnOrder> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}]", pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
-	if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)
-	{
-		auto it = strategys.find(pOrder->RequestID);
-		if (it != strategys.end())
+	XLOG_INFO("<OnRtnOrder> SessionID=[{}],RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}], SequenceNo=[{}], OrderLocalID=[{}], OrderRef=[{}]", pOrder->SessionID, pOrder->RequestID, pOrder->InstrumentID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice, pOrder->SequenceNo, pOrder->OrderLocalID, pOrder->OrderRef);
+	if (this->SessionID == pOrder->SessionID && pOrder->InstrumentID == g_chInstrumentID) {
+		if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)
 		{
-			Strategy strategy = it->second;
-			auto strategy_id = atoi(pOrder->OrderSysID);
-			XLOG_INFO("<OnRtnOrder> strategyId=[{}],RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}]", strategy.id, pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
-			strcpy(strategy.orderSysID, pOrder->OrderSysID);
-			strategys.erase(pOrder->RequestID);
-			strategys.insert(std::make_pair(strategy_id, strategy));
-		}
-	} else if (pOrder->OrderStatus == THOST_FTDC_OST_Canceled) {
-		// retry after 10s interval and retry 10 times
-		auto it = strategys.find(pOrder->RequestID);
-		if (it != strategys.end())
-		{
-			if (it->second.retry > 0) {
-				auto strategy = it->second;
-				strategy.isRetry = true;
-				int reqID = this->nRequestID++;
-				strategys.erase(nRequestID);
-				strategys.insert(std::make_pair(reqID, strategy));
-				XLOG_INFO("retry sell again with old, first=[{}], second=[{}], price=[{}], isRetry=[{}],retry=[{}]", it->first, strategy.id, strategy.price, strategy.isRetry, strategy.retry);
+			auto it = strategys.find(pOrder->RequestID);
+			if (it != strategys.end())
+			{
+				Strategy strategy = it->second;
+				auto strategy_id = atoi(pOrder->OrderSysID);
+				XLOG_INFO("<OnRtnOrder> strategyId=[{}],RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}]", strategy.id, pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
+				strcpy(strategy.orderSysID, pOrder->OrderSysID);
+				strategys.erase(pOrder->RequestID);
+				strategys.insert(std::make_pair(strategy_id, strategy));
+			}
+		} else if (pOrder->OrderStatus == THOST_FTDC_OST_Canceled) {
+			// retry after 10s interval and retry 10 times
+			auto it = strategys.find(pOrder->RequestID);
+			if (it != strategys.end())
+			{
+				if (it->second.retry > 0) {
+					auto strategy = it->second;
+					strategy.isRetry = true;
+					int reqID = this->nRequestID++;
+					strategys.erase(nRequestID);
+					strategys.insert(std::make_pair(reqID, strategy));
+					XLOG_INFO("retry sell again with old, first=[{}], second=[{}], price=[{}], isRetry=[{}],retry=[{}]", it->first, strategy.id, strategy.price, strategy.isRetry, strategy.retry);
+				}
 			}
 		}
 	}
@@ -2413,7 +2421,7 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 
 void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 {
-	XLOG_INFO("<OnRtnTrade> UserID=[{}], OrderSysID=[{}], SequenceNo=[{}], Direction=[{}], OffsetFlag=[{}], Price=[{:.8f}]", pTrade->UserID, pTrade->OrderSysID, pTrade->SequenceNo, pTrade->Direction, pTrade->OffsetFlag, pTrade->Price);
+	XLOG_INFO("<OnRtnTrade> UserID=[{}], OrderSysID=[{}], Direction=[{}], OffsetFlag=[{}], Price=[{:.8f}], SequenceNo=[{}], OrderLocalID=[{}], OrderRef=[{}]", pTrade->UserID, pTrade->OrderSysID, pTrade->Direction, pTrade->OffsetFlag, pTrade->Price, pTrade->SequenceNo, pTrade->OrderLocalID, pTrade->OrderRef);
 	auto strategy_id = atoi(pTrade->OrderSysID);
 	auto it = strategys.find(strategy_id);
 	if (it != strategys.end())
@@ -2428,7 +2436,8 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;
 			strategy.isSell = false;
-			this->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, new_strategy_id);
+			auto orderRef = this->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, new_strategy_id);
+			strategy.orderRef = orderRef;
 		}
 		else
 		{
@@ -2436,7 +2445,8 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;			
 			strategy.isSell = true;
-			this->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, strategy.price, new_strategy_id);
+			auto orderRef = this->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, strategy.price, new_strategy_id);
+			strategy.orderRef = orderRef;
 		}
 		strategys.erase(strategy_id);
 		strategys.insert(std::make_pair(new_strategy_id, strategy));

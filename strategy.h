@@ -10,6 +10,7 @@ public:
     TThostFtdcOrderSysIDType orderSysID;
     int retry = 1;
     bool isRetry = false;
+    string orderRef;
 public:
     Strategy(std::string direction, int num, double limitPrice, double stepPrice, bool sell) {
         id = direction + "_" + std::to_string(num);

@@ -1,5 +1,5 @@
 {
-    "cmake.sourceDirectory": "/root/work/demo",
+    "cmake.sourceDirectory": "/home/jerry/work/cxx/demo",
     "files.associations": {
         "ostream": "cpp",
         "chrono": "cpp",

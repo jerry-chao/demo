@@ -58,7 +58,7 @@ public:
 	void ReqUserLogout();
 	void ReqSettlementInfoConfirm();
 	void ReqQrySettlementInfo();
-	void ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID);
+	int ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID);
 	void ReqOrderAction_Ordinary();
 	void ReqQryTradingAccount();
 	void ReqQryInvestorPosition();
