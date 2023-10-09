@@ -8,7 +8,7 @@ public:
     bool isSell;
     bool today = true;
     TThostFtdcOrderSysIDType orderSysID;
-    int retry = 1;
+    int retry = 10;
     bool isRetry = false;
     string orderRef;
 public:
