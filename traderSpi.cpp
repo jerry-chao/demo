@@ -27,7 +27,12 @@ void CTraderSpi::OnHeartBeatWarning(int nTimeLapse)
 void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthenticateField, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	XLOG_INFO("<OnRspAuthenticate> ErrorID=[{}], ErrorMsg=[{}]", pRspInfo->ErrorID, pRspInfo->ErrorMsg);
-	this->ReqUserLogin();
+	if (pRspInfo->ErrorID == 0) {
+		this->ReqUserLogin();
+	} else {
+		// retry after 1s
+		this->ReqAuthenticate();
+	}
 };
 
 void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
