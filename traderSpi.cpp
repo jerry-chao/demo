@@ -8,13 +8,13 @@
 
 void CTraderSpi::OnFrontConnected()
 {
-	XLOG_INFO("[{}] <OnFrontConnected>\n", time_str);
+	XLOG_INFO("<OnFrontConnected>");
 	this->ReqAuthenticate();
 };
 
 void CTraderSpi::OnFrontDisconnected(int nReason)
 {
-	XLOG_INFO("<OnFrontDisconnected> nReason [{}] \n", nReason);
+	XLOG_INFO("<OnFrontDisconnected> nReason=[{}]", nReason);
 }
 
 void CTraderSpi::OnHeartBeatWarning(int nTimeLapse)
@@ -30,7 +30,8 @@ void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthentic
 	if (pRspInfo->ErrorID == 0) {
 		this->ReqUserLogin();
 	} else {
-		// retry after 1s
+		// retry after 10s
+		std::this_thread::sleep_for(std::chrono::seconds(10));
 		this->ReqAuthenticate();
 	}
 };
