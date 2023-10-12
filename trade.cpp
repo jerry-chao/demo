@@ -21,7 +21,7 @@ void get_time_str()
 }
 
 void retry_send_order(CTraderSpi *spi) {
-    while (true) {
+        while (true) {
         for (auto it = spi->strategys.begin(); it != spi->strategys.end(); ++it)
 	    {
             auto strategy = it->second;
@@ -47,6 +47,16 @@ void retry_send_order(CTraderSpi *spi) {
         }
         std::this_thread::sleep_for(std::chrono::seconds(10));
     }
+}
+
+void reconnect(CTraderSpi *spi) {
+    XLOG_INFO("reconnect started");
+    std::this_thread::sleep_for(std::chrono::seconds(5));
+    XLOG_INFO("reconnect started");
+    // disconnect
+    spi->ReqUserLogout();
+    // connect
+    spi->ReqUserLogin();
 }
 
 int main()

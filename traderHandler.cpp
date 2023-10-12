@@ -32,6 +32,7 @@ void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthentic
 void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	XLOG_INFO("<OnRspUserLogin> SessionID=[{}], ErrorID=[{}], ErrorMsg=[{}], nRequestID=[{}], isLast=[{}]", pRspUserLogin->SessionID, pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
+	this->SessionList.insert(pRspUserLogin->SessionID);
 	this->SessionID = pRspUserLogin->SessionID;
 	this->ReqSettlementInfoConfirm();
 };
@@ -47,16 +48,6 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 			auto it = strategys.find(nRequestID);
 			if (it != strategys.end())
 			{
-
-				// if (it->second.retry > 0) {
-				// 	auto strategy = it->second;
-				// 	strategy.isRetry = true;
-				// 	int reqID = this->nRequestID++;
-				// 	strategys.erase(nRequestID);
-				// 	strategys.insert(std::make_pair(reqID, strategy));
-				// 	XLOG_INFO("retry sell again with old, first=[{}], second=[{}], price=[{}], isRetry=[{}],retry=[{}]", it->first, strategy.id, strategy.price, strategy.isRetry, strategy.retry);
-				// }
-
 				auto strategy = it->second;
 				if (strategy.today == true)
 				{
@@ -80,19 +71,21 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
 	// this->ReqQryInvestorPositionDetail();
 
 	// request sell
-	for (auto it = strategys.begin(); it != strategys.end(); ++it)
-	{
-		
-		if (it->second.isSell)
+	if (status == false) {
+		for (auto it = strategys.begin(); it != strategys.end(); ++it)
 		{
-			auto orderRef = this->ReqOrderInsert_Ordinary(it->second.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
-			it->second.orderRef = orderRef;
+			if (it->second.isSell)
+			{
+				auto orderRef = this->ReqOrderInsert_Ordinary(it->second.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
+				it->second.orderRef = orderRef;
+			}
+			else
+			{
+				auto orderRef = this->ReqOrderInsert_Ordinary(it->second.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
+				it->second.orderRef = orderRef;
+			}
 		}
-		else
-		{
-			auto orderRef = this->ReqOrderInsert_Ordinary(it->second.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
-			it->second.orderRef = orderRef;
-		}
+		status = true;
 	}
 };
 
@@ -114,8 +107,8 @@ void retry_order(CTraderSpi* spi, int requestId, std::chrono::seconds retry_inte
 
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
-	XLOG_INFO("<OnRtnOrder> localSessionID=[{}], localInstrumentID=[{}], SessionID=[{}],RequestID=[{}],InstrumentID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8}], SequenceNo=[{}], OrderLocalID=[{}], OrderRef=[{}]", SessionID, g_chInstrumentID, pOrder->SessionID, pOrder->RequestID, pOrder->InstrumentID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice, pOrder->SequenceNo, pOrder->OrderLocalID, pOrder->OrderRef);
-	if (SessionID == pOrder->SessionID) {
+	XLOG_INFO("<OnRtnOrder> localSessionID=[{}], localInstrumentID=[{}], SessionID=[{}],RequestID=[{}],InstrumentID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], StatusMsg=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8}], SequenceNo=[{}], OrderLocalID=[{}], OrderRef=[{}]", SessionID, g_chInstrumentID, pOrder->SessionID, pOrder->RequestID, pOrder->InstrumentID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->StatusMsg, pOrder->LimitPrice, pOrder->StopPrice, pOrder->SequenceNo, pOrder->OrderLocalID, pOrder->OrderRef);
+	if (SessionList.find(pOrder->SessionID) != SessionList.end()) {
 		if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)
 		{
 			auto it = strategys.find(pOrder->RequestID);
