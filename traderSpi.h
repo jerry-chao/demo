@@ -19,6 +19,7 @@ public:
 	int nRequestID = 0;
 	std::map<int, Strategy> strategys;
 	bool status = false;
+	bool isOpen = false;
 
 private:
 	CThostFtdcTraderApi *m_pUserApi;
@@ -62,6 +63,7 @@ public:
 	void ReqUserLogout();
 	void ReqSettlementInfoConfirm();
 	void ReqQrySettlementInfo();
+	int ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int reqID);	
 	int ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID);
 	void ReqOrderAction_Ordinary();
 	void ReqQryTradingAccount();

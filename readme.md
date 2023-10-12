@@ -66,8 +66,7 @@ $ sudo make install
 #define THOST_FTDC_OF_LocalForceClose '6'
 
 
-### 已使用概念
-
+### 买涨
 #### 平今失败
 THOST_FTDC_D_Sell THOST_FTDC_OF_Close
 
@@ -87,3 +86,26 @@ THOST_FTDC_D_Buy THOST_FTDC_OF_Open
 THOST_FTDC_D_Buy THOST_FTDC_OF_Open
 2. 卖
 THOST_FTDC_D_Sell THOST_FTDC_OF_CloseToday
+
+
+### 空单
+
+#### 平今失败，进行平昨
+THOST_FTDC_D_Buy THOST_FTDC_OF_CloseYesterday
+
+#### 下单失败重试
+THOST_FTDC_D_Sell THOST_FTDC_OF_Open
+THOST_FTDC_D_Buy THOST_FTDC_OF_Close
+
+#### 启动初始化
+
+1. 卖
+THOST_FTDC_D_Sell THOST_FTDC_OF_Open
+2. 买
+THOST_FTDC_D_Buy THOST_FTDC_OF_Close
+
+#### 成交
+1. 卖
+THOST_FTDC_D_Sell THOST_FTDC_OF_Open
+2. 买
+THOST_FTDC_D_Buy THOST_FTDC_OF_Close
