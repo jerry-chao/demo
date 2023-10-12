@@ -47,3 +47,43 @@ $ cd spdlog && mkdir build && cd build
 $ cmake .. && make -j
 $ sudo make install
 ```
+
+## 概念介绍
+
+///开仓
+#define THOST_FTDC_OF_Open '0'
+///平仓
+#define THOST_FTDC_OF_Close '1'
+///强平
+#define THOST_FTDC_OF_ForceClose '2'
+///平今
+#define THOST_FTDC_OF_CloseToday '3'
+///平昨
+#define THOST_FTDC_OF_CloseYesterday '4'
+///强减
+#define THOST_FTDC_OF_ForceOff '5'
+///本地强平
+#define THOST_FTDC_OF_LocalForceClose '6'
+
+
+### 已使用概念
+
+#### 平今失败
+THOST_FTDC_D_Sell THOST_FTDC_OF_Close
+
+#### 下单失败重试
+THOST_FTDC_D_Sell THOST_FTDC_OF_CloseToday
+THOST_FTDC_D_Buy THOST_FTDC_OF_Open
+
+#### 启动初始化
+
+1. 卖
+THOST_FTDC_D_Sell THOST_FTDC_OF_CloseToday
+2. 买
+THOST_FTDC_D_Buy THOST_FTDC_OF_Open
+
+#### 成交
+1. 买
+THOST_FTDC_D_Buy THOST_FTDC_OF_Open
+2. 卖
+THOST_FTDC_D_Sell THOST_FTDC_OF_CloseToday

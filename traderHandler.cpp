@@ -89,21 +89,6 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
 	}
 };
 
-void retry_order(CTraderSpi* spi, int requestId, std::chrono::seconds retry_interval) {
-    std::this_thread::sleep_for(retry_interval);
-	auto strategys = spi->strategys;
-	auto it = strategys.find(requestId);
-	if (it != strategys.end())
-	{
-		Strategy strategy = it->second;
-		XLOG_INFO("<RetryOrder> strategyId=[{}],RequestID=[{}]", strategy.id, requestId);
-		int new_strategy_id = spi->nRequestID++;
-		auto orderRef = spi->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, 0, new_strategy_id);
-		strategy.orderRef = orderRef;
-		strategys.erase(requestId);
-		strategys.insert(std::make_pair(new_strategy_id, strategy));
-	}
-}
 
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
