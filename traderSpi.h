@@ -88,6 +88,7 @@ public:
 				g_NewSessionID = 0;
 				limitprice = atof(getConfig("config", "Limitprice").c_str());
 				initStep = atof(getConfig("config", "InitStep").c_str());
+				isOpen = atoi(getConfig("config", "isOpen").c_str()) == 1;
 				step = atof(getConfig("config", "Step").c_str());
 				upNum = atoi(getConfig("config", "UpNum").c_str());
 				downNum = atoi(getConfig("config", "DownNum").c_str());

@@ -42,7 +42,7 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 	XLOG_INFO("<OnRspOrderInsert> UserID=[{}], AccountID=[{}], CombOffsetFlag=[{}], RequestID=[{}], Direction=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]", pInputOrder->UserID, pInputOrder->AccountID, pInputOrder->CombOffsetFlag, pInputOrder->RequestID, pInputOrder->Direction, pInputOrder->LimitPrice, pInputOrder->StopPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
 	if (pRspInfo)
 	{
-		if (pRspInfo->ErrorID == 50)
+		if (pRspInfo->ErrorID == 50 || pRspInfo->ErrorID == 51)
 		{
 			// sell again with old
 			auto it = strategys.find(nRequestID);
@@ -53,13 +53,18 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 				{
 					strategy.today = false;
 					int reqID = this->nRequestID++;
-					auto orderRef = this->ReqOrderInsert_Ordinary(strategy.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_Close, strategy.price, reqID);
+					std::string orderRef;
+					if (pRspInfo->ErrorID == 50) {
+						orderRef = this->ReqOrderInsert(strategy.id,THOST_FTDC_D_Sell, true, strategy.price, reqID);
+					} else {
+						orderRef = this->ReqOrderInsert(strategy.id,THOST_FTDC_D_Buy, true, strategy.price, reqID);
+					}
 					strategy.orderRef = orderRef;
 					strategys.erase(nRequestID);
 					strategys.insert(std::make_pair(reqID, strategy));
 				}
 			}
-		}
+		}		
 	}
 };
 
@@ -76,12 +81,12 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
 		{
 			if (it->second.isSell)
 			{
-				auto orderRef = this->ReqOrderInsert_Ordinary(it->second.id,THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, it->second.price, it->first);
+				auto orderRef = this->ReqOrderInsert(it->second.id,THOST_FTDC_D_Sell, false, it->second.price, it->first);
 				it->second.orderRef = orderRef;
 			}
 			else
 			{
-				auto orderRef = this->ReqOrderInsert_Ordinary(it->second.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, it->second.price, it->first);
+				auto orderRef = this->ReqOrderInsert(it->second.id, THOST_FTDC_D_Buy, false, it->second.price, it->first);
 				it->second.orderRef = orderRef;
 			}
 		}
@@ -141,7 +146,7 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;
 			strategy.isSell = false;
-			auto orderRef = this->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Buy, THOST_FTDC_OF_Open, strategy.price, new_strategy_id);
+			auto orderRef = this->ReqOrderInsert(strategy.id, THOST_FTDC_D_Buy, false, strategy.price, new_strategy_id);
 			strategy.orderRef = orderRef;
 		}
 		else
@@ -150,7 +155,7 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;			
 			strategy.isSell = true;
-			auto orderRef = this->ReqOrderInsert_Ordinary(strategy.id, THOST_FTDC_D_Sell, THOST_FTDC_OF_CloseToday, strategy.price, new_strategy_id);
+			auto orderRef = this->ReqOrderInsert(strategy.id, THOST_FTDC_D_Sell, false, strategy.price, new_strategy_id);
 			strategy.orderRef = orderRef;
 		}
 		strategys.erase(strategy_id);

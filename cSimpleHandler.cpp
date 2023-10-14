@@ -61,8 +61,8 @@ int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType d
     {
         combOffsetFlag = THOST_FTDC_OF_Close;
     }      
-   // close
-    if (isOpen == false && direction == THOST_FTDC_D_Buy && backup == false)
+    // close
+    else if (isOpen == false && direction == THOST_FTDC_D_Buy && backup == false)
     {
         combOffsetFlag = THOST_FTDC_OF_Close;
     }
@@ -78,6 +78,8 @@ int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType d
     {
         XLOG_INFO("ReqOrderInsert, direction error");
     }
+    XLOG_INFO("ReqOrderInsert, isOpen=[{}], strategyId=[{}], direction=[{}], combOffsetFlag=[{}], price=[{:.8f}]", isOpen, strategyId, direction, combOffsetFlag, price);
+    return this->ReqOrderInsert_Ordinary(strategyId, direction, combOffsetFlag, price, reqID);
 }
 
 int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID)
