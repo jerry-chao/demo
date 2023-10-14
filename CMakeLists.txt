@@ -2,11 +2,7 @@ cmake_minimum_required(VERSION 3.10)
 
 project(demo)
 
-if("$ENV{ENVIRONMENT}" STREQUAL "prod")
-	set (LIBRARY_DIR "${PROJECT_SOURCE_DIR}/prod")
-else()
-	set (LIBRARY_DIR "${PROJECT_SOURCE_DIR}/cp")
-endif()
+set (LIBRARY_DIR "${PROJECT_SOURCE_DIR}/prod")
 MESSAGE(STATUS "HOME dir: ${LIBRARY_DIR}")
 
 set (EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
