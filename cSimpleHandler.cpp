@@ -68,7 +68,7 @@ int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType d
     }
     else if (isOpen == false && direction == THOST_FTDC_D_Buy && backup == true)
     {
-        combOffsetFlag = THOST_FTDC_OF_CloseYesterday;
+        combOffsetFlag = THOST_FTDC_OF_CloseToday;
     }
     else if (isOpen == false && direction == THOST_FTDC_D_Sell)
     {
@@ -98,7 +98,7 @@ int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirect
     ord.Direction = direction;
     ord.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;
     ord.LimitPrice = price;
-    ord.VolumeTotalOriginal = 1;
+    ord.VolumeTotalOriginal = VolumeTotalOriginal;
     ord.TimeCondition = THOST_FTDC_TC_GFD;
     ord.VolumeCondition = THOST_FTDC_VC_AV;
     ord.MinVolume = 1;

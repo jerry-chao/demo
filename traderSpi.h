@@ -56,6 +56,7 @@ private:
 	int downNum = 0;
 	int chioce_action = 0;
 	int OrderRef_num = 0;
+	int VolumeTotalOriginal = 1;
 
 public:
 	void ReqAuthenticate();
@@ -92,6 +93,7 @@ public:
 				step = atof(getConfig("config", "Step").c_str());
 				upNum = atoi(getConfig("config", "UpNum").c_str());
 				downNum = atoi(getConfig("config", "DownNum").c_str());
+				VolumeTotalOriginal = atoi(getConfig("config", "VolumeTotalOriginal").c_str());
 				Strategy *strategy;
 				// init sell instance
 				for (size_t i = 0; i < upNum; i++)
