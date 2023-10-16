@@ -91,7 +91,7 @@ THOST_FTDC_D_Sell THOST_FTDC_OF_CloseToday
 ### 空单
 
 #### 平今失败，进行平昨
-THOST_FTDC_D_Buy THOST_FTDC_OF_CloseYesterday
+THOST_FTDC_D_Buy THOST_FTDC_OF_CloseToday
 
 #### 下单失败重试
 THOST_FTDC_D_Sell THOST_FTDC_OF_Open
