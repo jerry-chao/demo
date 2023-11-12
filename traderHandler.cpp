@@ -146,6 +146,7 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;
 			strategy.isSell = false;
+			strategy.today = true;
 			auto orderRef = this->ReqOrderInsert(strategy.id, THOST_FTDC_D_Buy, false, strategy.price, new_strategy_id);
 			strategy.orderRef = orderRef;
 		}
@@ -155,6 +156,7 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;			
 			strategy.isSell = true;
+			strategy.today = true;
 			auto orderRef = this->ReqOrderInsert(strategy.id, THOST_FTDC_D_Sell, false, strategy.price, new_strategy_id);
 			strategy.orderRef = orderRef;
 		}
