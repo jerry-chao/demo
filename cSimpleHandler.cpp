@@ -104,7 +104,7 @@ int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirect
     ord.MinVolume = 1;
     ord.ContingentCondition = THOST_FTDC_CC_Immediately;
     ord.StopPrice = 0;
-    ord.ForceCloseReason = THOST_FTDC_FCC_LackDeposit;
+    ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
     ord.IsAutoSuspend = 0;
     strcpy(ord.ExchangeID, g_chExchangeID);
     int a = m_pUserApi->ReqOrderInsert(&ord, reqID);
