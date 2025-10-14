@@ -1,15 +1,12 @@
 {
   "permissions": {
     "allow": [
-      "Bash(.specify/scripts/bash/create-new-feature.sh --json \"制作一个app，能够在ios和android上运行，能够通过app连接，不同的wifi硬件，硬件有音响，台灯，能够通过app控制音响的开启关闭，声音大小的控制，台灯的开关，灯管的颜色，明亮等\")",
-      "Bash(.specify/scripts/bash/setup-plan.sh --json)",
-      "Bash(/Users/easemob/work/flutter/demo/.specify/scripts/bash/update-agent-context.sh claude)",
-      "Bash(.specify/scripts/bash/check-prerequisites.sh --json)",
-      "Bash(.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks)",
-      "Bash(if [ -d \"/Users/easemob/work/flutter/demo/specs/001-app-ios-android/checklists\" ])",
-      "Bash(then ls /Users/easemob/work/flutter/demo/specs/001-app-ios-android/checklists/*.md)",
-      "Bash(else echo \"0\")",
-      "Bash(fi)"
+      "Bash(git rev-parse --git-dir)",
+      "Bash(if [ -f \".gitignore\" ])",
+      "Bash(then echo \"EXISTS\")",
+      "Bash(cat .gitignore)",
+      "Bash(else echo \"NOT_EXISTS\")",
+      "Bash(.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks)"
     ],
     "deny": [],
     "ask": []

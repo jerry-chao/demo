@@ -1,25 +1,61 @@
 name: demo
-description: A new Flutter project for learning purposes.
+description: A car management Flutter app with GetX state management.
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 0.0.1+1
+version: 1.0.0+1
 
 environment:
-  sdk: '>=2.19.4 <4.0.0'
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
 
-  english_words: ^4.0.0
-  provider: ^6.0.0
+  # State management
+  get: ^4.6.6
+  
+  # HTTP requests
+  http: ^1.1.0
+  
+  # Local storage
+  shared_preferences: ^2.2.2
+  
+  # JSON serialization
+  json_annotation: ^4.8.1
+  
+  # UUID generation
+  uuid: ^4.2.1
+  
+  # Date formatting
+  intl: ^0.19.0
+  
+  # Image picker
+  image_picker: ^1.0.4
+  
+  # Cached network image
+  cached_network_image: ^3.3.0
+  
+  # Animation
+  flutter_staggered_animations: ^1.1.1
+  
+  # Icons
+  cupertino_icons: ^1.0.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: ^2.0.0
+  flutter_lints: ^3.0.0
+  
+  # JSON serialization
+  json_serializable: ^6.7.1
+  build_runner: ^2.4.7
 
 flutter:
   uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icons/
+  

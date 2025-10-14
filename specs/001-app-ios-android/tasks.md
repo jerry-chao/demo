@@ -40,7 +40,7 @@
 
 **Purpose**: Core models and services that ALL user stories depend on
 
-**  CRITICAL**: No user story work can begin until this phase is complete
+**Â  CRITICAL**: No user story work can begin until this phase is complete
 
 ### Core Data Models
 
@@ -75,7 +75,7 @@
 
 ---
 
-## Phase 3: User Story 1 - Device Discovery and Connection (Priority: P1) <¯ MVP
+## Phase 3: User Story 1 - Device Discovery and Connection (Priority: P1) <Â¯ MVP
 
 **Goal**: Users can discover mock WiFi devices, pair them, and see them in a device list. Devices auto-reconnect on app relaunch.
 
@@ -99,10 +99,10 @@
 - [ ] T032 [US1] Create lib/ui/screens/device_list_screen.dart displaying paired devices using ListView.builder with DeviceCard widgets
 - [ ] T033 [US1] Add "Discover Devices" FloatingActionButton to device_list_screen.dart navigating to DiscoveryScreen
 - [ ] T034 [US1] Create lib/ui/screens/discovery_screen.dart with device discovery UI, loading indicator, and grouped device list (speakers/lamps)
-- [ ] T035 [US1] Implement device pairing logic in discovery_screen.dart: select device ’ show pairing dialog ’ add to paired list ’ save to storage
+- [ ] T035 [US1] Implement device pairing logic in discovery_screen.dart: select device Â’ show pairing dialog Â’ add to paired list Â’ save to storage
 - [ ] T036 [US1] Add empty state UI to device_list_screen.dart when no devices paired (icon + "No devices" message + "Discover" button)
 - [ ] T037 [US1] Implement device list refresh on returning from discovery screen
-- [ ] T038 [US1] Add device removal feature: long-press DeviceCard ’ show delete dialog ’ remove from list and storage
+- [ ] T038 [US1] Add device removal feature: long-press DeviceCard Â’ show delete dialog Â’ remove from list and storage
 
 ### Widget Tests for US1
 
@@ -118,7 +118,7 @@
 
 **Goal**: Users can turn speakers on/off and adjust volume with a slider. UI reflects current state and handles network latency.
 
-**Independent Test**: From device list, tap a speaker device ’ see speaker control screen ’ toggle power ’ adjust volume slider ’ verify changes reflected in UI and device state.
+**Independent Test**: From device list, tap a speaker device Â’ see speaker control screen Â’ toggle power Â’ adjust volume slider Â’ verify changes reflected in UI and device state.
 
 ### Unit Tests for US2
 
@@ -133,14 +133,14 @@
 
 - [ ] T045 [US2] Create lib/ui/widgets/volume_slider.dart custom slider with volume icons and percentage label
 - [ ] T046 [US2] Create lib/ui/screens/speaker_control_screen.dart with power button, volume slider, and mute toggle
-- [ ] T047 [US2] Implement power toggle in speaker_control_screen.dart: tap power button ’ send setPower command ’ show loading indicator ’ update UI
-- [ ] T048 [US2] Implement volume adjustment in speaker_control_screen.dart: drag slider ’ debounce (200ms) ’ send setVolume command ’ update UI
-- [ ] T049 [US2] Implement mute toggle in speaker_control_screen.dart: tap mute button ’ send setMute command ’ update UI with mute icon
+- [ ] T047 [US2] Implement power toggle in speaker_control_screen.dart: tap power button Â’ send setPower command Â’ show loading indicator Â’ update UI
+- [ ] T048 [US2] Implement volume adjustment in speaker_control_screen.dart: drag slider Â’ debounce (200ms) Â’ send setVolume command Â’ update UI
+- [ ] T049 [US2] Implement mute toggle in speaker_control_screen.dart: tap mute button Â’ send setMute command Â’ update UI with mute icon
 - [ ] T050 [US2] Add volume boundary handling: show tooltip at 0% (muted) and 100% (max volume)
 - [ ] T051 [US2] Add network latency UI: show CircularProgressIndicator overlay during command execution
 - [ ] T052 [US2] Add error handling: display SnackBar with error message if command fails, allow retry
 - [ ] T053 [US2] Update lib/ui/widgets/device_card.dart to show current volume percentage for speaker devices
-- [ ] T054 [US2] Add navigation from device_list_screen.dart: tap speaker DeviceCard ’ navigate to SpeakerControlScreen
+- [ ] T054 [US2] Add navigation from device_list_screen.dart: tap speaker DeviceCard Â’ navigate to SpeakerControlScreen
 
 ### Widget Tests for US2
 
@@ -155,7 +155,7 @@
 
 **Goal**: Users can turn lamps on/off and adjust brightness. Brightness 0 turns lamp off, brightness >0 turns lamp on.
 
-**Independent Test**: From device list, tap a lamp device ’ see lamp control screen ’ toggle power ’ adjust brightness slider ’ verify lamp turns on/off based on brightness level.
+**Independent Test**: From device list, tap a lamp device Â’ see lamp control screen Â’ toggle power Â’ adjust brightness slider Â’ verify lamp turns on/off based on brightness level.
 
 ### Unit Tests for US3
 
@@ -170,13 +170,13 @@
 
 - [ ] T060 [US3] Create lib/ui/widgets/brightness_slider.dart custom slider with brightness icons and percentage label
 - [ ] T061 [US3] Create lib/ui/screens/lamp_control_screen.dart with power button and brightness slider
-- [ ] T062 [US3] Implement power toggle in lamp_control_screen.dart: tap power button ’ send setPower command ’ update UI
-- [ ] T063 [US3] Implement brightness adjustment in lamp_control_screen.dart: drag slider ’ debounce (200ms) ’ send setBrightness command ’ auto-power on if brightness >0, auto-power off if brightness=0
+- [ ] T062 [US3] Implement power toggle in lamp_control_screen.dart: tap power button Â’ send setPower command Â’ update UI
+- [ ] T063 [US3] Implement brightness adjustment in lamp_control_screen.dart: drag slider Â’ debounce (200ms) Â’ send setBrightness command Â’ auto-power on if brightness >0, auto-power off if brightness=0
 - [ ] T064 [US3] Add brightness boundary handling: show tooltip at 0% (off) and 100% (max brightness)
 - [ ] T065 [US3] Add network latency UI: show loading indicator during command execution
 - [ ] T066 [US3] Add error handling: display SnackBar with error message if command fails
 - [ ] T067 [US3] Update lib/ui/widgets/device_card.dart to show current brightness percentage for lamp devices
-- [ ] T068 [US3] Add navigation from device_list_screen.dart: tap lamp DeviceCard ’ navigate to LampControlScreen
+- [ ] T068 [US3] Add navigation from device_list_screen.dart: tap lamp DeviceCard Â’ navigate to LampControlScreen
 
 ### Widget Tests for US3
 
@@ -191,7 +191,7 @@
 
 **Goal**: Users can change lamp color using a color picker with RGB spectrum. Color presets (warm white, cool white, etc.) are available. Users can save custom presets.
 
-**Independent Test**: From lamp control screen ’ select color from picker ’ verify lamp changes color ’ save custom preset ’ select preset later ’ verify color applied instantly.
+**Independent Test**: From lamp control screen Â’ select color from picker Â’ verify lamp changes color Â’ save custom preset Â’ select preset later Â’ verify color applied instantly.
 
 ### Unit Tests for US4
 
@@ -207,9 +207,9 @@
 - [ ] T074 [US4] Create lib/ui/widgets/color_picker.dart wrapping flutter_colorpicker with preset color buttons row
 - [ ] T075 [US4] Add default color preset buttons to color_picker.dart (Warm White, Cool White, Red, Green, Blue, Purple, Yellow, Orange)
 - [ ] T076 [US4] Add color picker to lamp_control_screen.dart below brightness slider
-- [ ] T077 [US4] Implement color selection in lamp_control_screen.dart: select color ’ send setColor command ’ update UI with new color indicator
-- [ ] T078 [US4] Implement preset selection in lamp_control_screen.dart: tap preset button ’ immediately send setColor command ’ update UI
-- [ ] T079 [US4] Add "Save Preset" button in lamp_control_screen.dart: tap ’ show dialog for preset name ’ validate name (1-30 chars) ’ save to ColorPreset list ’ persist to storage
+- [ ] T077 [US4] Implement color selection in lamp_control_screen.dart: select color Â’ send setColor command Â’ update UI with new color indicator
+- [ ] T078 [US4] Implement preset selection in lamp_control_screen.dart: tap preset button Â’ immediately send setColor command Â’ update UI
+- [ ] T079 [US4] Add "Save Preset" button in lamp_control_screen.dart: tap Â’ show dialog for preset name Â’ validate name (1-30 chars) Â’ save to ColorPreset list Â’ persist to storage
 - [ ] T080 [US4] Add custom preset management: display user presets with delete button (default presets cannot be deleted)
 - [ ] T081 [US4] Add color indicator to lamp_control_screen.dart showing current lamp color as a colored circle
 - [ ] T082 [US4] Update lib/ui/widgets/device_card.dart to show current lamp color as small colored dot
@@ -227,7 +227,7 @@
 
 **Goal**: Users with multiple devices can view and control all devices from a single interface. Device list shows all devices with independent status. One offline device doesn't affect others.
 
-**Independent Test**: Pair multiple devices (2 speakers, 2 lamps) ’ verify all appear in device list ’ control each independently ’ simulate one device going offline ’ verify others remain controllable.
+**Independent Test**: Pair multiple devices (2 speakers, 2 lamps) Â’ verify all appear in device list Â’ control each independently Â’ simulate one device going offline Â’ verify others remain controllable.
 
 ### Unit Tests for US5
 
@@ -417,20 +417,20 @@ Task T041: "test/widget/device_card_test.dart"
 
 ### MVP First (User Story 1 Only) - RECOMMENDED
 
-1. Complete Phase 1: Setup (T001-T007) ’ ~30 minutes
-2. Complete Phase 2: Foundational (T008-T024) ’ ~3-4 hours (CRITICAL blocking phase)
-3. Complete Phase 3: User Story 1 (T025-T041) ’ ~4-5 hours
+1. Complete Phase 1: Setup (T001-T007) Â’ ~30 minutes
+2. Complete Phase 2: Foundational (T008-T024) Â’ ~3-4 hours (CRITICAL blocking phase)
+3. Complete Phase 3: User Story 1 (T025-T041) Â’ ~4-5 hours
 4. **STOP and VALIDATE**: Test US1 independently - can discover, pair, list, remove devices
 5. Demo/deploy MVP if ready - 17 tasks, ~8-9 hours total
 
 ### Incremental Delivery (Recommended Approach)
 
-1. **Sprint 1**: Setup + Foundational + US1 ’ MVP (can discover and manage devices)
-2. **Sprint 2**: US2 (Speaker Control) ’ Add speaker functionality, deploy
-3. **Sprint 3**: US3 (Lamp Brightness) ’ Add basic lamp functionality, deploy
-4. **Sprint 4**: US4 (Lamp Color) ’ Enhance lamps with color, deploy
-5. **Sprint 5**: US5 (Multi-Device) ’ Full multi-device support, deploy
-6. **Sprint 6**: Polish ’ Production-ready
+1. **Sprint 1**: Setup + Foundational + US1 Â’ MVP (can discover and manage devices)
+2. **Sprint 2**: US2 (Speaker Control) Â’ Add speaker functionality, deploy
+3. **Sprint 3**: US3 (Lamp Brightness) Â’ Add basic lamp functionality, deploy
+4. **Sprint 4**: US4 (Lamp Color) Â’ Enhance lamps with color, deploy
+5. **Sprint 5**: US5 (Multi-Device) Â’ Full multi-device support, deploy
+6. **Sprint 6**: Polish Â’ Production-ready
 
 Each sprint delivers independently testable value.
 
@@ -438,7 +438,7 @@ Each sprint delivers independently testable value.
 
 With 2-3 developers after Foundational phase (T024) completes:
 
-1. **Team completes together**: Setup (Phase 1) + Foundational (Phase 2) ’ Everyone aligned on foundation
+1. **Team completes together**: Setup (Phase 1) + Foundational (Phase 2) Â’ Everyone aligned on foundation
 2. **Parallel development** (after T024):
    - Developer A: User Story 1 (Device Discovery) - Priority 1
    - Developer B: User Story 2 (Speaker Control) - Can start immediately after foundation
@@ -465,13 +465,13 @@ With 2-3 developers after Foundational phase (T024) completes:
 - Phase 8 (Polish): 24 tasks
 
 **Tasks by User Story**:
-- US1 (Device Discovery): 17 tasks ’ MVP
-- US2 (Speaker Control): 15 tasks ’ Speaker functionality
-- US3 (Lamp Brightness): 14 tasks ’ Basic lamp functionality
-- US4 (Lamp Color): 13 tasks ’ Enhanced lamp functionality
-- US5 (Multi-Device): 14 tasks ’ Full multi-device support
-- Shared (Setup + Foundation): 24 tasks ’ Required infrastructure
-- Polish: 24 tasks ’ Production readiness
+- US1 (Device Discovery): 17 tasks Â’ MVP
+- US2 (Speaker Control): 15 tasks Â’ Speaker functionality
+- US3 (Lamp Brightness): 14 tasks Â’ Basic lamp functionality
+- US4 (Lamp Color): 13 tasks Â’ Enhanced lamp functionality
+- US5 (Multi-Device): 14 tasks Â’ Full multi-device support
+- Shared (Setup + Foundation): 24 tasks Â’ Required infrastructure
+- Polish: 24 tasks Â’ Production readiness
 
 **Parallel Opportunities Identified**: 45+ tasks can run in parallel (marked with [P])
 
