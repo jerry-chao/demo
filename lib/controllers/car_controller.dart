@@ -1,11 +1,10 @@
 import 'package:get/get.dart';
 import '../models/car.dart';
 import '../data/car_repository.dart';
-import '../utils/constants.dart';
 
 class CarController extends GetxController {
   final CarRepository _repository = CarRepository();
-  
+
   // Observable lists and properties
   final RxList<Car> _cars = <Car>[].obs;
   final Rx<Car?> _selectedCar = Rx<Car?>(null);
@@ -15,7 +14,7 @@ class CarController extends GetxController {
   final RxString _selectedFuelType = 'All'.obs;
   final RxDouble _minPrice = 0.0.obs;
   final RxDouble _maxPrice = 100000.0.obs;
-  
+
   // Car control states (for the selected car)
   final RxBool _isEngineOn = false.obs;
   final RxDouble _speed = 0.0.obs;
@@ -39,7 +38,7 @@ class CarController extends GetxController {
   String get selectedFuelType => _selectedFuelType.value;
   double get minPrice => _minPrice.value;
   double get maxPrice => _maxPrice.value;
-  
+
   // Car control getters
   bool get isEngineOn => _isEngineOn.value;
   double get speed => _speed.value;
@@ -61,7 +60,7 @@ class CarController extends GetxController {
   // Filtered cars based on search and filters
   List<Car> get filteredCars {
     List<Car> filtered = _cars;
-    
+
     // Apply search filter
     if (_searchQuery.value.isNotEmpty) {
       filtered = filtered.where((car) {
@@ -71,23 +70,23 @@ class CarController extends GetxController {
                car.fullName.toLowerCase().contains(query);
       }).toList();
     }
-    
+
     // Apply brand filter
     if (_selectedBrand.value != 'All') {
-      filtered = filtered.where((car) => 
+      filtered = filtered.where((car) =>
           car.brand.toLowerCase() == _selectedBrand.value.toLowerCase()).toList();
     }
-    
+
     // Apply fuel type filter
     if (_selectedFuelType.value != 'All') {
-      filtered = filtered.where((car) => 
+      filtered = filtered.where((car) =>
           car.fuelType.toLowerCase() == _selectedFuelType.value.toLowerCase()).toList();
     }
-    
+
     // Apply price filter
-    filtered = filtered.where((car) => 
+    filtered = filtered.where((car) =>
         car.price >= _minPrice.value && car.price <= _maxPrice.value).toList();
-    
+
     return filtered;
   }
 
@@ -234,7 +233,7 @@ class CarController extends GetxController {
   // Car control methods
   Future<void> toggleEngine() async {
     if (_selectedCar.value == null) return;
-    
+
     _isEngineOn.value = !_isEngineOn.value;
     if (!_isEngineOn.value) {
       _speed.value = 0.0;
@@ -245,7 +244,7 @@ class CarController extends GetxController {
 
   Future<void> toggleLock() async {
     if (_selectedCar.value == null) return;
-    
+
     _isLocked.value = !_isLocked.value;
     if (_isLocked.value) {
       _isEngineOn.value = false;
@@ -258,30 +257,30 @@ class CarController extends GetxController {
 
   Future<void> toggleLights() async {
     if (_selectedCar.value == null) return;
-    
+
     _lightsOn.value = !_lightsOn.value;
     await _updateSelectedCar();
   }
 
   Future<void> toggleAirConditioning() async {
     if (_selectedCar.value == null) return;
-    
+
     _airConditioningOn.value = !_airConditioningOn.value;
     await _updateSelectedCar();
   }
 
   Future<void> setAirConditioningTemp(double temp) async {
     if (_selectedCar.value == null) return;
-    
+
     _airConditioningTemp.value = temp.clamp(16.0, 30.0);
     await _updateSelectedCar();
   }
 
   Future<void> setSpeed(double newSpeed) async {
     if (_selectedCar.value == null || !_isEngineOn.value) return;
-    
+
     _speed.value = newSpeed.clamp(0.0, 200.0);
-    
+
     // Auto gear shifting based on speed
     if (_speed.value == 0) {
       _currentGear.value = 'P';
@@ -294,18 +293,18 @@ class CarController extends GetxController {
     } else {
       _currentGear.value = 'D4';
     }
-    
+
     // Simulate fuel consumption
     if (_speed.value > 0) {
       _fuelLevel.value = (_fuelLevel.value - 0.1).clamp(0.0, 100.0);
     }
-    
+
     await _updateSelectedCar();
   }
 
   Future<void> setGear(String gear) async {
     if (_selectedCar.value == null) return;
-    
+
     _currentGear.value = gear;
     if (gear == 'P') {
       _speed.value = 0.0;
@@ -315,14 +314,14 @@ class CarController extends GetxController {
 
   Future<void> toggleAlarm() async {
     if (_selectedCar.value == null) return;
-    
+
     _alarmOn.value = !_alarmOn.value;
     await _updateSelectedCar();
   }
 
   Future<void> toggleGPS() async {
     if (_selectedCar.value == null) return;
-    
+
     _gpsOn.value = !_gpsOn.value;
     await _updateSelectedCar();
   }
@@ -330,7 +329,7 @@ class CarController extends GetxController {
   // Update the selected car with current control states
   Future<void> _updateSelectedCar() async {
     if (_selectedCar.value == null) return;
-    
+
     final updatedCar = _selectedCar.value!.copyWith(
       isEngineOn: _isEngineOn.value,
       speed: _speed.value,
@@ -346,7 +345,7 @@ class CarController extends GetxController {
       gpsOn: _gpsOn.value,
       updatedAt: DateTime.now(),
     );
-    
+
     await updateCar(updatedCar);
   }
 
@@ -379,12 +378,12 @@ class CarController extends GetxController {
   // Simulate car data refresh
   void refreshCarData() {
     if (_selectedCar.value == null) return;
-    
+
     // Simulate some realistic changes
     if (_isEngineOn.value) {
       // Engine temperature simulation
       _temperature.value = (_temperature.value + 0.5).clamp(20.0, 110.0);
-      
+
       // Battery level changes based on usage
       if (_lightsOn.value || _airConditioningOn.value) {
         _batteryLevel.value = (_batteryLevel.value - 0.1).clamp(0.0, 100.0);
@@ -393,7 +392,7 @@ class CarController extends GetxController {
       // Cool down when engine is off
       _temperature.value = (_temperature.value - 0.2).clamp(20.0, 110.0);
     }
-    
+
     update();
   }
 }

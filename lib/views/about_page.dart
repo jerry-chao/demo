@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import '../utils/constants.dart';
 
 class AboutPage extends StatelessWidget {
@@ -27,27 +26,27 @@ class AboutPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: AppConstants.marginLarge),
-            
+
             // App Icon and Name
             _buildAppHeader(),
             const SizedBox(height: AppConstants.marginXLarge),
-            
+
             // App Description
             _buildAppDescription(),
             const SizedBox(height: AppConstants.marginLarge),
-            
+
             // Features Section
             _buildFeaturesSection(),
             const SizedBox(height: AppConstants.marginLarge),
-            
+
             // Version Info
             _buildVersionInfo(),
             const SizedBox(height: AppConstants.marginLarge),
-            
+
             // Developer Info
             _buildDeveloperInfo(),
             const SizedBox(height: AppConstants.marginLarge),
-            
+
             // Credits Section
             _buildCreditsSection(),
             const SizedBox(height: AppConstants.marginXLarge),

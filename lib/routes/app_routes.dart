@@ -8,7 +8,6 @@ import '../views/edit_car_page.dart';
 import '../views/settings_page.dart';
 import '../views/about_page.dart';
 import '../controllers/car_controller.dart';
-import '../utils/constants.dart';
 
 class AppRoutes {
   static const String home = '/';
