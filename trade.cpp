@@ -10,16 +10,6 @@
 #include <future>
 #include <thread>
 
-FILE *logfile;
-char time_str[100];
-
-void get_time_str()
-{
-    auto now = std::chrono::system_clock::now();
-    std::time_t time = std::chrono::system_clock::to_time_t(now);
-    strftime(time_str, sizeof(time_str), "%Y-%m-{} %H:%M:{}", localtime(&time));
-}
-
 void retry_send_order(CTraderSpi *spi) {
         while (true) {
         for (auto it = spi->strategys.begin(); it != spi->strategys.end(); ++it)

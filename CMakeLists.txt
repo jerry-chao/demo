@@ -7,8 +7,6 @@ MESSAGE(STATUS "HOME dir: ${LIBRARY_DIR}")
 
 set (EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 
-aux_source_directory(. SRC_LIST)
-
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-c++11-extensions -Wno-unused-value -Wparentheses -Wno-conversion -Wformat-security -pthread")
 add_compile_options(-Wno-invalid-source-encoding -std=c++11)
 
@@ -51,9 +49,45 @@ endif()
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(spdlog REQUIRED spdlog)
 
-add_executable(trade ${SRC_LIST})
+# Define source files for common library
+set(COMMON_SOURCES 
+    cSimpleHandler.cpp
+    getconfig.cpp
+    globals.cpp
+    stdafx.cpp
+    traderApi.cpp
+    traderHandler.cpp
+    traderSpi.cpp
+)
+
+# Create a library for common code
+add_library(trading_common ${COMMON_SOURCES})
+
+# Define source files for main application
+set(MAIN_SOURCES 
+    trade.cpp
+)
+
+add_executable(trade ${MAIN_SOURCES})
 if(APPLE)
-	target_link_libraries(trade ${traderapi} ${mduserapi} ${spdlog_LDFLAGS})
+    target_link_libraries(trade trading_common ${traderapi} ${mduserapi} ${spdlog_LDFLAGS})
 else()
-	target_link_libraries(trade ${datacollect} ${traderapi} ${mduserapi} ${spdlog_LDFLAGS})
+    target_link_libraries(trade trading_common ${datacollect} ${traderapi} ${mduserapi} ${spdlog_LDFLAGS})
 endif()
+
+# Add test executables
+add_executable(test_basic_trading test_basic_trading.cpp)
+add_executable(test_abnormal_monitoring test_abnormal_monitoring.cpp)
+add_executable(test_threshold_management test_threshold_management.cpp)
+add_executable(test_error_prevention test_error_prevention.cpp)
+add_executable(test_emergency_handling test_emergency_handling.cpp)
+add_executable(test_log_recording test_log_recording.cpp)
+
+# Link test executables
+foreach(TEST_TARGET test_basic_trading test_abnormal_monitoring test_threshold_management test_error_prevention test_emergency_handling test_log_recording)
+    if(APPLE)
+        target_link_libraries(${TEST_TARGET} trading_common ${traderapi} ${mduserapi} ${spdlog_LDFLAGS})
+    else()
+        target_link_libraries(${TEST_TARGET} trading_common ${datacollect} ${traderapi} ${mduserapi} ${spdlog_LDFLAGS})
+    endif()
+endforeach()
