@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.10)
 
 project(demo)
 
-set (LIBRARY_DIR "${PROJECT_SOURCE_DIR}/prod")
+set (LIBRARY_DIR "${PROJECT_SOURCE_DIR}/cp")
 MESSAGE(STATUS "HOME dir: ${LIBRARY_DIR}")
 
 set (EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
@@ -12,7 +12,7 @@ aux_source_directory(. SRC_LIST)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-c++11-extensions -Wno-unused-value -Wparentheses -Wno-conversion -Wformat-security -pthread")
 add_compile_options(-Wno-invalid-source-encoding -std=c++11)
 
-include_directories (${PROJECT_SOURCE_DIR} "/usr/local/include/") #指定头文件路径
+include_directories (${PROJECT_SOURCE_DIR} "/usr/local/include/" "/usr/include/") #指定头文件路径
 
 message("${PROJECT_SOURCE_DIR}")
 if(NOT APPLE)
@@ -47,9 +47,13 @@ else()
 	message(STATUS "thostmduserapi_se found in ${LIBRARY_DIR}" )
 endif()
 
+# Find and link spdlog and fmt libraries
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(spdlog REQUIRED spdlog)
+
 add_executable(trade ${SRC_LIST})
 if(APPLE)
-	target_link_libraries(trade ${traderapi} ${mduserapi})
+	target_link_libraries(trade ${traderapi} ${mduserapi} ${spdlog_LDFLAGS})
 else()
-	target_link_libraries(trade ${datacollect} ${traderapi} ${mduserapi})
+	target_link_libraries(trade ${datacollect} ${traderapi} ${mduserapi} ${spdlog_LDFLAGS})
 endif()
