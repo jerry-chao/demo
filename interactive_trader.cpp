@@ -278,6 +278,9 @@ public:
             return;
         }
         
+        // 更新订单状态
+        updateOrderStatus();
+        
         if (orders.empty()) {
             cout << "没有已提交的订单!" << endl;
             return;
@@ -289,7 +292,7 @@ public:
         cout << "------------------------------------------------------------" << endl;
         for (const auto& pair : orders) {
             const OrderInfo& order = pair.second;
-            if (order.status == "已提交" || order.status == "部分成交" || order.status == "排队中") {
+            if (order.status == "已提交" || order.status == "部分成交" || order.status == "排队中" || order.status == "未成交") {
                 cout << order.localOrderID << "\t" 
                      << order.instrumentID << "\t"
                      << order.direction << "\t"
@@ -384,11 +387,49 @@ public:
         cout << "成交查询功能待实现" << endl;
     }
     
+    void updateOrderStatus() {
+        // 从 CTraderSpi 获取订单状态更新
+        for (auto& pair : orders) {
+            OrderInfo& order = pair.second;
+            auto it = pUserSpi->interactiveOrderUpdates.find(order.requestID);
+            if (it != pUserSpi->interactiveOrderUpdates.end()) {
+                const auto& update = it->second;
+                // 更新订单系统ID
+                if (!update.orderSysID.empty() && order.orderSysID.empty()) {
+                    order.orderSysID = update.orderSysID;
+                }
+                // 更新订单状态
+                if (update.orderStatus == THOST_FTDC_OST_NoTradeQueueing) {
+                    order.status = "未成交";
+                } else if (update.orderStatus == THOST_FTDC_OST_PartTradedQueueing) {
+                    order.status = "部分成交";
+                } else if (update.orderStatus == THOST_FTDC_OST_PartTradedNotQueueing) {
+                    order.status = "部分成交(不在队列)";
+                } else if (update.orderStatus == THOST_FTDC_OST_NoTradeNotQueueing) {
+                    order.status = "未成交(不在队列)";
+                } else if (update.orderStatus == THOST_FTDC_OST_AllTraded) {
+                    order.status = "全部成交";
+                } else if (update.orderStatus == THOST_FTDC_OST_Canceled) {
+                    order.status = "已撤销";
+                } else if (update.orderStatus == THOST_FTDC_OST_Unknown) {
+                    order.status = "未知";
+                } else if (update.orderStatus == THOST_FTDC_OST_NotTouched) {
+                    order.status = "尚未触发";
+                } else if (update.orderStatus == THOST_FTDC_OST_Touched) {
+                    order.status = "已触发";
+                }
+            }
+        }
+    }
+    
     void showOrders() {
         if (!isLoggedIn) {
             cout << "请先登录!" << endl;
             return;
         }
+        
+        // 更新订单状态
+        updateOrderStatus();
         
         if (orders.empty()) {
             cout << "没有已提交的订单!" << endl;

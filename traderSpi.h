@@ -12,6 +12,12 @@
 
 using namespace std;
 
+// 交互式订单状态更新结构
+struct InteractiveOrderUpdate {
+	std::string orderSysID;
+	char orderStatus;
+	std::string statusMsg;
+};
 
 class CTraderSpi : public CThostFtdcTraderSpi
 {
@@ -20,6 +26,8 @@ public:
 	std::map<int, Strategy> strategys;
 	bool status = false;
 	bool isOpen = false;
+	// RequestID -> 订单状态更新
+	std::map<int, InteractiveOrderUpdate> interactiveOrderUpdates;
 
 private:
 	CThostFtdcTraderApi *m_pUserApi;

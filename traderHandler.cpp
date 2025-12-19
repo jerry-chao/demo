@@ -99,12 +99,33 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
 	if (SessionList.find(pOrder->SessionID) != SessionList.end()) {
 		XLOG_INFO("<OnRtnOrder> localSessionID=[{}], localInstrumentID=[{}], SessionID=[{}],RequestID=[{}],InstrumentID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], StatusMsg=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8}], SequenceNo=[{}], OrderLocalID=[{}], OrderRef=[{}]", SessionID, g_chInstrumentID, pOrder->SessionID, pOrder->RequestID, pOrder->InstrumentID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->StatusMsg, pOrder->LimitPrice, pOrder->StopPrice, pOrder->SequenceNo, pOrder->OrderLocalID, pOrder->OrderRef);
+		
+		// 查找策略（在更外层作用域声明，以便后续代码使用）
+		auto strategyIt = strategys.find(pOrder->RequestID);
+		
+		// 检查是否是交互式订单并更新状态
+		// 交互式订单的 RequestID 范围是 >= 10000 (localOrderID + 10000)
+		bool isInteractiveOrder = (pOrder->RequestID >= 10000);
+		if (!isInteractiveOrder && strategyIt != strategys.end()) {
+			// 也检查 strategys 中是否有以 "interactive" 开头的策略
+			isInteractiveOrder = (strategyIt->second.id.find("interactive") == 0);
+		}
+		
+		// 如果是交互式订单，更新订单状态
+		if (isInteractiveOrder) {
+			InteractiveOrderUpdate update;
+			update.orderSysID = std::string(pOrder->OrderSysID);
+			update.orderStatus = pOrder->OrderStatus;
+			update.statusMsg = std::string(pOrder->StatusMsg);
+			interactiveOrderUpdates[pOrder->RequestID] = update;
+			XLOG_INFO("<OnRtnOrder> Updated interactive order status, RequestID=[{}], OrderSysID=[{}], OrderStatus=[{}]", pOrder->RequestID, pOrder->OrderSysID, pOrder->OrderStatus);
+		}
+		
 		if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)
 		{
-			auto it = strategys.find(pOrder->RequestID);
-			if (it != strategys.end())
+			if (strategyIt != strategys.end())
 			{
-				Strategy strategy = it->second;
+				Strategy strategy = strategyIt->second;
 				auto strategy_id = atoi(pOrder->OrderSysID);
 				XLOG_INFO("<OnRtnOrder> strategyId=[{}],RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}]", strategy.id, pOrder->RequestID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->LimitPrice, pOrder->StopPrice);
 				strcpy(strategy.orderSysID, pOrder->OrderSysID);
@@ -113,16 +134,15 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 			}
 		} else if (pOrder->OrderStatus == THOST_FTDC_OST_Canceled) {
 			// retry after 10s interval and retry 10 times
-			auto it = strategys.find(pOrder->RequestID);
-			if (it != strategys.end())
+			if (strategyIt != strategys.end())
 			{
-				if (it->second.retry > 0) {
-					auto strategy = it->second;
+				if (strategyIt->second.retry > 0) {
+					auto strategy = strategyIt->second;
 					strategy.isRetry = true;
 					int reqID = this->nRequestID++;
 					strategys.erase(nRequestID);
 					strategys.insert(std::make_pair(reqID, strategy));
-					XLOG_INFO("retry sell again with old, first=[{}], second=[{}], price=[{}], isRetry=[{}],retry=[{}]", it->first, strategy.id, strategy.price, strategy.isRetry, strategy.retry);
+					XLOG_INFO("retry sell again with old, first=[{}], second=[{}], price=[{}], isRetry=[{}],retry=[{}]", strategyIt->first, strategy.id, strategy.price, strategy.isRetry, strategy.retry);
 				}
 			}
 		}
