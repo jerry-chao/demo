@@ -82,6 +82,43 @@ int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType d
     return this->ReqOrderInsert_Ordinary(strategyId, direction, combOffsetFlag, price, reqID);
 }
 
+int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int reqID, std::string exchangeID, std::string instrumentID)
+{
+    char combOffsetFlag;
+    // open
+    if (isOpen == true && direction == THOST_FTDC_D_Buy)
+    {
+        combOffsetFlag = THOST_FTDC_OF_Open;
+    }
+    else if (isOpen == true && direction == THOST_FTDC_D_Sell && backup == false)
+    {
+        combOffsetFlag = THOST_FTDC_OF_CloseToday;
+    }
+    else if (isOpen == true && direction == THOST_FTDC_D_Sell && backup == true)
+    {
+        combOffsetFlag = THOST_FTDC_OF_Close;
+    }      
+    // close
+    else if (isOpen == false && direction == THOST_FTDC_D_Buy && backup == false)
+    {
+        combOffsetFlag = THOST_FTDC_OF_Close;
+    }
+    else if (isOpen == false && direction == THOST_FTDC_D_Buy && backup == true)
+    {
+        combOffsetFlag = THOST_FTDC_OF_CloseToday;
+    }
+    else if (isOpen == false && direction == THOST_FTDC_D_Sell)
+    {
+        combOffsetFlag = THOST_FTDC_OF_Open;
+    } 
+    else
+    {
+        XLOG_INFO("ReqOrderInsert, direction error");
+    }
+    XLOG_INFO("ReqOrderInsert, isOpen=[{}], strategyId=[{}], direction=[{}], combOffsetFlag=[{}], price=[{:.8f}], exchangeID=[{}], instrumentID=[{}]", isOpen, strategyId, direction, combOffsetFlag, price, exchangeID, instrumentID);
+    return this->ReqOrderInsert_Ordinary(strategyId, direction, combOffsetFlag, price, reqID, exchangeID, instrumentID);
+}
+
 int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID)
 {
     CThostFtdcInputOrderField ord = { 0 };
@@ -112,6 +149,36 @@ int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirect
     return OrderRef_num;
 }
 
+int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID, std::string exchangeID, std::string instrumentID)
+{
+    CThostFtdcInputOrderField ord = { 0 };
+    ord.RequestID = reqID;
+    strcpy(ord.BrokerID, g_chBrokerID);
+    strcpy(ord.InvestorID, g_chInvestorID);
+    strcpy(ord.InstrumentID, instrumentID.c_str());
+    strcpy(ord.UserID, g_chUserID);
+    OrderRef_num++;
+    std::string order_ref = std::to_string(OrderRef_num);
+    strcpy(ord.OrderRef, order_ref.c_str());		
+    ord.OrderPriceType = THOST_FTDC_OPT_LimitPrice;
+    ord.CombOffsetFlag[0] = combOffsetFlag;
+    ord.Direction = direction;
+    ord.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;
+    ord.LimitPrice = price;
+    ord.VolumeTotalOriginal = VolumeTotalOriginal;
+    ord.TimeCondition = THOST_FTDC_TC_GFD;
+    ord.VolumeCondition = THOST_FTDC_VC_AV;
+    ord.MinVolume = 1;
+    ord.ContingentCondition = THOST_FTDC_CC_Immediately;
+    ord.StopPrice = 0;
+    ord.ForceCloseReason = THOST_FTDC_FCC_NotForceClose;
+    ord.IsAutoSuspend = 0;
+    strcpy(ord.ExchangeID, exchangeID.c_str());
+    int a = m_pUserApi->ReqOrderInsert(&ord, reqID);
+    XLOG_INFO("OrderInsert,strategyId=[{}], sequence=[{}],nRequestID=[{}], price=[{:.8f}], direction=[{}],combOffsetFlag=[{}], orderRef=[{}], exchangeID=[{}], instrumentID=[{}]", strategyId, a, reqID, price, direction, combOffsetFlag, order_ref, exchangeID, instrumentID);
+    return OrderRef_num;
+}
+
 void CTraderSpi::ReqOrderAction_Ordinary()
 {
     CThostFtdcInputOrderActionField a = { 0 };
@@ -124,6 +191,20 @@ void CTraderSpi::ReqOrderAction_Ordinary()
     strcpy(a.UserID, g_chUserID);
     int ab = m_pUserApi->ReqOrderAction(&a, nRequestID++);
     XLOG_INFO("ReqOrderAction, sequence=[{}], g_chOrderSysID=[{}]", ab, g_chOrderSysID);
+}
+
+void CTraderSpi::ReqOrderAction_ByOrderSysID(const char* orderSysID)
+{
+    CThostFtdcInputOrderActionField a = { 0 };
+    strcpy(a.BrokerID, g_chBrokerID);
+    strcpy(a.InvestorID, g_chInvestorID);
+    a.OrderActionRef = 1;
+    strcpy(a.ExchangeID, g_chExchangeID);
+    strcpy(a.OrderSysID, orderSysID);
+    a.ActionFlag = THOST_FTDC_AF_Delete;
+    strcpy(a.UserID, g_chUserID);
+    int ab = m_pUserApi->ReqOrderAction(&a, nRequestID++);
+    XLOG_INFO("ReqOrderAction_ByOrderSysID, sequence=[{}], OrderSysID=[{}]", ab, orderSysID);
 }
 	
 void CTraderSpi::ReqQryTradingAccount()

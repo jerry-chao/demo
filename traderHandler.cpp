@@ -97,8 +97,8 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
 
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
-	XLOG_INFO("<OnRtnOrder> localSessionID=[{}], localInstrumentID=[{}], SessionID=[{}],RequestID=[{}],InstrumentID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], StatusMsg=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8}], SequenceNo=[{}], OrderLocalID=[{}], OrderRef=[{}]", SessionID, g_chInstrumentID, pOrder->SessionID, pOrder->RequestID, pOrder->InstrumentID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->StatusMsg, pOrder->LimitPrice, pOrder->StopPrice, pOrder->SequenceNo, pOrder->OrderLocalID, pOrder->OrderRef);
 	if (SessionList.find(pOrder->SessionID) != SessionList.end()) {
+		XLOG_INFO("<OnRtnOrder> localSessionID=[{}], localInstrumentID=[{}], SessionID=[{}],RequestID=[{}],InstrumentID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], StatusMsg=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8}], SequenceNo=[{}], OrderLocalID=[{}], OrderRef=[{}]", SessionID, g_chInstrumentID, pOrder->SessionID, pOrder->RequestID, pOrder->InstrumentID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->StatusMsg, pOrder->LimitPrice, pOrder->StopPrice, pOrder->SequenceNo, pOrder->OrderLocalID, pOrder->OrderRef);
 		if (pOrder->OrderStatus == THOST_FTDC_OST_NoTradeQueueing || pOrder->OrderStatus == THOST_FTDC_OST_AllTraded)
 		{
 			auto it = strategys.find(pOrder->RequestID);
@@ -136,31 +136,36 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 	auto it = strategys.find(strategy_id);
 	if (it != strategys.end())
 	{
-		cout << "success trade " << endl;
 		Strategy strategy = it->second;
+		// 检查是否是交互模式的订单（strategy.id 以 "interactive" 开头）
+		bool isInteractiveOrder = (strategy.id.find("interactive") == 0);
+		
 		auto new_strategy_id = nRequestID++;
 		XLOG_INFO("<OnRtnTrade> strategyId=[{}], UserID=[{}], OrderSysID=[{}], SequenceNo=[{}], Direction=[{}], OffsetFlag=[{}], Price=[{:.8f}]", strategy.id, pTrade->UserID, pTrade->OrderSysID, pTrade->SequenceNo, pTrade->Direction, pTrade->OffsetFlag, pTrade->Price);
-		if (strategy.isSell)
-		{
-			strategy.price = strategy.price - strategy.step;
-			cout << "new price" << strategy.price << endl;
-			cout << "new step" << strategy.step << endl;
-			strategy.isSell = false;
-			strategy.today = true;
-			auto orderRef = this->ReqOrderInsert(strategy.id, THOST_FTDC_D_Buy, false, strategy.price, new_strategy_id);
-			strategy.orderRef = orderRef;
+		
+		// 交互模式的订单不执行自动重新下单逻辑
+		if (!isInteractiveOrder) {
+			if (strategy.isSell)
+			{
+				strategy.price = strategy.price - strategy.step;
+				strategy.isSell = false;
+				strategy.today = true;
+				auto orderRef = this->ReqOrderInsert(strategy.id, THOST_FTDC_D_Buy, false, strategy.price, new_strategy_id);
+				strategy.orderRef = orderRef;
+			}
+			else
+			{
+				strategy.price = strategy.price + strategy.step;
+				strategy.isSell = true;
+				strategy.today = true;
+				auto orderRef = this->ReqOrderInsert(strategy.id, THOST_FTDC_D_Sell, false, strategy.price, new_strategy_id);
+				strategy.orderRef = orderRef;
+			}
+			strategys.erase(strategy_id);
+			strategys.insert(std::make_pair(new_strategy_id, strategy));
+		} else {
+			// 交互模式的订单，只从策略列表中移除，不自动重新下单
+			strategys.erase(strategy_id);
 		}
-		else
-		{
-			strategy.price = strategy.price + strategy.step;
-			cout << "new price" << strategy.price << endl;
-			cout << "new step" << strategy.step << endl;			
-			strategy.isSell = true;
-			strategy.today = true;
-			auto orderRef = this->ReqOrderInsert(strategy.id, THOST_FTDC_D_Sell, false, strategy.price, new_strategy_id);
-			strategy.orderRef = orderRef;
-		}
-		strategys.erase(strategy_id);
-		strategys.insert(std::make_pair(new_strategy_id, strategy));
 	}
 };
