@@ -9,6 +9,8 @@
 #include <vector>
 #include <chrono>
 #include <ctime>
+#include <fstream>
+#include <sstream>
 #include "spdlog/spdlog.h"
 #include "spdlog/sinks/basic_file_sink.h"
 #include <thread>
@@ -41,12 +43,85 @@ private:
     bool isLoggedIn;
     map<int, OrderInfo> orders;  // 本地订单序号 -> 订单信息
     int nextLocalOrderID;        // 下一个本地订单序号
+    string ordersFile;           // 订单持久化文件路径
+    
+    // 检查重复订单
+    bool isDuplicateOrder(const string& instrumentID, const string& direction, double price, int volume, const string& orderType) {
+        for (const auto& pair : orders) {
+            const OrderInfo& order = pair.second;
+            // 检查是否有相同参数的未完成订单
+            if (order.instrumentID == instrumentID &&
+                order.direction == direction &&
+                order.price == price &&
+                order.volume == volume &&
+                order.orderType == orderType &&
+                (order.status == "已提交" || order.status == "未成交" || order.status == "部分成交" || order.status == "排队中")) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    // 保存订单到文件
+    void saveOrders() {
+        ofstream file(ordersFile);
+        if (!file.is_open()) {
+            return;
+        }
+        
+        for (const auto& pair : orders) {
+            const OrderInfo& order = pair.second;
+            file << order.localOrderID << "\t"
+                 << order.requestID << "\t"
+                 << order.orderSysID << "\t"
+                 << order.instrumentID << "\t"
+                 << order.direction << "\t"
+                 << order.price << "\t"
+                 << order.volume << "\t"
+                 << order.orderType << "\t"
+                 << order.status << "\t"
+                 << order.orderRef << "\t"
+                 << order.submitTime << "\n";
+        }
+        file.close();
+    }
+    
+    // 从文件加载订单
+    void loadOrders() {
+        ifstream file(ordersFile);
+        if (!file.is_open()) {
+            return;
+        }
+        
+        string line;
+        while (getline(file, line)) {
+            if (line.empty()) continue;
+            istringstream iss(line);
+            OrderInfo order;
+            string submitTimeStr;
+            
+            if (iss >> order.localOrderID >> order.requestID >> order.orderSysID 
+                >> order.instrumentID >> order.direction >> order.price 
+                >> order.volume >> order.orderType >> order.status 
+                >> order.orderRef >> submitTimeStr) {
+                order.submitTime = stol(submitTimeStr);
+                orders[order.localOrderID] = order;
+                if (order.localOrderID >= nextLocalOrderID) {
+                    nextLocalOrderID = order.localOrderID + 1;
+                }
+            }
+        }
+        file.close();
+    }
     
 public:
-    InteractiveTrader() : pUserApi(nullptr), pUserSpi(nullptr), isConnected(false), isLoggedIn(false), nextLocalOrderID(1) {
+    InteractiveTrader() : pUserApi(nullptr), pUserSpi(nullptr), isConnected(false), isLoggedIn(false), nextLocalOrderID(1), ordersFile("orders.dat") {
         spdlog::set_level(spdlog::level::info);
         frontAddr = getConfig("config", "FrontAddr");
         exchangeID = getConfig("config", "ExchangeID");
+        
+        // 加载已保存的订单
+        loadOrders();
         
         pUserApi = new CTraderApi();
         pUserApi->CreateFtdcTraderApi(".\\flow\\");
@@ -59,6 +134,9 @@ public:
     }
     
     ~InteractiveTrader() {
+        // 保存订单到文件
+        saveOrders();
+        
         if (pUserApi) {
             pUserApi->Release();
             delete pUserApi;
@@ -82,6 +160,7 @@ public:
         cout << "10. 查询当日成交" << endl;
         cout << "11. 显示已提交订单" << endl;
         cout << "12. 显示系统信息" << endl;
+        cout << "13. 重试操作（开仓/平仓/撤单）" << endl;
         cout << "0. 退出程序" << endl;
         cout << "======================================" << endl;
         cout << "请选择操作: ";
@@ -172,9 +251,22 @@ public:
             return;
         }
         
+        // 检查重复订单
+        string directionStr_zh = (direction == THOST_FTDC_D_Buy ? "买入" : "卖出");
+        if (isDuplicateOrder(instrumentID, directionStr_zh, price, volume, "开仓")) {
+            cout << "警告: 检测到重复订单！相同参数的订单已存在且未完成。" << endl;
+            cout << "是否继续? (y/n): ";
+            char confirm;
+            cin >> confirm;
+            if (confirm != 'y' && confirm != 'Y') {
+                cout << "已取消开仓操作" << endl;
+                return;
+            }
+        }
+        
         cout << "发送开仓指令:" << endl;
         cout << "  合约代码: " << instrumentID << endl;
-        cout << "  买卖方向: " << (direction == THOST_FTDC_D_Buy ? "买入" : "卖出") << endl;
+        cout << "  买卖方向: " << directionStr_zh << endl;
         cout << "  价格: " << price << endl;
         cout << "  数量: " << volume << endl;
         
@@ -192,7 +284,7 @@ public:
         orderInfo.requestID = reqID;
         orderInfo.orderSysID = "";  // 将在OnRtnOrder回调中更新
         orderInfo.instrumentID = instrumentID;
-        orderInfo.direction = (direction == THOST_FTDC_D_Buy ? "买入" : "卖出");
+        orderInfo.direction = directionStr_zh;
         orderInfo.price = price;
         orderInfo.volume = volume;
         orderInfo.orderType = "开仓";
@@ -200,6 +292,9 @@ public:
         orderInfo.orderRef = to_string(orderRef);
         orderInfo.submitTime = time(nullptr);
         orders[localOrderID] = orderInfo;
+        
+        // 保存订单
+        saveOrders();
         
         cout << "开仓指令发送成功! 本地订单序号: " << localOrderID << ", 报单引用: " << orderRef << endl;
     }
@@ -240,9 +335,22 @@ public:
             return;
         }
         
+        // 检查重复订单
+        string directionStr_zh = (direction == THOST_FTDC_D_Buy ? "买入" : "卖出");
+        if (isDuplicateOrder(instrumentID, directionStr_zh, price, volume, "平仓")) {
+            cout << "警告: 检测到重复订单！相同参数的订单已存在且未完成。" << endl;
+            cout << "是否继续? (y/n): ";
+            char confirm;
+            cin >> confirm;
+            if (confirm != 'y' && confirm != 'Y') {
+                cout << "已取消平仓操作" << endl;
+                return;
+            }
+        }
+        
         cout << "发送平仓指令:" << endl;
         cout << "  合约代码: " << instrumentID << endl;
-        cout << "  买卖方向: " << (direction == THOST_FTDC_D_Buy ? "买入" : "卖出") << endl;
+        cout << "  买卖方向: " << directionStr_zh << endl;
         cout << "  价格: " << price << endl;
         cout << "  数量: " << volume << endl;
         
@@ -260,7 +368,7 @@ public:
         orderInfo.requestID = reqID;
         orderInfo.orderSysID = "";  // 将在OnRtnOrder回调中更新
         orderInfo.instrumentID = instrumentID;
-        orderInfo.direction = (direction == THOST_FTDC_D_Buy ? "买入" : "卖出");
+        orderInfo.direction = directionStr_zh;
         orderInfo.price = price;
         orderInfo.volume = volume;
         orderInfo.orderType = "平仓";
@@ -268,6 +376,9 @@ public:
         orderInfo.orderRef = to_string(orderRef);
         orderInfo.submitTime = time(nullptr);
         orders[localOrderID] = orderInfo;
+        
+        // 保存订单
+        saveOrders();
         
         cout << "平仓指令发送成功! 本地订单序号: " << localOrderID << ", 报单引用: " << orderRef << endl;
     }
@@ -327,6 +438,12 @@ public:
             return;
         }
         
+        // 检查是否已经在撤单中
+        if (order.status == "撤单中") {
+            cout << "订单已经在撤单中，请勿重复撤单!" << endl;
+            return;
+        }
+        
         // 如果有OrderSysID，使用OrderSysID撤单；否则使用旧的撤单方式
         if (!order.orderSysID.empty()) {
             cout << "发送撤单指令 (订单号: " << order.orderSysID << ")..." << endl;
@@ -337,6 +454,9 @@ public:
             pUserSpi->ReqOrderAction_Ordinary();
             order.status = "撤单中";
         }
+        
+        // 保存订单
+        saveOrders();
         
         cout << "撤单指令发送成功!" << endl;
     }
@@ -389,16 +509,22 @@ public:
     
     void updateOrderStatus() {
         // 从 CTraderSpi 获取订单状态更新
+        bool hasUpdate = false;
         for (auto& pair : orders) {
             OrderInfo& order = pair.second;
             auto it = pUserSpi->interactiveOrderUpdates.find(order.requestID);
             if (it != pUserSpi->interactiveOrderUpdates.end()) {
                 const auto& update = it->second;
+                bool orderUpdated = false;
+                
                 // 更新订单系统ID
                 if (!update.orderSysID.empty() && order.orderSysID.empty()) {
                     order.orderSysID = update.orderSysID;
+                    orderUpdated = true;
                 }
+                
                 // 更新订单状态
+                string oldStatus = order.status;
                 if (update.orderStatus == THOST_FTDC_OST_NoTradeQueueing) {
                     order.status = "未成交";
                 } else if (update.orderStatus == THOST_FTDC_OST_PartTradedQueueing) {
@@ -418,7 +544,20 @@ public:
                 } else if (update.orderStatus == THOST_FTDC_OST_Touched) {
                     order.status = "已触发";
                 }
+                
+                if (order.status != oldStatus) {
+                    orderUpdated = true;
+                }
+                
+                if (orderUpdated) {
+                    hasUpdate = true;
+                }
             }
+        }
+        
+        // 如果有更新，保存订单
+        if (hasUpdate) {
+            saveOrders();
         }
     }
     
@@ -471,6 +610,151 @@ public:
         cout << "=============================" << endl;
     }
     
+    void retryOrder() {
+        if (!isLoggedIn) {
+            cout << "请先登录!" << endl;
+            return;
+        }
+        
+        // 更新订单状态
+        updateOrderStatus();
+        
+        if (orders.empty()) {
+            cout << "没有已提交的订单!" << endl;
+            return;
+        }
+        
+        cout << "\n========== 重试操作 ==========" << endl;
+        cout << "请选择重试类型:" << endl;
+        cout << "1. 重试开仓订单" << endl;
+        cout << "2. 重试平仓订单" << endl;
+        cout << "3. 重试撤单" << endl;
+        cout << "0. 取消" << endl;
+        cout << "=============================" << endl;
+        cout << "请选择: ";
+        
+        int retryType;
+        cin >> retryType;
+        
+        if (retryType == 0) {
+            return;
+        }
+        
+        // 显示可重试的订单列表
+        cout << "\n可重试的订单列表:" << endl;
+        cout << "序号\t合约代码\t方向\t类型\t价格\t数量\t状态\t订单号" << endl;
+        cout << "------------------------------------------------------------" << endl;
+        
+        vector<int> availableOrders;
+        for (const auto& pair : orders) {
+            const OrderInfo& order = pair.second;
+            bool showOrder = false;
+            
+            if (retryType == 1 && order.orderType == "开仓" && 
+                (order.status == "已撤销" || order.status == "已拒绝" || order.status == "全部成交")) {
+                showOrder = true;
+            } else if (retryType == 2 && order.orderType == "平仓" && 
+                       (order.status == "已撤销" || order.status == "已拒绝" || order.status == "全部成交")) {
+                showOrder = true;
+            } else if (retryType == 3 && 
+                       (order.status == "未成交" || order.status == "部分成交" || order.status == "排队中")) {
+                showOrder = true;
+            }
+            
+            if (showOrder) {
+                cout << order.localOrderID << "\t" 
+                     << order.instrumentID << "\t"
+                     << order.direction << "\t"
+                     << order.orderType << "\t"
+                     << order.price << "\t"
+                     << order.volume << "\t"
+                     << order.status << "\t"
+                     << (order.orderSysID.empty() ? "待分配" : order.orderSysID) << endl;
+                availableOrders.push_back(order.localOrderID);
+            }
+        }
+        
+        if (availableOrders.empty()) {
+            cout << "没有可重试的订单!" << endl;
+            return;
+        }
+        
+        int localOrderID;
+        cout << "\n请输入要重试的本地订单序号 (输入0取消): ";
+        cin >> localOrderID;
+        
+        if (localOrderID == 0) {
+            return;
+        }
+        
+        auto it = orders.find(localOrderID);
+        if (it == orders.end()) {
+            cout << "未找到订单序号: " << localOrderID << endl;
+            return;
+        }
+        
+        OrderInfo& order = it->second;
+        
+        if (retryType == 1 || retryType == 2) {
+            // 重试开仓或平仓
+            TThostFtdcDirectionType direction;
+            if (order.direction == "买入") {
+                direction = THOST_FTDC_D_Buy;
+            } else {
+                direction = THOST_FTDC_D_Sell;
+            }
+            
+            bool isBackup = (order.orderType == "平仓");
+            
+            // 生成本地订单序号和请求ID
+            int newLocalOrderID = nextLocalOrderID++;
+            int reqID = newLocalOrderID + 10000;
+            
+            string strategyId = (order.orderType == "开仓" ? "interactive_" : "interactive_close_") + to_string(newLocalOrderID);
+            int orderRef = pUserSpi->ReqOrderInsert(strategyId, direction, isBackup, order.price, reqID, exchangeID, order.instrumentID);
+            
+            // 创建新订单记录
+            OrderInfo newOrderInfo;
+            newOrderInfo.localOrderID = newLocalOrderID;
+            newOrderInfo.requestID = reqID;
+            newOrderInfo.orderSysID = "";
+            newOrderInfo.instrumentID = order.instrumentID;
+            newOrderInfo.direction = order.direction;
+            newOrderInfo.price = order.price;
+            newOrderInfo.volume = order.volume;
+            newOrderInfo.orderType = order.orderType;
+            newOrderInfo.status = "已提交";
+            newOrderInfo.orderRef = to_string(orderRef);
+            newOrderInfo.submitTime = time(nullptr);
+            orders[newLocalOrderID] = newOrderInfo;
+            
+            saveOrders();
+            
+            cout << "重试" << order.orderType << "指令发送成功! 新本地订单序号: " << newLocalOrderID << ", 报单引用: " << orderRef << endl;
+            
+        } else if (retryType == 3) {
+            // 重试撤单
+            if (order.status == "已撤销" || order.status == "全部成交") {
+                cout << "订单状态为 " << order.status << "，无法撤单!" << endl;
+                return;
+            }
+            
+            if (!order.orderSysID.empty()) {
+                cout << "发送撤单指令 (订单号: " << order.orderSysID << ")..." << endl;
+                pUserSpi->ReqOrderAction_ByOrderSysID(order.orderSysID.c_str());
+                order.status = "撤单中";
+            } else {
+                cout << "订单尚未分配系统订单号，使用默认撤单方式..." << endl;
+                pUserSpi->ReqOrderAction_Ordinary();
+                order.status = "撤单中";
+            }
+            
+            saveOrders();
+            
+            cout << "重试撤单指令发送成功!" << endl;
+        }
+    }
+    
     void run() {
         int choice;
         
@@ -516,6 +800,9 @@ public:
                     break;
                 case 12:
                     showSystemInfo();
+                    break;
+                case 13:
+                    retryOrder();
                     break;
                 case 0:
                     cout << "感谢使用期货程序化交易系统，再见!" << endl;
