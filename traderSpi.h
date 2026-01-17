@@ -51,6 +51,7 @@ private:
 	set<int> SessionList;
 	double limitprice = 0;
 	double step = 0;
+	double anotherStep = 0;
 	double initStep = 0;
 	int upNum = 0;
 	int downNum = 0;
@@ -64,7 +65,7 @@ public:
 	void ReqUserLogout();
 	void ReqSettlementInfoConfirm();
 	void ReqQrySettlementInfo();
-	int ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int reqID);	
+	int ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int reqID);
 	int ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID);
 	void ReqOrderAction_Ordinary();
 	void ReqQryTradingAccount();
@@ -91,6 +92,7 @@ public:
 				initStep = atof(getConfig("config", "InitStep").c_str());
 				isOpen = atoi(getConfig("config", "isOpen").c_str()) == 1;
 				step = atof(getConfig("config", "Step").c_str());
+				anotherStep = atof(getConfig("config", "AnotherStep").c_str());
 				upNum = atoi(getConfig("config", "UpNum").c_str());
 				downNum = atoi(getConfig("config", "DownNum").c_str());
 				VolumeTotalOriginal = atoi(getConfig("config", "VolumeTotalOriginal").c_str());
@@ -98,17 +100,17 @@ public:
 				// init sell instance
 				for (size_t i = 0; i < upNum; i++)
 				{
-					strategy = new Strategy("up", i, limitprice + initStep * (i + 1), step, true);
+					strategy = new Strategy("up", i, limitprice + initStep * (i + 1), step, true, anotherStep);
 					strategys.insert(std::make_pair(nRequestID++, *strategy));
 				}
 
 				//  init buy instance
 				for (size_t i = 0; i < downNum; i++)
 				{
-					strategy = new Strategy("down", i, limitprice - initStep * (i + 1), step, false);
+					strategy = new Strategy("down", i, limitprice - initStep * (i + 1), step, false, anotherStep);
 					strategys.insert(std::make_pair(nRequestID++, *strategy));
 				}
-				
+
 		}
 	~CTraderSpi() {};
 
