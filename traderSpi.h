@@ -26,6 +26,7 @@ public:
 	std::map<int, Strategy> strategys;
 	bool status = false;
 	bool isOpen = false;
+	bool isInteractiveMode = false;
 	// RequestID -> 订单状态更新
 	std::map<int, InteractiveOrderUpdate> interactiveOrderUpdates;
 
@@ -83,8 +84,8 @@ public:
 	void ReqQryInvestorPositionDetail();
 
 public:
-	CTraderSpi(CThostFtdcTraderApi *pUserApi) :
-		m_pUserApi(pUserApi) {
+	CTraderSpi(CThostFtdcTraderApi *pUserApi, bool interactiveMode = false) :
+		m_pUserApi(pUserApi), isInteractiveMode(interactiveMode) {
 				strcpy(g_chBrokerID, getConfig("config", "BrokerID").c_str());
 				strcpy(g_chUserID, getConfig("config", "UserID").c_str());
 				strcpy(g_chPassword, getConfig("config", "Password").c_str());
@@ -98,6 +99,15 @@ public:
 				strcpy(g_NewExecOrderSysID, "");
 				g_NewFrontID = 0;
 				g_NewSessionID = 0;
+
+				// 交互模式下只初始化账户信息，跳过自动策略
+				if (isInteractiveMode) {
+					isOpen = atoi(getConfig("config", "isOpen").c_str()) == 1;
+					VolumeTotalOriginal = atoi(getConfig("config", "VolumeTotalOriginal").c_str());
+					XLOG_INFO("CTraderSpi initialized in interactive mode, auto strategies skipped");
+					return;
+				}
+
 				limitprice = atof(getConfig("config", "Limitprice").c_str());
 				initStep = atof(getConfig("config", "InitStep").c_str());
 				isOpen = atoi(getConfig("config", "isOpen").c_str()) == 1;

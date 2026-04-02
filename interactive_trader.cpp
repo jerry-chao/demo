@@ -126,7 +126,7 @@ public:
         pUserApi = new CTraderApi();
         pUserApi->CreateFtdcTraderApi(".\\flow\\");
         
-        pUserSpi = new CTraderSpi(pUserApi);
+        pUserSpi = new CTraderSpi(pUserApi, true);
         pUserApi->RegisterSpi(pUserSpi);
         pUserApi->SubscribePrivateTopic(THOST_TERT_QUICK);
         pUserApi->SubscribePublicTopic(THOST_TERT_QUICK);

@@ -76,7 +76,7 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
 	// this->ReqQryInvestorPositionDetail();
 
 	// request sell
-	if (status == false) {
+	if (status == false && !isInteractiveMode) {
 		for (auto it = strategys.begin(); it != strategys.end(); ++it)
 		{
 			if (it->second.isSell)
