@@ -9,6 +9,10 @@
 void CTraderSpi::OnFrontConnected()
 {
 	XLOG_INFO("<OnFrontConnected>");
+	if (isInteractiveMode) {
+		XLOG_INFO("<OnFrontConnected> interactive mode, skipping auto-authenticate");
+		return;
+	}
 	this->ReqAuthenticate();
 };
 

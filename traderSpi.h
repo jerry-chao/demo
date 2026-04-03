@@ -84,8 +84,9 @@ public:
 	void ReqQryInvestorPositionDetail();
 
 public:
-	CTraderSpi(CThostFtdcTraderApi *pUserApi, bool interactiveMode = false) :
-		m_pUserApi(pUserApi), isInteractiveMode(interactiveMode) {
+	CTraderSpi(CThostFtdcTraderApi *pUserApi) :
+		m_pUserApi(pUserApi) {
+				isInteractiveMode = atoi(getConfig("config", "isInteractiveMode").c_str()) == 1;
 				strcpy(g_chBrokerID, getConfig("config", "BrokerID").c_str());
 				strcpy(g_chUserID, getConfig("config", "UserID").c_str());
 				strcpy(g_chPassword, getConfig("config", "Password").c_str());

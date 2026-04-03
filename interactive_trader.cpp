@@ -123,14 +123,7 @@ public:
         // 加载已保存的订单
         loadOrders();
         
-        pUserApi = new CTraderApi();
-        pUserApi->CreateFtdcTraderApi(".\\flow\\");
-        
-        pUserSpi = new CTraderSpi(pUserApi, true);
-        pUserApi->RegisterSpi(pUserSpi);
-        pUserApi->SubscribePrivateTopic(THOST_TERT_QUICK);
-        pUserApi->SubscribePublicTopic(THOST_TERT_QUICK);
-        pUserApi->RegisterFront(const_cast<char*>(frontAddr.c_str()));
+        // 交互模式下启动时不初始化 API，等待用户手动执行"连接"操作
     }
     
     ~InteractiveTrader() {
@@ -172,6 +165,18 @@ public:
             return;
         }
         
+        // 首次连接时才创建并初始化 API
+        if (!pUserApi) {
+            pUserApi = new CTraderApi();
+            pUserApi->CreateFtdcTraderApi(".\\flow\\");
+            
+            pUserSpi = new CTraderSpi(pUserApi);
+            pUserApi->RegisterSpi(pUserSpi);
+            pUserApi->SubscribePrivateTopic(THOST_TERT_QUICK);
+            pUserApi->SubscribePublicTopic(THOST_TERT_QUICK);
+            pUserApi->RegisterFront(const_cast<char*>(frontAddr.c_str()));
+        }
+        
         cout << "正在连接到交易服务器: " << frontAddr << endl;
         pUserApi->Init();
         
@@ -194,7 +199,8 @@ public:
         }
         
         cout << "正在执行用户登录..." << endl;
-        pUserSpi->ReqUserLogin();
+        // 先发起认证，认证成功后回调链自动完成登录和结算单确认
+        pUserSpi->ReqAuthenticate();
         
         // For simplicity, we'll assume login succeeds
         // In a real implementation, we'd need to monitor the SPI callbacks
