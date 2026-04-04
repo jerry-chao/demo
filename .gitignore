@@ -10,3 +10,4 @@ build
 *.con
 /bin
 demo/logs/trade.txt
+/test_cp_dll

@@ -5,6 +5,37 @@
 #include <future>
 #include <chrono>
 #include <thread>
+#include <iconv.h>
+#include <errno.h>
+
+static std::string GbkToUtf8(const char* gbkStr)
+{
+	if (gbkStr == nullptr || *gbkStr == '\0') {
+		return "";
+	}
+
+	iconv_t cd = iconv_open("UTF-8", "GBK");
+	if (cd == (iconv_t)-1) {
+		return std::string(gbkStr);
+	}
+
+	size_t inBytesLeft = std::strlen(gbkStr);
+	size_t outBytesLeft = inBytesLeft * 3 + 1;
+	std::string out(outBytesLeft, '\0');
+
+	char* inBuf = const_cast<char*>(gbkStr);
+	char* outBuf = &out[0];
+
+	size_t ret = iconv(cd, &inBuf, &inBytesLeft, &outBuf, &outBytesLeft);
+	iconv_close(cd);
+
+	if (ret == (size_t)-1) {
+		return std::string(gbkStr);
+	}
+
+	out.resize(out.size() - outBytesLeft);
+	return out;
+}
 
 void CTraderSpi::OnFrontConnected()
 {
@@ -23,7 +54,8 @@ void CTraderSpi::OnFrontDisconnected(int nReason)
 
 void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthenticateField, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("<OnRspAuthenticate> ErrorID=[{}], ErrorMsg=[{}]", pRspInfo->ErrorID, pRspInfo->ErrorMsg);
+	std::string errorMsgUtf8 = (pRspInfo ? GbkToUtf8(pRspInfo->ErrorMsg) : "");
+	XLOG_INFO("<OnRspAuthenticate> ErrorID=[{}], ErrorMsg=[{}]", pRspInfo ? pRspInfo->ErrorID : -1, errorMsgUtf8);
 	if (pRspInfo->ErrorID == 0) {
 		this->ReqUserLogin();
 	} else {
@@ -35,7 +67,13 @@ void CTraderSpi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthentic
 
 void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("<OnRspUserLogin> SessionID=[{}], ErrorID=[{}], ErrorMsg=[{}], nRequestID=[{}], isLast=[{}]", pRspUserLogin->SessionID, pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
+	std::string errorMsgUtf8 = (pRspInfo ? GbkToUtf8(pRspInfo->ErrorMsg) : "");
+	XLOG_INFO("<OnRspUserLogin> SessionID=[{}], ErrorID=[{}], ErrorMsg=[{}], nRequestID=[{}], isLast=[{}]",
+		pRspUserLogin ? pRspUserLogin->SessionID : -1,
+		pRspInfo ? pRspInfo->ErrorID : -1,
+		errorMsgUtf8,
+		nRequestID,
+		bIsLast);
 	this->SessionList.insert(pRspUserLogin->SessionID);
 	this->SessionID = pRspUserLogin->SessionID;
 	this->ReqSettlementInfoConfirm();
@@ -43,7 +81,17 @@ void CTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CTho
 
 void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("<OnRspOrderInsert> UserID=[{}], AccountID=[{}], CombOffsetFlag=[{}], RequestID=[{}], Direction=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]", pInputOrder->UserID, pInputOrder->AccountID, pInputOrder->CombOffsetFlag, pInputOrder->RequestID, pInputOrder->Direction, pInputOrder->LimitPrice, pInputOrder->StopPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
+	std::string errorMsgUtf8 = (pRspInfo ? GbkToUtf8(pRspInfo->ErrorMsg) : "");
+	XLOG_INFO("<OnRspOrderInsert> UserID=[{}], AccountID=[{}], CombOffsetFlag=[{}], RequestID=[{}], Direction=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]",
+		pInputOrder ? pInputOrder->UserID : "",
+		pInputOrder ? pInputOrder->AccountID : "",
+		pInputOrder ? pInputOrder->CombOffsetFlag : "",
+		pInputOrder ? pInputOrder->RequestID : -1,
+		pInputOrder ? pInputOrder->Direction : '\0',
+		pInputOrder ? pInputOrder->LimitPrice : 0.0,
+		pInputOrder ? pInputOrder->StopPrice : 0.0,
+		pRspInfo ? pRspInfo->ErrorID : -1,
+		errorMsgUtf8);
 	if (pRspInfo)
 	{
 		if (pRspInfo->ErrorID == 50 || pRspInfo->ErrorID == 51)
@@ -74,7 +122,15 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 
 void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField *pSettlementInfoConfirm, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
-	XLOG_INFO("<OnRspSettlementInfoConfirm>, ConfirmDate=[{}], ConfirmTime=[{}], AccountID=[{}], ErrorID=[{}], ErrorMsg=[{}], nRequestID=[{}], isLast=[{}]", pSettlementInfoConfirm->ConfirmDate, pSettlementInfoConfirm->ConfirmTime, pSettlementInfoConfirm->AccountID, pRspInfo->ErrorID, pRspInfo->ErrorMsg, nRequestID, bIsLast);
+	std::string errorMsgUtf8 = (pRspInfo ? GbkToUtf8(pRspInfo->ErrorMsg) : "");
+	XLOG_INFO("<OnRspSettlementInfoConfirm>, ConfirmDate=[{}], ConfirmTime=[{}], AccountID=[{}], ErrorID=[{}], ErrorMsg=[{}], nRequestID=[{}], isLast=[{}]",
+		pSettlementInfoConfirm ? pSettlementInfoConfirm->ConfirmDate : "",
+		pSettlementInfoConfirm ? pSettlementInfoConfirm->ConfirmTime : "",
+		pSettlementInfoConfirm ? pSettlementInfoConfirm->AccountID : "",
+		pRspInfo ? pRspInfo->ErrorID : -1,
+		errorMsgUtf8,
+		nRequestID,
+		bIsLast);
 	// this->ReqQryInvestorPosition();
 	// this->ReqQryTradingAccount();
 	// this->ReqQryInvestorPositionDetail();
@@ -102,7 +158,8 @@ void CTraderSpi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField
 void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 {
 	if (SessionList.find(pOrder->SessionID) != SessionList.end()) {
-		XLOG_INFO("<OnRtnOrder> localSessionID=[{}], localInstrumentID=[{}], SessionID=[{}],RequestID=[{}],InstrumentID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], StatusMsg=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8}], SequenceNo=[{}], OrderLocalID=[{}], OrderRef=[{}]", SessionID, g_chInstrumentID, pOrder->SessionID, pOrder->RequestID, pOrder->InstrumentID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, pOrder->StatusMsg, pOrder->LimitPrice, pOrder->StopPrice, pOrder->SequenceNo, pOrder->OrderLocalID, pOrder->OrderRef);
+		std::string statusMsgUtf8 = GbkToUtf8(pOrder->StatusMsg);
+		XLOG_INFO("<OnRtnOrder> localSessionID=[{}], localInstrumentID=[{}], SessionID=[{}],RequestID=[{}],InstrumentID=[{}],Direction=[{}], CombOffsetFlag=[{}], OrderSysID=[{}], OrderStatus=[{}], StatusMsg=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8}], SequenceNo=[{}], OrderLocalID=[{}], OrderRef=[{}]", SessionID, g_chInstrumentID, pOrder->SessionID, pOrder->RequestID, pOrder->InstrumentID, pOrder->Direction, pOrder->CombOffsetFlag, pOrder->OrderSysID, pOrder->OrderStatus, statusMsgUtf8, pOrder->LimitPrice, pOrder->StopPrice, pOrder->SequenceNo, pOrder->OrderLocalID, pOrder->OrderRef);
 		
 		// 查找策略（在更外层作用域声明，以便后续代码使用）
 		auto strategyIt = strategys.find(pOrder->RequestID);
@@ -120,7 +177,7 @@ void CTraderSpi::OnRtnOrder(CThostFtdcOrderField *pOrder)
 			InteractiveOrderUpdate update;
 			update.orderSysID = std::string(pOrder->OrderSysID);
 			update.orderStatus = pOrder->OrderStatus;
-			update.statusMsg = std::string(pOrder->StatusMsg);
+			update.statusMsg = GbkToUtf8(pOrder->StatusMsg);
 			interactiveOrderUpdates[pOrder->RequestID] = update;
 			XLOG_INFO("<OnRtnOrder> Updated interactive order status, RequestID=[{}], OrderSysID=[{}], OrderStatus=[{}]", pOrder->RequestID, pOrder->OrderSysID, pOrder->OrderStatus);
 		}
