@@ -73,10 +73,10 @@ public:
 	void ReqUserLogout();
 	void ReqSettlementInfoConfirm();
 	void ReqQrySettlementInfo();
-	int ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int reqID);
-	int ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int reqID, std::string exchangeID, std::string instrumentID);
-	int ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID);
-	int ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID, std::string exchangeID, std::string instrumentID);
+	int ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int volume = 1, int reqID = 0);
+	int ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int volume, int reqID, std::string exchangeID, std::string instrumentID);
+	int ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int volume, int reqID);
+	int ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int volume, int reqID, std::string exchangeID, std::string instrumentID);
 	void ReqOrderAction_Ordinary();
 	void ReqOrderAction_ByOrderSysID(const char* orderSysID);
 	void ReqQryTradingAccount();

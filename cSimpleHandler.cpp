@@ -45,7 +45,44 @@ void CTraderSpi::ReqSettlementInfoConfirm()
     XLOG_INFO("ReqSettlementInfoConfirm, sequence=[{}], g_chBrokerID=[{}], g_chInvestorID=[{}]", b, g_chBrokerID, g_chInvestorID);
 }
 
-int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int reqID)
+int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int volume, int reqID)
+{
+    char combOffsetFlag;
+    // open
+    if (isOpen == true && direction == THOST_FTDC_D_Buy)
+    {
+        combOffsetFlag = THOST_FTDC_OF_Open;
+    }
+    else if (isOpen == true && direction == THOST_FTDC_D_Sell && backup == false)
+    {
+        combOffsetFlag = THOST_FTDC_OF_CloseToday;
+    }
+    else if (isOpen == true && direction == THOST_FTDC_D_Sell && backup == true)
+    {
+        combOffsetFlag = THOST_FTDC_OF_Close;
+    }
+    // close
+    else if (isOpen == false && direction == THOST_FTDC_D_Buy && backup == false)
+    {
+        combOffsetFlag = THOST_FTDC_OF_Close;
+    }
+    else if (isOpen == false && direction == THOST_FTDC_D_Buy && backup == true)
+    {
+        combOffsetFlag = THOST_FTDC_OF_CloseToday;
+    }
+    else if (isOpen == false && direction == THOST_FTDC_D_Sell)
+    {
+        combOffsetFlag = THOST_FTDC_OF_Open;
+    }
+    else
+    {
+        XLOG_INFO("ReqOrderInsert, direction error");
+    }
+    XLOG_INFO("ReqOrderInsert, isOpen=[{}], strategyId=[{}], direction=[{}], combOffsetFlag=[{}], price=[{:.8f}], volume=[{}]", isOpen, strategyId, direction, combOffsetFlag, price, volume);
+    return this->ReqOrderInsert_Ordinary(strategyId, direction, combOffsetFlag, price, volume, reqID);
+}
+
+int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int volume, int reqID, std::string exchangeID, std::string instrumentID)
 {
     char combOffsetFlag;
     // open
@@ -78,48 +115,11 @@ int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType d
     {
         XLOG_INFO("ReqOrderInsert, direction error");
     }
-    XLOG_INFO("ReqOrderInsert, isOpen=[{}], strategyId=[{}], direction=[{}], combOffsetFlag=[{}], price=[{:.8f}]", isOpen, strategyId, direction, combOffsetFlag, price);
-    return this->ReqOrderInsert_Ordinary(strategyId, direction, combOffsetFlag, price, reqID);
+    XLOG_INFO("ReqOrderInsert, isOpen=[{}], strategyId=[{}], direction=[{}], combOffsetFlag=[{}], price=[{:.8f}], volume=[{}], exchangeID=[{}], instrumentID=[{}]", isOpen, strategyId, direction, combOffsetFlag, price, volume, exchangeID, instrumentID);
+    return this->ReqOrderInsert_Ordinary(strategyId, direction, combOffsetFlag, price, volume, reqID, exchangeID, instrumentID);
 }
 
-int CTraderSpi::ReqOrderInsert(std::string strategyId, TThostFtdcDirectionType direction, bool backup, double price, int reqID, std::string exchangeID, std::string instrumentID)
-{
-    char combOffsetFlag;
-    // open
-    if (isOpen == true && direction == THOST_FTDC_D_Buy)
-    {
-        combOffsetFlag = THOST_FTDC_OF_Open;
-    }
-    else if (isOpen == true && direction == THOST_FTDC_D_Sell && backup == false)
-    {
-        combOffsetFlag = THOST_FTDC_OF_CloseToday;
-    }
-    else if (isOpen == true && direction == THOST_FTDC_D_Sell && backup == true)
-    {
-        combOffsetFlag = THOST_FTDC_OF_Close;
-    }      
-    // close
-    else if (isOpen == false && direction == THOST_FTDC_D_Buy && backup == false)
-    {
-        combOffsetFlag = THOST_FTDC_OF_Close;
-    }
-    else if (isOpen == false && direction == THOST_FTDC_D_Buy && backup == true)
-    {
-        combOffsetFlag = THOST_FTDC_OF_CloseToday;
-    }
-    else if (isOpen == false && direction == THOST_FTDC_D_Sell)
-    {
-        combOffsetFlag = THOST_FTDC_OF_Open;
-    } 
-    else
-    {
-        XLOG_INFO("ReqOrderInsert, direction error");
-    }
-    XLOG_INFO("ReqOrderInsert, isOpen=[{}], strategyId=[{}], direction=[{}], combOffsetFlag=[{}], price=[{:.8f}], exchangeID=[{}], instrumentID=[{}]", isOpen, strategyId, direction, combOffsetFlag, price, exchangeID, instrumentID);
-    return this->ReqOrderInsert_Ordinary(strategyId, direction, combOffsetFlag, price, reqID, exchangeID, instrumentID);
-}
-
-int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID)
+int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int volume, int reqID)
 {
     CThostFtdcInputOrderField ord = { 0 };
     ord.RequestID = reqID;
@@ -135,7 +135,7 @@ int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirect
     ord.Direction = direction;
     ord.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;
     ord.LimitPrice = price;
-    ord.VolumeTotalOriginal = VolumeTotalOriginal;
+    ord.VolumeTotalOriginal = volume;
     ord.TimeCondition = THOST_FTDC_TC_GFD;
     ord.VolumeCondition = THOST_FTDC_VC_AV;
     ord.MinVolume = 1;
@@ -145,11 +145,11 @@ int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirect
     ord.IsAutoSuspend = 0;
     strcpy(ord.ExchangeID, g_chExchangeID);
     int a = m_pUserApi->ReqOrderInsert(&ord, reqID);
-    XLOG_INFO("OrderInsert,strategyId=[{}], sequence=[{}],nRequestID=[{}], price=[{:.8f}], direction=[{}],combOffsetFlag=[{}], orderRef=[{}]", strategyId, a, reqID, price, direction, combOffsetFlag, order_ref);
+    XLOG_INFO("OrderInsert,strategyId=[{}], sequence=[{}],nRequestID=[{}], price=[{:.8f}], volume=[{}], direction=[{}],combOffsetFlag=[{}], orderRef=[{}]", strategyId, a, reqID, price, volume, direction, combOffsetFlag, order_ref);
     return OrderRef_num;
 }
 
-int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int reqID, std::string exchangeID, std::string instrumentID)
+int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirectionType direction, char combOffsetFlag, double price, int volume, int reqID, std::string exchangeID, std::string instrumentID)
 {
     CThostFtdcInputOrderField ord = { 0 };
     ord.RequestID = reqID;
@@ -165,7 +165,7 @@ int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirect
     ord.Direction = direction;
     ord.CombHedgeFlag[0] = THOST_FTDC_HF_Speculation;
     ord.LimitPrice = price;
-    ord.VolumeTotalOriginal = VolumeTotalOriginal;
+    ord.VolumeTotalOriginal = volume;
     ord.TimeCondition = THOST_FTDC_TC_GFD;
     ord.VolumeCondition = THOST_FTDC_VC_AV;
     ord.MinVolume = 1;
@@ -175,7 +175,7 @@ int CTraderSpi::ReqOrderInsert_Ordinary(std::string strategyId, TThostFtdcDirect
     ord.IsAutoSuspend = 0;
     strcpy(ord.ExchangeID, exchangeID.c_str());
     int a = m_pUserApi->ReqOrderInsert(&ord, reqID);
-    XLOG_INFO("OrderInsert,strategyId=[{}], sequence=[{}],nRequestID=[{}], price=[{:.8f}], direction=[{}],combOffsetFlag=[{}], orderRef=[{}], exchangeID=[{}], instrumentID=[{}]", strategyId, a, reqID, price, direction, combOffsetFlag, order_ref, exchangeID, instrumentID);
+    XLOG_INFO("OrderInsert,strategyId=[{}], sequence=[{}],nRequestID=[{}], price=[{:.8f}], volume=[{}], direction=[{}],combOffsetFlag=[{}], orderRef=[{}], exchangeID=[{}], instrumentID=[{}]", strategyId, a, reqID, price, volume, direction, combOffsetFlag, order_ref, exchangeID, instrumentID);
     return OrderRef_num;
 }
 

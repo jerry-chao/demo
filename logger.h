@@ -72,10 +72,9 @@ private:
 
 		try
 		{
-			// logger name with timestamp
+			// logger name with date (daily log file)
 			int date = NowDateToInt();
-			int time = NowTimeToInt();
-			const std::string logger_name = logger_name_prefix + std::to_string(date) + "_" + std::to_string(time);
+			const std::string logger_name = logger_name_prefix + std::to_string(date);
 
 			if (console)
 				m_logger = spdlog::stdout_color_st(logger_name); // single thread console output faster

@@ -282,7 +282,7 @@ public:
         
         // Use the existing order insert function from traderSpi
         string strategyId = "interactive_" + to_string(localOrderID);
-        int orderRef = pUserSpi->ReqOrderInsert(strategyId, direction, false, price, reqID, exchangeID, instrumentID);
+        int orderRef = pUserSpi->ReqOrderInsert(strategyId, direction, false, price, volume, reqID, exchangeID, instrumentID);
         
         // 记录订单信息
         OrderInfo orderInfo;
@@ -366,7 +366,7 @@ public:
         
         // Use the existing order insert function from traderSpi
         string strategyId = "interactive_close_" + to_string(localOrderID);
-        int orderRef = pUserSpi->ReqOrderInsert(strategyId, direction, isBackup, price, reqID, exchangeID, instrumentID);
+        int orderRef = pUserSpi->ReqOrderInsert(strategyId, direction, isBackup, price, volume, reqID, exchangeID, instrumentID);
         
         // 记录订单信息
         OrderInfo orderInfo;
@@ -717,7 +717,7 @@ public:
             int reqID = newLocalOrderID + 10000;
             
             string strategyId = (order.orderType == "开仓" ? "interactive_" : "interactive_close_") + to_string(newLocalOrderID);
-            int orderRef = pUserSpi->ReqOrderInsert(strategyId, direction, isBackup, order.price, reqID, exchangeID, order.instrumentID);
+            int orderRef = pUserSpi->ReqOrderInsert(strategyId, direction, isBackup, order.price, order.volume, reqID, exchangeID, order.instrumentID);
             
             // 创建新订单记录
             OrderInfo newOrderInfo;
