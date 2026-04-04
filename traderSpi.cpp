@@ -5,6 +5,48 @@
 #include <future>
 #include <chrono>
 #include <thread>
+#include <iconv.h>
+#include <cerrno>
+
+static std::string convertEncoding(const char* input, const char* fromCharset, const char* toCharset)
+{
+	if (input == nullptr) {
+		return "";
+	}
+
+	iconv_t cd = iconv_open(toCharset, fromCharset);
+	if (cd == (iconv_t)-1) {
+		return std::string(input);
+	}
+
+	size_t inBytesLeft = std::strlen(input);
+	if (inBytesLeft == 0) {
+		iconv_close(cd);
+		return "";
+	}
+
+	size_t outBytesLeft = inBytesLeft * 4 + 16;
+	std::string output(outBytesLeft, '\0');
+
+	char* inBuf = const_cast<char*>(input);
+	char* outBuf = &output[0];
+	size_t ret = iconv(cd, &inBuf, &inBytesLeft, &outBuf, &outBytesLeft);
+
+	if (ret == (size_t)-1) {
+		iconv_close(cd);
+		return std::string(input);
+	}
+
+	output.resize(output.size() - outBytesLeft);
+	iconv_close(cd);
+	return output;
+}
+
+static std::string gbkToUtf8(const char* gbkText)
+{
+	// CTP 返回的中文错误信息通常为 GBK 编码
+	return convertEncoding(gbkText, "GBK", "UTF-8");
+}
 
 void CTraderSpi::OnHeartBeatWarning(int nTimeLapse)
 {
@@ -23,7 +65,7 @@ void CTraderSpi::OnRspUserLogout(CThostFtdcUserLogoutField *pUserLogout, CThostF
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -43,7 +85,7 @@ void CTraderSpi::OnRspUserPasswordUpdate(CThostFtdcUserPasswordUpdateField *pUse
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -64,7 +106,7 @@ void CTraderSpi::OnRspTradingAccountPasswordUpdate(CThostFtdcTradingAccountPassw
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -81,7 +123,7 @@ void CTraderSpi::OnRspUserAuthMethod(CThostFtdcRspUserAuthMethodField *pRspUserA
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -101,7 +143,7 @@ void CTraderSpi::OnRspGenUserCaptcha(CThostFtdcRspGenUserCaptchaField *pRspGenUs
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -118,7 +160,7 @@ void CTraderSpi::OnRspGenUserText(CThostFtdcRspGenUserTextField *pRspGenUserText
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -142,7 +184,7 @@ void CTraderSpi::OnRspParkedOrderInsert(CThostFtdcParkedOrderField *pParkedOrder
 		XLOG_INFO("BusinessUnit [{}] ", pParkedOrder->BusinessUnit);
 		XLOG_INFO("ExchangeID [{}] ", pParkedOrder->ExchangeID);
 		XLOG_INFO("ParkedOrderID [{}] ", pParkedOrder->ParkedOrderID);
-		XLOG_INFO("ErrorMsg [{}] ", pParkedOrder->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pParkedOrder->ErrorMsg));
 		XLOG_INFO("AccountID [{}] ", pParkedOrder->AccountID);
 		XLOG_INFO("CurrencyID [{}] ", pParkedOrder->CurrencyID);
 		XLOG_INFO("ClientID [{}] ", pParkedOrder->ClientID);
@@ -171,7 +213,7 @@ void CTraderSpi::OnRspParkedOrderInsert(CThostFtdcParkedOrderField *pParkedOrder
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -192,7 +234,7 @@ void CTraderSpi::OnRspParkedOrderAction(CThostFtdcParkedOrderActionField *pParke
 		XLOG_INFO("UserID [{}] ", pParkedOrderAction->UserID);
 		XLOG_INFO("reserve1 [{}] ", pParkedOrderAction->reserve1);
 		XLOG_INFO("ParkedOrderActionID [{}] ", pParkedOrderAction->ParkedOrderActionID);
-		XLOG_INFO("ErrorMsg [{}] ", pParkedOrderAction->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pParkedOrderAction->ErrorMsg));
 		XLOG_INFO("InvestUnitID [{}] ", pParkedOrderAction->InvestUnitID);
 		XLOG_INFO("reserve2 [{}] ", pParkedOrderAction->reserve2);
 		XLOG_INFO("MacAddress [{}] ", pParkedOrderAction->MacAddress);
@@ -211,7 +253,7 @@ void CTraderSpi::OnRspParkedOrderAction(CThostFtdcParkedOrderActionField *pParke
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -246,7 +288,7 @@ void CTraderSpi::OnRspOrderAction(CThostFtdcInputOrderActionField *pInputOrderAc
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -272,7 +314,7 @@ void CTraderSpi::OnRspQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField *pQryMa
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -292,7 +334,7 @@ void CTraderSpi::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField *pRemov
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -312,7 +354,7 @@ void CTraderSpi::OnRspRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionF
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -351,7 +393,7 @@ void CTraderSpi::OnRspExecOrderInsert(CThostFtdcInputExecOrderField *pInputExecO
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -384,7 +426,7 @@ void CTraderSpi::OnRspExecOrderAction(CThostFtdcInputExecOrderActionField *pInpu
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -411,7 +453,7 @@ void CTraderSpi::OnRspForQuoteInsert(CThostFtdcInputForQuoteField *pInputForQuot
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -453,7 +495,7 @@ void CTraderSpi::OnRspQuoteInsert(CThostFtdcInputQuoteField *pInputQuote, CThost
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -487,7 +529,7 @@ void CTraderSpi::OnRspQuoteAction(CThostFtdcInputQuoteActionField *pInputQuoteAc
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -515,7 +557,7 @@ void CTraderSpi::OnRspBatchOrderAction(CThostFtdcInputBatchOrderActionField *pIn
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -2228,7 +2270,7 @@ void CTraderSpi::OnRspQryTransferSerial(CThostFtdcTransferSerialField *pTransfer
 	}
 	if (pRspInfo)
 	{
-		XLOG_INFO("ErrorMsg [{}] ", pRspInfo->ErrorMsg);
+		XLOG_INFO("ErrorMsg [{}] ", gbkToUtf8(pRspInfo->ErrorMsg));
 		XLOG_INFO("ErrorID [{}] ", pRspInfo->ErrorID);
 	}
 	XLOG_INFO("nRequestID [{}] ", nRequestID);
@@ -2286,11 +2328,30 @@ void CTraderSpi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bo
 
 void CTraderSpi::OnErrRtnOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo)
 {
-	XLOG_INFO("<OnErrRtnOrderInsert> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]", pInputOrder->RequestID, pInputOrder->Direction, pInputOrder->CombOffsetFlag, pInputOrder->LimitPrice, pInputOrder->StopPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
+	const char* errorMsgRaw = (pRspInfo ? pRspInfo->ErrorMsg : "");
+	std::string errorMsgUtf8 = gbkToUtf8(errorMsgRaw);
+
+	XLOG_INFO("<OnErrRtnOrderInsert> RequestID=[{}],Direction=[{}], CombOffsetFlag=[{}], LimitPrice=[{:.8f}], StopPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]",
+			  pInputOrder ? pInputOrder->RequestID : -1,
+			  pInputOrder ? pInputOrder->Direction : '?',
+			  pInputOrder ? pInputOrder->CombOffsetFlag[0] : '?',
+			  pInputOrder ? pInputOrder->LimitPrice : 0.0,
+			  pInputOrder ? pInputOrder->StopPrice : 0.0,
+			  pRspInfo ? pRspInfo->ErrorID : -1,
+			  errorMsgUtf8);
 };
 void CTraderSpi::OnErrRtnOrderAction(CThostFtdcOrderActionField *pOrderAction, CThostFtdcRspInfoField *pRspInfo)
 {
-	XLOG_INFO("<OnErrRtnOrderAction> RequestID=[{}],ActionLocalID=[{}], OrderSysID=[{}], LimitPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]", pOrderAction->RequestID, pOrderAction->ActionLocalID, pOrderAction->OrderSysID, pOrderAction->LimitPrice, pRspInfo->ErrorID, pRspInfo->ErrorMsg);
+	const char* errorMsgRaw = (pRspInfo ? pRspInfo->ErrorMsg : "");
+	std::string errorMsgUtf8 = gbkToUtf8(errorMsgRaw);
+
+	XLOG_INFO("<OnErrRtnOrderAction> RequestID=[{}],ActionLocalID=[{}], OrderSysID=[{}], LimitPrice=[{:.8f}], ErrorID=[{}], ErrorMsg=[{}]",
+			  pOrderAction ? pOrderAction->RequestID : -1,
+			  pOrderAction ? pOrderAction->ActionLocalID : "",
+			  pOrderAction ? pOrderAction->OrderSysID : "",
+			  pOrderAction ? pOrderAction->LimitPrice : 0.0,
+			  pRspInfo ? pRspInfo->ErrorID : -1,
+			  errorMsgUtf8);
 };
 void CTraderSpi::OnRtnInstrumentStatus(CThostFtdcInstrumentStatusField *pInstrumentStatus)
 {
