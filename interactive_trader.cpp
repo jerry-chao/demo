@@ -149,9 +149,11 @@ private:
         if (orderCount == orderCountThreshold) {
             cout << "[警示] 报单笔数统计值已达到阈值! 当前: " << orderCount
                  << ", 阈值: " << orderCountThreshold << endl;
+            XLOG_INFO("[警示] 报单笔数统计值已达到阈值! 当前: {}, 阈值: {}", orderCount, orderCountThreshold);
         } else if (orderCount > orderCountThreshold) {
             cout << "[警示] 报单笔数统计值已超过阈值! 当前: " << orderCount
                  << ", 阈值: " << orderCountThreshold << endl;
+            XLOG_INFO("[警示] 报单笔数统计值已超过阈值! 当前: {}, 阈值: {}", orderCount, orderCountThreshold);
         }
     }
 
@@ -163,9 +165,11 @@ private:
         if (cancelCount == cancelCountThreshold) {
             cout << "[警示] 报撤单笔数统计值已达到阈值! 当前: " << cancelCount
                  << ", 阈值: " << cancelCountThreshold << endl;
+            XLOG_INFO("[警示] 报撤单笔数统计值已达到阈值! 当前: {}, 阈值: {}", cancelCount, cancelCountThreshold);
         } else if (cancelCount > cancelCountThreshold) {
             cout << "[警示] 报撤单笔数统计值已超过阈值! 当前: " << cancelCount
                  << ", 阈值: " << cancelCountThreshold << endl;
+            XLOG_INFO("[警示] 报撤单笔数统计值已超过阈值! 当前: {}, 阈值: {}", cancelCount, cancelCountThreshold);
         }
     }
 
@@ -637,6 +641,8 @@ public:
 
         // Use the existing order insert function from traderSpi
         string strategyId = "interactive_" + to_string(localOrderID);
+        // 开仓: 买入开多(isOpen=true), 卖出开空(isOpen=false)
+        pUserSpi->isOpen = (direction == THOST_FTDC_D_Buy);
         int orderRef = pUserSpi->ReqOrderInsert(strategyId, direction, false, price, volume, reqID, exchangeID, instrumentID);
 
         // 记录订单信息
@@ -691,10 +697,10 @@ public:
 
         if (directionStr == "buy" || directionStr == "BUY") {
             direction = THOST_FTDC_D_Buy;
-            isBackup = true;  // For close operations
+            isBackup = true;  // 买入平空: isOpen=false + backup=true → CloseToday(平今)
         } else if (directionStr == "sell" || directionStr == "SELL") {
             direction = THOST_FTDC_D_Sell;
-            isBackup = false;
+            isBackup = false;  // 卖出平多: isOpen=true + backup=false → CloseToday(平今)
         } else {
             cout << "无效的买卖方向!" << endl;
             return;
@@ -725,6 +731,8 @@ public:
 
         // Use the existing order insert function from traderSpi
         string strategyId = "interactive_close_" + to_string(localOrderID);
+        // 平仓: 卖出平多(isOpen=true), 买入平空(isOpen=false)
+        pUserSpi->isOpen = (direction == THOST_FTDC_D_Sell);
         int orderRef = pUserSpi->ReqOrderInsert(strategyId, direction, isBackup, price, volume, reqID, exchangeID, instrumentID);
 
         // 记录订单信息
@@ -1125,7 +1133,17 @@ public:
                 direction = THOST_FTDC_D_Sell;
             }
 
-            bool isBackup = (order.orderType == "平仓");
+            // 开仓: 买入开多(isOpen=true), 卖出开空(isOpen=false)
+            // 平仓: 卖出平多(isOpen=true), 买入平空(isOpen=false)
+            bool isBackup;
+            if (order.orderType == "开仓") {
+                pUserSpi->isOpen = (direction == THOST_FTDC_D_Buy);
+                isBackup = false;
+            } else {
+                pUserSpi->isOpen = (direction == THOST_FTDC_D_Sell);
+                // 保持与closePosition一致: 买入平空→backup=true(平今), 卖出平多→backup=false(平今)
+                isBackup = (direction == THOST_FTDC_D_Buy);
+            }
 
             // 生成本地订单序号和请求ID
             int newLocalOrderID = nextLocalOrderID++;
