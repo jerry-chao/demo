@@ -142,7 +142,14 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 		XLOG_INFO("<OnRtnTrade> strategyId=[{}], UserID=[{}], OrderSysID=[{}], SequenceNo=[{}], Direction=[{}], OffsetFlag=[{}], Price=[{:.8f}]", strategy.id, pTrade->UserID, pTrade->OrderSysID, pTrade->SequenceNo, pTrade->Direction, pTrade->OffsetFlag, pTrade->Price);
 		if (strategy.isSell)
 		{
-			strategy.price = strategy.price - strategy.step - strategy.anotherStep;
+			if (isOpen)
+			{
+				strategy.price = strategy.price - strategy.step - strategy.anotherStep;
+			}
+			else
+			{
+				strategy.price = strategy.price - strategy.step;
+			}
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;
 			strategy.isSell = false;
@@ -152,7 +159,14 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 		}
 		else
 		{
-			strategy.price = strategy.price + strategy.step;
+			if (isOpen)
+			{
+				strategy.price = strategy.price + strategy.step;
+			}
+			else
+			{
+				strategy.price = strategy.price + strategy.step + strategy.anotherStep;
+			}
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;
 			strategy.isSell = true;
