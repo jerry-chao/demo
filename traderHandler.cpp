@@ -64,7 +64,7 @@ void CTraderSpi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThost
 					strategys.insert(std::make_pair(reqID, strategy));
 				}
 			}
-		}		
+		}
 	}
 };
 
@@ -142,7 +142,7 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 		XLOG_INFO("<OnRtnTrade> strategyId=[{}], UserID=[{}], OrderSysID=[{}], SequenceNo=[{}], Direction=[{}], OffsetFlag=[{}], Price=[{:.8f}]", strategy.id, pTrade->UserID, pTrade->OrderSysID, pTrade->SequenceNo, pTrade->Direction, pTrade->OffsetFlag, pTrade->Price);
 		if (strategy.isSell)
 		{
-			strategy.price = strategy.price - strategy.step;
+			strategy.price = strategy.price - strategy.step - strategy.anotherStep;
 			cout << "new price" << strategy.price << endl;
 			cout << "new step" << strategy.step << endl;
 			strategy.isSell = false;
@@ -154,7 +154,7 @@ void CTraderSpi::OnRtnTrade(CThostFtdcTradeField *pTrade)
 		{
 			strategy.price = strategy.price + strategy.step;
 			cout << "new price" << strategy.price << endl;
-			cout << "new step" << strategy.step << endl;			
+			cout << "new step" << strategy.step << endl;
 			strategy.isSell = true;
 			strategy.today = true;
 			auto orderRef = this->ReqOrderInsert(strategy.id, THOST_FTDC_D_Sell, false, strategy.price, new_strategy_id);
